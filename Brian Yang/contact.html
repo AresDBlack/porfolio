@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Yang | Contact</title>
+  <script defer src="shared-header.js"></script>
+  <style>
+    :root {
+      --brand-forest: #364739;
+      --brand-gold: #ba9f59;
+      --brand-white: #ffffff;
+      --brand-charcoal: #101612;
+      --text-body: rgba(18, 28, 20, 0.86);
+      --text-muted: rgba(18, 28, 20, 0.64);
+      --surface-light: rgba(255, 255, 255, 0.9);
+      --surface-frost: rgba(255, 255, 255, 0.6);
+      --shadow-soft: 0 32px 68px rgba(20, 30, 24, 0.16);
+      --blur-shell: blur(18px) saturate(130%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(1200px circle at 16% -8%, rgba(186, 159, 89, 0.22) 0%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(900px circle at 86% 12%, rgba(54, 71, 57, 0.16) 0%, rgba(255, 255, 255, 0) 65%),
+        linear-gradient(180deg, #f8f5ea 0%, #ffffff 32%, #eef3ed 100%);
+      color: var(--brand-forest);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 52px) 0 80px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(36px, 7vw, 72px);
+    }
+
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(30px, 5vw, 58px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+    }
+
+    .contact-hero {
+      position: relative;
+      display: grid;
+      gap: clamp(26px, 4vw, 40px);
+      padding: clamp(48px, 7vw, 80px);
+      border-radius: clamp(36px, 6vw, 52px);
+      background:
+        radial-gradient(circle at 16% 24%, rgba(186, 159, 89, 0.3) 0%, rgba(186, 159, 89, 0) 58%),
+        radial-gradient(circle at 86% 12%, rgba(54, 71, 57, 0.35) 0%, rgba(54, 71, 57, 0) 70%),
+        linear-gradient(135deg, rgba(16, 24, 19, 0.95) 0%, rgba(12, 18, 13, 0.96) 58%, rgba(12, 18, 13, 0.94) 100%);
+      color: var(--brand-white);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 64px 110px rgba(14, 22, 15, 0.45);
+      isolation: isolate;
+    }
+
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 16%, rgba(186, 159, 89, 0.35), transparent 58%),
+        radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.26), transparent 68%),
+        radial-gradient(circle at 50% 90%, rgba(36, 52, 40, 0.32), transparent 72%);
+      opacity: 0.6;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      filter: blur(2px);
+    }
+
+    .contact-hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: clamp(18px, 4vw, 28px);
+      max-width: 720px;
+      justify-items: center;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.94rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      font-weight: 600;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(2.8rem, 5vw, 3.7rem);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .contact-hero p {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 58ch;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: clamp(16px, 2.6vw, 18px) clamp(24px, 4.6vw, 32px);
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, var(--brand-gold), #d6c07b);
+      color: var(--brand-charcoal);
+      box-shadow: 0 25px 45px rgba(12, 18, 13, 0.35);
+    }
+
+    .cta-primary:hover,
+    .cta-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 30px 50px rgba(12, 18, 13, 0.45);
+    }
+
+    .cta-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--brand-forest);
+      border: 1px solid var(--brand-forest);
+    }
+
+    .cta-secondary:hover,
+    .cta-secondary:focus-visible {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .contact-card {
+      background: var(--surface-light);
+      border-radius: 28px;
+      padding: clamp(22px, 4vw, 32px);
+      border: 1px solid rgba(54, 71, 57, 0.08);
+      box-shadow: 0 20px 48px rgba(20, 30, 24, 0.12);
+      display: grid;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% -10%, rgba(186, 159, 89, 0.2), transparent 50%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .contact-card h3 {
+      font-size: 1.12rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .contact-card p {
+      font-size: 1rem;
+      color: var(--text-body);
+    }
+
+    .contact-card strong {
+      font-size: 1.15rem;
+      color: var(--brand-forest);
+    }
+
+    .contact-card a {
+      font-weight: 600;
+      color: var(--brand-forest);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(186, 159, 89, 0.65);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .contact-card a:hover,
+    .contact-card a:focus-visible {
+      color: var(--brand-charcoal);
+      text-decoration-color: var(--brand-gold);
+    }
+
+    .contact-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(20px, 4vw, 32px);
+      align-items: stretch;
+    }
+
+    .detail-block {
+      padding: clamp(20px, 3vw, 32px);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(54, 71, 57, 0.08);
+      box-shadow: 0 18px 40px rgba(17, 26, 20, 0.12);
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-block span {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .detail-block p {
+      font-size: 1.1rem;
+      color: var(--text-body);
+    }
+
+    .detail-block .highlight {
+      font-weight: 600;
+      color: var(--brand-forest);
+    }
+
+    .apply-banner {
+      padding: clamp(30px, 5vw, 48px);
+      border-radius: clamp(26px, 5vw, 38px);
+      background:
+        linear-gradient(135deg, rgba(186, 159, 89, 0.25), rgba(54, 71, 57, 0.1)),
+        rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(54, 71, 57, 0.1);
+      box-shadow: 0 32px 60px rgba(17, 26, 20, 0.12);
+      display: grid;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .apply-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -0.01em;
+      color: var(--brand-forest);
+    }
+
+    .apply-banner p {
+      color: var(--text-body);
+      font-size: 1.05rem;
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      color: rgba(16, 22, 18, 0.65);
+      font-size: 0.95rem;
+      padding: 32px 30px 48px;
+    }
+
+    .footer a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(186, 159, 89, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-group .cta-primary,
+      .cta-group .cta-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: 100%;
+        padding-inline: clamp(18px, 8vw, 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="masthead">
+      <div data-component="global-header"></div>
+
+      <section class="contact-hero" id="contact-hero">
+        <div class="contact-hero-content">
+          <p class="hero-eyebrow">Contact</p>
+          <h1>Let's get acquainted.</h1>
+          <p>Every conversation is an opportunity to explore what’s possible together. Reach out, share where you’re at, and we’ll determine the most supportive next step for your journey.</p>
+          <div class="cta-group">
+            <a class="cta-primary" href="mailto:brian@awakeningwithbrian.com">Email Brian Directly</a>
+            <a class="cta-secondary" href="video-application.html">Start the Application</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-label="Contact information" class="contact-grid">
+      <article class="contact-card">
+        <h3>Direct email</h3>
+        <p>Share context, questions, or collaboration ideas. Expect a thoughtful reply within 2 business days.</p>
+        <strong><a href="mailto:brian@awakeningwithbrian.com">brian@awakeningwithbrian.com</a></strong>
+      </article>
+      <article class="contact-card">
+        <h3>Coaching inquiries</h3>
+        <p>If you're interested in my coaching or signature programs, you must apply below before we meet. This keeps the work intentional and aligned.</p>
+        <strong><a href="video-application.html">Submit your application first</a></strong>
+      </article>
+      <article class="contact-card">
+        <h3>Media & partnerships</h3>
+        <p>For podcast interviews, retreats, or strategic partnerships, please outline your vision and timeline so we can plug in seamlessly.</p>
+        <strong><a href="mailto:media@awakeningwithbrian.com">media@awakeningwithbrian.com</a></strong>
+      </article>
+    </section>
+
+    <section class="contact-detail-grid" aria-label="Connection details">
+      <article class="detail-block">
+        <span>Email cadence</span>
+        <p class="highlight">Mon – Thu, 9a–4p PT</p>
+        <p>Weekends are for restoration. Expect responses during these windows.</p>
+      </article>
+      <article class="detail-block">
+        <span>Community experiences</span>
+        <p class="highlight">Live breathwork every 3rd Sunday</p>
+        <p>Subscribe via email to receive invitations and early access.</p>
+      </article>
+      <article class="detail-block">
+        <span>Stay connected</span>
+        <p class="highlight">Instagram • YouTube • Podcast</p>
+        <p>Follow along for live drops, teachings, and honest conversations.</p>
+      </article>
+    </section>
+
+    <section class="apply-banner" aria-labelledby="apply-title">
+      <h2 id="apply-title">Ready to explore 1:1 mentorship?</h2>
+      <p>If you're feeling the pull, the first step is to apply. I'll review your submission, and if we're aligned, we'll schedule a private connection call.</p>
+      <div class="cta-group">
+        <a class="cta-primary" href="video-application.html">Apply for Coaching</a>
+        <a class="cta-secondary" href="mailto:brian@awakeningwithbrian.com?subject=Coaching%20Question">Ask a Question</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ©2025 Awakening With Brian. All rights reserved. <a href="#privacy">Privacy Policy</a>
+  </footer>
+
+</body>
+</html>
+

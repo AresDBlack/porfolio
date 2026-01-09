@@ -1,0 +1,504 @@
+/* Popup Overlay and Modal Styles with Branding Colors */
+/* All styles use !important to override existing styles */
+
+/* Popup Overlay */
+#overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(10, 10, 10, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* Main Popup Body */
+.popup-body {
+    position: relative !important;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.95) 100%) !important;
+    backdrop-filter: blur(30px) !important;
+    border-radius: 20px !important;
+    border: 2px solid rgba(255, 235, 59, 0.3) !important;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 235, 59, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    max-width: 60vw !important;
+    max-height: 90vh !important;
+    width: 100% !important;
+    overflow-y: auto !important;
+    animation: popupSlideIn 0.4s ease-out !important;
+}
+
+/* Popup Animation */
+@keyframes popupSlideIn {
+    from {
+        opacity: 0 !important;
+        transform: scale(0.8) translateY(50px) !important;
+    }
+    to {
+        opacity: 1 !important;
+        transform: scale(1) translateY(0) !important;
+    }
+}
+
+/* Close Button */
+.closeLPModal {
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    width: 40px !important;
+    height: 40px !important;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 10001 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(255, 235, 59, 0.4) !important;
+}
+
+.closeLPModal:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 20px rgba(255, 235, 59, 0.6) !important;
+}
+
+.closeLPModal img {
+    width: 20px !important;
+    height: 20px !important;
+    filter: brightness(0) !important;
+}
+
+/* Form Container */
+.container-order-form-two-step {
+    padding: 40px !important;
+    background: transparent !important;
+}
+
+/* Form Step Headers */
+.form-step {
+    text-align: center !important;
+    margin-bottom: 30px !important;
+}
+
+.form-heading {
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 10px !important;
+    text-shadow: 0 0 20px rgba(255, 235, 59, 0.3) !important;
+}
+
+.form-sub-heading {
+    font-size: 1.2rem !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500 !important;
+}
+
+/* Form Body */
+.form-body {
+    background: transparent !important;
+}
+
+/* Form Sections */
+.info, .shipping, .payment-content {
+    margin-bottom: 30px !important;
+}
+
+/* Form Inputs */
+.form-input {
+    width: 100% !important;
+    padding: 15px 20px !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    transition: all 0.3s ease !important;
+    backdrop-filter: blur(10px) !important;
+    box-sizing: border-box !important;
+    margin-bottom: 15px !important;
+}
+
+.form-input:focus {
+    outline: none !important;
+    border-color: #ffeb3b !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 0 0 3px rgba(255, 235, 59, 0.2), 0 0 20px rgba(255, 235, 59, 0.1) !important;
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Select Dropdown */
+.form-input select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 15px 20px !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+}
+
+.form-input select:focus {
+    border-color: #ffeb3b !important;
+    box-shadow: 0 0 0 3px rgba(255, 235, 59, 0.2) !important;
+}
+
+/* Section Titles */
+.shipping-title-wrapp, .payment-title-wrapp {
+    margin-bottom: 20px !important;
+}
+
+.address-title, .payment-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 10px !important;
+}
+
+.shipping-bar, .payment-bar {
+    display: none;
+    height: 3px !important;
+    background: linear-gradient(90deg, #ffeb3b, #ffc107, #ff9800) !important;
+    border-radius: 2px !important;
+    width: 100px !important;
+    margin: 10px;
+}
+
+/* Shipping Input Split */
+.shipping-input-split {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 15px !important;
+}
+
+/* Address Autocomplete */
+.hl-address-autocomplete-input-wrapper {
+    position: relative !important;
+}
+
+.hl-oc-address-autocomplete-search {
+    position: absolute !important;
+    right: 15px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #ffeb3b !important;
+}
+
+/* Product Detail Section */
+.product-detail {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.product-title {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr 1fr !important;
+    gap: 15px !important;
+    margin-bottom: 15px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.product-title .item {
+    font-weight: 600 !important;
+    color: #ffeb3b !important;
+    font-size: 0.9rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.divider-product {
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    margin: 10px 0 !important;
+}
+
+/* Coupon Container */
+.coupon-container {
+    background: rgba(255, 235, 59, 0.1) !important;
+    border: 1px solid rgba(255, 235, 59, 0.3) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+}
+
+.coupon-text-container {
+    display: flex !important;
+    gap: 10px !important;
+    align-items: center !important;
+}
+
+.coupon-input {
+    flex: 1 !important;
+    margin-bottom: 0 !important;
+}
+
+.apply-btn {
+    background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 15px 25px !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3) !important;
+}
+
+.apply-btn:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4) !important;
+}
+
+.apply-btn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Payment Form */
+.payment-form {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Stripe Element */
+.StripeElement {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 15px 20px !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease !important;
+}
+
+.StripeElement:focus {
+    border-color: #ffeb3b !important;
+    box-shadow: 0 0 0 3px rgba(255, 235, 59, 0.2) !important;
+}
+
+/* Complete Order Button */
+.form-btn {
+    width: 100% !important;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107, #ff9800) !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 20px 30px !important;
+    border-radius: 12px !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    margin-top: 20px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 25px rgba(255, 235, 59, 0.3) !important;
+    animation: buttonPulse 2s ease-in-out infinite !important;
+}
+
+.form-btn::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+    transition: left 0.6s ease !important;
+}
+
+.form-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 35px rgba(255, 235, 59, 0.4) !important;
+}
+
+.form-btn:hover::before {
+    left: 100% !important;
+}
+
+.form-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+@keyframes buttonPulse {
+    0%, 100% { 
+        box-shadow: 0 8px 25px rgba(255, 235, 59, 0.3) !important; 
+    }
+    50% { 
+        box-shadow: 0 12px 35px rgba(255, 235, 59, 0.5) !important; 
+    }
+}
+
+/* Button Content */
+.cart-icon {
+    margin-right: 10px !important;
+    font-size: 1.2rem !important;
+}
+
+.main-text {
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+}
+
+.sub-text {
+    font-size: 0.9rem !important;
+    opacity: 0.8 !important;
+}
+
+/* Order Form Footer */
+.order-form-footer {
+    text-align: center !important;
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.order-form-footer span {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .popup-body {
+        max-width: 95vw !important;
+        max-height: 95vh !important;
+        margin: 10px !important;
+    }
+    
+    .container-order-form-two-step {
+        padding: 20px !important;
+    }
+    
+    .form-heading {
+        font-size: 1.5rem !important;
+    }
+    
+    .form-sub-heading {
+        font-size: 1rem !important;
+    }
+    
+    .shipping-input-split {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    .product-title {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    .coupon-text-container {
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+    
+    .apply-btn {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-body {
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .container-order-form-two-step {
+        padding: 15px !important;
+    }
+    
+    .form-heading {
+        font-size: 1.3rem !important;
+    }
+    
+    .form-input {
+        padding: 12px 15px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .form-btn {
+        padding: 15px 20px !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .popup-body,
+    .form-btn,
+    .apply-btn,
+    .closeLPModal {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Focus states for keyboard navigation */
+.form-input:focus,
+.form-btn:focus,
+.apply-btn:focus,
+.closeLPModal:focus {
+    outline: 2px solid #ffeb3b !important;
+    outline-offset: 2px !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .popup-body {
+        background: #000000 !important;
+        border: 2px solid #ffffff !important;
+    }
+    
+    .form-input {
+        border: 2px solid #ffffff !important;
+        background: #000000 !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

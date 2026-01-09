@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | The Smart Human</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f0f2f2;
+        --navy: #2e4a70;
+        --deep-navy: #2c5f7c;
+        --teal: #4a9ba8;
+        --gold: #cf8a40;
+        --slate: #1f2a36;
+        --text: #1e2833;
+        --glow: rgba(74, 155, 168, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 15% 20%, var(--glow), transparent),
+          radial-gradient(circle at 85% 30%, rgba(207, 138, 64, 0.2), transparent),
+          var(--light);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        padding: 2rem clamp(1rem, 3vw, 3rem);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 10% -10%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.35), transparent 65%);
+        filter: blur(0);
+        opacity: 0.5;
+        z-index: 0;
+        animation: floatOrb 18s ease-in-out infinite;
+      }
+
+      body::after {
+        top: -15%;
+        right: -5%;
+        left: auto;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.25), transparent 70%);
+        animation-duration: 22s;
+        animation-direction: reverse;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(2rem, 3vw, 4rem);
+        z-index: 1;
+      }
+
+      .orb,
+      .orb::after,
+      .orb::before {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(0px);
+      }
+
+      .orb {
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        right: -80px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.8), transparent);
+        opacity: 0.5;
+        transition: transform 0.3s ease;
+      }
+
+      .orb::before {
+        content: "";
+        width: 220px;
+        height: 220px;
+        bottom: -100px;
+        left: -140px;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.6), transparent);
+      }
+
+      .orb::after {
+        content: "";
+        width: 180px;
+        height: 180px;
+        top: 60px;
+        right: 200px;
+        background: radial-gradient(circle, rgba(46, 74, 112, 0.6), transparent);
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        position: relative;
+        z-index: 50;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        z-index: 10;
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.15),
+          rgba(207, 138, 64, 0.15)
+        );
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        font-weight: 500;
+        color: var(--slate);
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+        color: var(--slate);
+        text-decoration: none;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transform-origin: center;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 230px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--slate);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--deep-navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.8);
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-toggle:hover {
+        border-color: rgba(74, 155, 168, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--slate);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle span::before {
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        top: 6px;
+        background: rgb(0 0 0 / 80%);
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: clamp(2rem, 6vw, 4rem);
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero-title {
+        font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+        line-height: 1.05;
+        color: var(--slate);
+        margin: 1rem 0;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: rgba(31, 42, 54, 0.85);
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-body {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(30, 40, 51, 0.85);
+        margin-bottom: 2rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        border-radius: 999px;
+        border: 1px solid transparent;
+        padding: 0.85rem 1.6rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .btn.gold {
+        background: linear-gradient(120deg, var(--gold), #f3b263);
+        color: var(--light);
+        box-shadow: 0 12px 30px rgba(207, 138, 64, 0.35);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn.gold:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        border-color: rgba(46, 74, 112, 0.2);
+        color: var(--navy);
+      }
+
+      .btn.ghost:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+        transform: translateY(-2px);
+      }
+
+      .quote {
+        font-style: italic;
+        color: rgba(46, 74, 112, 0.9);
+        margin-top: 1rem;
+      }
+
+      .quote cite {
+        display: block;
+        font-style: normal;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        color: var(--slate);
+      }
+
+      .hero-visual {
+        background: linear-gradient(
+            145deg,
+            rgba(31, 42, 54, 0.8),
+            rgba(46, 74, 112, 0.4)
+          ),
+          url("https://img1.wsimg.com/isteam/stock/uWVPyJJYrgFoopjjn/:/rs=w:1160,h:773")
+            center/cover no-repeat;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        border-radius: 28px;
+        padding: 2rem;
+        box-shadow: 0 20px 60px rgba(46, 74, 112, 0.15);
+        position: relative;
+        overflow: hidden;
+        color: var(--light);
+      }
+
+      .hero-visual::after {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border-radius: 24px;
+        border: 1px dashed rgba(74, 155, 168, 0.4);
+        pointer-events: none;
+      }
+
+      .metric-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .metric-card {
+        padding: 1.25rem;
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        background: rgba(240, 242, 242, 0.7);
+      }
+
+      .metric-label {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(46, 74, 112, 0.7);
+        margin-bottom: 0.35rem;
+      }
+
+      .metric-value {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--deep-navy);
+      }
+
+      .about {
+        margin-top: clamp(2.5rem, 5vw, 4.5rem);
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: clamp(1.8rem, 4vw, 3rem);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
+          0 20px 50px rgba(31, 42, 54, 0.08);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem);
+      }
+
+      .section-tag {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--teal);
+      }
+
+      .about-profile h2 {
+        font-size: clamp(1.9rem, 3vw, 2.7rem);
+        margin: 0.5rem 0 1rem;
+        color: var(--slate);
+      }
+
+      .about p {
+        color: rgba(30, 40, 51, 0.85);
+        line-height: 1.65;
+        margin-bottom: 1rem;
+      }
+
+      .about-stats {
+        display: flex;
+        gap: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(46, 74, 112, 0.1);
+      }
+
+      .about-stats .label {
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(46, 74, 112, 0.65);
+        margin-bottom: 0.4rem;
+      }
+
+      .about-stats strong {
+        color: var(--deep-navy);
+      }
+
+      .about-figure {
+        margin-top: 1.5rem;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        box-shadow: 0 16px 40px rgba(31, 42, 54, 0.15);
+      }
+
+      .about-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .about-quote {
+        position: relative;
+        padding: 1.75rem;
+        border-radius: 24px;
+        background: radial-gradient(
+            circle at top right,
+            rgba(74, 155, 168, 0.15),
+            transparent 55%
+          ),
+          var(--light);
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 18px 50px rgba(46, 74, 112, 0.12);
+      }
+
+      .quote-mark {
+        font-size: 3.5rem;
+        color: var(--gold);
+        line-height: 0.8;
+        margin-bottom: 0.5rem;
+      }
+
+      .quote-author {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        color: rgba(30, 40, 51, 0.85);
+        font-weight: 500;
+      }
+
+      .gallery {
+        margin-top: clamp(1.5rem, 4vw, 3rem);
+      }
+
+      .carousel-marquee {
+        display: flex;
+        gap: 2rem;
+        overflow: hidden;
+      }
+
+      .carousel-strip {
+        display: flex;
+        gap: 1rem;
+        animation: banner-scroll 26s linear infinite;
+      }
+
+      .carousel-strip:hover {
+        animation-play-state: paused;
+      }
+
+      .carousel-item {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: clamp(80px, 10vw, 120px);
+        padding: 0.4rem;
+      }
+
+      .carousel-item img {
+        max-width: 100%;
+        height: 100px;
+        object-fit: contain;
+        display: block;
+      }
+
+      @keyframes banner-scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: row;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        nav {
+          position: absolute;
+          top: calc(100% + 0.75rem);
+          right: 0;
+          width: min(320px, 90vw);
+          border-radius: 24px;
+          padding: 0.75rem;
+          box-shadow: 0 20px 50px rgba(31, 42, 54, 0.18);
+          display: none;
+          flex: initial;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+
+        .nav-link,
+        .nav-dropdown > summary {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav-list-cta {
+          display: block;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .page {
+          padding: 2rem 0.5rem;
+          border-radius: 24px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .about-stats {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+
+      .accolades {
+        margin-top: clamp(2.5rem, 5vw, 4.5rem);
+        display: grid;
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .section-header h2 {
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        color: var(--slate);
+      }
+
+      .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .award-card {
+        padding: 1.5rem;
+        border-radius: 24px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 16px 35px rgba(31, 42, 54, 0.08);
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.9rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .award-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        padding: 1px;
+        background: linear-gradient(130deg, rgba(74, 155, 168, 0.4), transparent);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .award-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 45px rgba(31, 42, 54, 0.14);
+      }
+
+      .award-pill {
+        grid-column: 1 / -1;
+        justify-self: flex-start;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(74, 155, 168, 0.15);
+        color: var(--teal);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+      }
+
+      .award-card strong {
+        grid-column: 2 / -1;
+        font-size: 1.15rem;
+        color: var(--slate);
+      }
+
+      .award-meta {
+        grid-column: 2 / -1;
+        color: rgba(30, 40, 51, 0.75);
+        font-size: 0.95rem;
+      }
+
+      .award-range {
+        grid-column: 2 / -1;
+        margin-top: auto;
+        font-weight: 600;
+        color: var(--deep-navy);
+        letter-spacing: 0.05em;
+      }
+
+      .award-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(46, 74, 112, 0.95), var(--deep-navy));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 1.2rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          0 12px 30px rgba(31, 42, 54, 0.2);
+      }
+
+      .pubs-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      .pub-card {
+        padding: 2rem;
+        border-radius: 34px;
+        background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), rgba(240, 242, 242, 0.8));
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 30px 60px rgba(31, 42, 54, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .pub-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .pub-title {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .pub-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #233046, #375477);
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        font-size: 1.4rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          0 12px 25px rgba(31, 42, 54, 0.2);
+      }
+
+      .pub-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .pub-card h3 {
+        font-size: 1.45rem;
+        color: var(--slate);
+      }
+
+      .pub-subtitle {
+        font-size: 0.95rem;
+        color: rgba(30, 40, 51, 0.7);
+      }
+
+      .pub-pill {
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(74, 155, 168, 0.12);
+        border: 1px solid rgba(74, 155, 168, 0.2);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--deep-navy);
+      }
+
+      .pub-body {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .pub-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        color: rgba(30, 40, 51, 0.85);
+      }
+
+      .pub-list li {
+        padding-left: 1.2rem;
+        position: relative;
+      }
+
+      .pub-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.65rem;
+        width: 8px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--gold);
+      }
+
+      .pub-meta {
+        display: flex;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(30, 40, 51, 0.6);
+      }
+
+      .pub-link {
+        align-self: flex-start;
+        font-weight: 600;
+        color: var(--deep-navy);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.95rem;
+      }
+
+      .pub-link::after {
+        content: "→";
+        font-size: 1rem;
+      }
+
+      .books {
+        margin-top: clamp(2rem, 5vw, 4rem);
+        padding: 0;
+      }
+
+      .book-grid {
+        display: flex;
+        gap: clamp(1rem, 2vw, 2rem);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .book-card {
+        flex: 1 1 220px;
+        max-width: 320px;
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(46, 74, 112, 0.05);
+      }
+
+      .book-card img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+
+      .speaking-list,
+      .media-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+
+      @media (max-width: 720px) {
+        .awards-grid {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+      }
+
+      .speaking-chip,
+      .media-chip {
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(240, 242, 242, 0.6);
+        color: rgba(30, 40, 51, 0.9);
+        font-size: 0.9rem;
+        white-space: nowrap;
+        animation: badgePulse 6s ease-in-out infinite;
+      }
+
+      .media-chip:nth-child(3n) {
+        animation-delay: 1.5s;
+      }
+
+      .media-chip:nth-child(3n + 1) {
+        animation-delay: 3s;
+      }
+
+      @keyframes badgePulse {
+        0% {
+          transform: translateY(0);
+          box-shadow: 0 0 0 rgba(74, 155, 168, 0);
+        }
+        50% {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 18px rgba(74, 155, 168, 0.25);
+          background: rgba(240, 242, 242, 0.9);
+        }
+        100% {
+          transform: translateY(0);
+          box-shadow: 0 0 0 rgba(74, 155, 168, 0);
+        }
+      }
+
+      .venue-grid {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .venue-card {
+        padding: 0.75rem 1rem;
+        border-radius: 18px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        color: rgba(30, 40, 51, 0.9);
+        box-shadow: 0 10px 20px rgba(31, 42, 54, 0.08);
+        position: relative;
+        overflow: hidden;
+        animation: venueFloat 6s ease-in-out infinite;
+        width: fit-content;
+        justify-self: flex-start;
+        white-space: nowrap;
+      }
+
+      .venue-card::after {
+        content: "";
+        position: absolute;
+        inset: -40% 0 auto;
+        height: 40%;
+        background: linear-gradient(90deg, transparent, rgba(74, 155, 168, 0.25), transparent);
+        transform: translateY(100%);
+        animation: venueShine 6s ease-in-out infinite;
+      }
+
+      .venue-card:nth-child(2n) {
+        animation-delay: 1.5s;
+      }
+
+      .venue-card:nth-child(3n) {
+        animation-delay: 3s;
+      }
+
+      @keyframes venueFloat {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes venueShine {
+        0% {
+          transform: translate(-100%, 100%);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(200%, -100%);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        margin-top: clamp(2rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        border-radius: 28px;
+        border: 1px solid rgba(30, 40, 51, 0.08);
+        background: linear-gradient(135deg, rgba(74, 155, 168, 0.15), rgba(255, 255, 255, 0.8));
+        box-shadow: 0 15px 35px rgba(31, 42, 54, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        color: rgba(30, 40, 51, 0.85);
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .footer-brand {
+        max-width: 360px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-weight: 600;
+        color: #1f2a36;
+      }
+
+      .footer-links a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      .footer-links a:hover {
+        border-color: rgba(30, 40, 51, 0.3);
+      }
+
+      .footer-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+      }
+
+      .footer-social a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: rgba(30, 40, 51, 0.8);
+        text-decoration: none;
+        border: 1px solid rgba(30, 40, 51, 0.1);
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+      }
+
+      .footer-social a:hover {
+        border-color: rgba(74, 155, 168, 0.4);
+        color: var(--teal);
+      }
+
+      .social-icon {
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .social-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+      }
+
+      .social-icon svg polygon,
+      .social-icon svg circle.fill {
+        fill: currentColor;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate3d(10%, -5%, 0) scale(1.1);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translate3d(-5%, 10%, 0) scale(1);
+          opacity: 0.35;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb" aria-hidden="true"></div>
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link active" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-tag">The Smart Human</span>
+          <h1 class="hero-title">Learn how to live healthier and toxin-free</h1>
+          <p class="hero-subtitle">with Dr. Aly Cohen</p>
+          <p class="hero-body">
+            Intro to toxin-free living. Everybody can become a “Smart Human” if
+            the appropriate information is presented. Knowing the potential
+            threats in your environment empowers you to choose better.
+          </p>
+          <div class="hero-actions">
+            <a class="btn gold" href="books.html">Order New Book</a>
+            <a class="btn ghost" href="curricula.html">Explore Academy</a>
+          </div>
+          <p class="quote">
+            “Learn how to live healthier and toxin-free with Dr. Aly Cohen.”
+            <cite>— Aly Cohen MD, Founder of The Smart Human</cite>
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-label">Program Focus</div>
+              <div class="metric-value">Toxin-Free</div>
+              <p>Smart habits for everyday resilience.</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-label">Community</div>
+              <div class="metric-value">12K+</div>
+              <p>Students empowered through the Smart Human Academy.</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-label">Resources</div>
+              <div class="metric-value">24/7</div>
+              <p>Guides, live sessions, and personalized support.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="about-grid">
+          <article class="about-profile">
+            <p class="section-tag">About Section</p>
+            <h2>Dr. Aly Cohen is a clinician and researcher</h2>
+            <p>
+              She is an author and collaborator for Dr. Andrew Weil's Healthy Living
+              Guide Series, bringing evidence-based guidance to integrative
+              wellness and toxin-free living.
+            </p>
+            <div class="about-stats">
+              <div>
+                <span class="label">Role</span>
+                <strong>Founder, The Smart Human</strong>
+              </div>
+              <div>
+                <span class="label">Expertise</span>
+                <strong>Environmental Health</strong>
+              </div>
+            </div>
+            <figure class="about-figure">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/886C1AD1-F24E-41DC-98A1-E80F1A37F507.jpg/:/cr=t:6.23%25,l:0%25,w:100%25,h:60.33%25/rs=w:727,h:547,cg=true"
+                alt="Dr. Aly Cohen speaking on stage"
+              />
+            </figure>
+          </article>
+
+          <article class="about-quote">
+            <div class="quote-mark">“</div>
+            <p>
+              Drs. Cohen and Frederick vom Saal have produced a book for the reading
+              public, a volume in Oxford Dr. Weil's Healthy Living Guides. It not only
+              summarizes the best evidence about environmental toxins, it gives
+              practical advice about what you can do to reduce the risk of being harmed
+              by them.
+            </p>
+            <p>
+              I have long stressed the basic elements of healthy living: good
+              nutrition, regular physical activity, adequate rest and sleep, practices
+              to neutralize harmful effects of stress and optimize mental and emotional
+              wellness, and wise use of preventative medical services. Sad to say, I
+              must now add to that list: awareness of environmental toxins and hazards
+              and ways to protect yourself from them. This book gives you the
+              information you need.
+            </p>
+            <div class="quote-author">
+              <strong>Andrew Weil, MD</strong>
+              <span>Founder & Director / Professor of Medicine and Public Health</span>
+              <span>Lovell-Jones Endowed Chair in Integrative Medicine</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <div class="carousel-marquee">
+          <div class="carousel-strip">
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image0%20(2).jpeg"
+                alt="Dr. Aly Cohen speaking at an event"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image1.png"
+                alt="Award certificate for Dr. Aly Cohen"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image2.png"
+                alt="Media feature collage"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/JERSEYCHOICEDOCTOR2023WEB.png"
+                alt="Jersey Choice Doctor badge 2023"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/TopDoctors_2023_Color-3-300x300.png"
+                alt="Top Doctors 2023 badge"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5054.jpg"
+                alt="Dr. Aly Cohen at a book signing"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/2025.jpg"
+                alt="2025 award recognition"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/unnamed.png"
+                alt="Media appearance graphic"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5388.jpg"
+                alt="Event photo with audience"
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5342.jpg"
+                alt="Dr. Aly Cohen with colleagues"
+              />
+            </figure>
+          </div>
+          <div class="carousel-strip" aria-hidden="true">
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image0%20(2).jpeg"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image1.png"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/image2.png"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/JERSEYCHOICEDOCTOR2023WEB.png"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/TopDoctors_2023_Color-3-300x300.png"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5054.jpg"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/2025.jpg"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/unnamed.png"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5388.jpg"
+                alt=""
+              />
+            </figure>
+            <figure class="carousel-item">
+              <img
+                src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/IMG_5342.jpg"
+                alt=""
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="accolades">
+        <div class="section-header">
+          <p class="section-tag">Awards</p>
+          <h2>Recognized for excellence and advocacy</h2>
+        </div>
+        <div class="awards-grid">
+          <div class="award-card">
+            <span class="award-pill">Multi-year honor</span>
+            <div class="award-icon" aria-hidden="true">★</div>
+            <strong>Voted Top Doc NJ</strong>
+            <span class="award-meta">Rheumatology excellence</span>
+            <p class="award-range">2016 — 2025</p>
+          </div>
+          <div class="award-card">
+            <span class="award-pill">Castle Connolly</span>
+            <div class="award-icon" aria-hidden="true">♛</div>
+            <strong>Exceptional Women in Medicine</strong>
+            <span class="award-meta">National recognition in integrative medicine</span>
+            <p class="award-range">2018 — 2025</p>
+          </div>
+          <div class="award-card">
+            <span class="award-pill">Feature</span>
+            <div class="award-icon" aria-hidden="true">✦</div>
+            <strong>Featured Top Doc</strong>
+            <span class="award-meta">Philadelphia Magazine & New York Magazine</span>
+            <p class="award-range">Editorial spotlight</p>
+          </div>
+          <div class="award-card">
+            <span class="award-pill">Education impact</span>
+            <div class="award-icon" aria-hidden="true">✎</div>
+            <strong>2015 Healthcare Heroes Award</strong>
+            <span class="award-meta">Outstanding health education, New Jersey</span>
+            <p class="award-range">2015</p>
+          </div>
+          <div class="award-card">
+            <span class="award-pill">Humanitarian</span>
+            <div class="award-icon" aria-hidden="true">❤</div>
+            <strong>2016 Burton L. Eichler Award</strong>
+            <span class="award-meta">Humanitarian recognition</span>
+            <p class="award-range">2016</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="accolades">
+        <div class="section-header">
+          <p class="section-tag">Publications & Keynotes</p>
+          <h2>Publications & notable speaking engagements</h2>
+        </div>
+        <div class="pubs-grid">
+          <article class="pub-card">
+            <div class="pub-header">
+              <div class="pub-title">
+                <div class="pub-icon" aria-hidden="true">📘</div>
+                <div class="pub-heading">
+                  <h3>Co-Editor / Author</h3>
+                  <p class="pub-subtitle">Guidebooks for modern environmental wellness</p>
+                </div>
+              </div>
+              <span class="pub-pill">Oxford Press</span>
+            </div>
+            <div class="pub-body">
+              <ul class="pub-list">
+                <li>Non-Toxic: Guide to Living Healthy in a Chemical World, 2020</li>
+                <li>Integrative Environmental Medicine, Weil Series, 2017</li>
+              </ul>
+              <div class="pub-meta">
+                <span>Global Distribution</span>
+                <span>Weil Healthy Living Guides</span>
+              </div>
+              <a class="pub-link" href="books.html">Preview chapters</a>
+            </div>
+          </article>
+          <article class="pub-card">
+            <div class="pub-header">
+              <div class="pub-title">
+                <div class="pub-icon" aria-hidden="true">🎤</div>
+                <div class="pub-heading">
+                  <h3>Speaking & Media</h3>
+                  <p class="pub-subtitle">Keynotes, panels, and expert commentary</p>
+                </div>
+              </div>
+              <span class="pub-pill">On Stage</span>
+            </div>
+            <div class="pub-body">
+              <ul class="pub-list">
+                <li>TEDx Talk: “How to Protect your Kids from Toxic Chemicals”</li>
+                <li>Medical schools, research institutes, and global conferences.</li>
+              </ul>
+              <div class="venue-grid">
+                <div class="venue-card">Cleveland Clinic</div>
+                <div class="venue-card">Princeton University</div>
+                <div class="venue-card">Penn Medicine</div>
+                <div class="venue-card">Dupont Children's Hospital</div>
+                <div class="venue-card">Harvard Club</div>
+                <div class="venue-card">Mount Sinai</div>
+                <div class="venue-card">IFM</div>
+                <div class="venue-card">Gordon Research</div>
+              </div>
+              <a class="pub-link" href="SpeakingEngagements.html">Request Dr. Cohen</a>
+            </div>
+          </article>
+        </div>
+        <div class="section-header" style="margin-top: 1.5rem">
+          <p class="section-tag">Editorial Contributions & Guest Appearances</p>
+          <h2>Featured in leading publications</h2>
+        </div>
+        <div class="media-list">
+          <span class="media-chip">Time Magazine</span>
+          <span class="media-chip">New York Times</span>
+          <span class="media-chip">U.S. News & World Report</span>
+          <span class="media-chip">Fox News NY</span>
+          <span class="media-chip">NewsNation</span>
+          <span class="media-chip">EverydayHealth.com</span>
+          <span class="media-chip">Healthline.com</span>
+          <span class="media-chip">Parade.com</span>
+          <span class="media-chip">Reframe.com</span>
+          <span class="media-chip">HealthCentral.com</span>
+          <span class="media-chip">Women's Running Magazine</span>
+          <span class="media-chip">Princeton Magazine</span>
+          <span class="media-chip">Grid Magazine</span>
+          <span class="media-chip">Healthy Living Magazine</span>
+          <span class="media-chip">Thrillist.com</span>
+          <span class="media-chip">Firstforwomen.com</span>
+          <span class="media-chip">WebMD</span>
+          <span class="media-chip">Good Housekeeping</span>
+          <span class="media-chip">Integrative & Complementary Therapies</span>
+          <span class="media-chip">Breast Cancer Fund</span>
+          <span class="media-chip">Environmental Working Group</span>
+          <span class="media-chip">Women's Voices for the Earth</span>
+          <span class="media-chip">Cancer Schmancer (Medical Board Advisor)</span>
+        </div>
+      </section>
+
+      <section class="books" aria-label="Featured books by Dr. Aly Cohen">
+        <div class="book-grid">
+          <figure class="book-card">
+            <img
+              src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/blob-187fc74.png/:/rs=w:4605,m"
+              alt="The Smart Human book cover"
+            />
+          </figure>
+          <figure class="book-card">
+            <img
+              src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Non-toxic-800.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg=true"
+              alt="Non-Toxic book cover"
+            />
+          </figure>
+          <figure class="book-card">
+            <img
+              src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Screenshot%202024-01-11%20at%201.25.34%E2%80%AFPM.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:650,cg=true"
+              alt="Integrative Environmental Medicine book cover"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-content">
+          <div class="footer-brand">
+            <p>Copyright © 2025 Aly Cohen, MD - All Rights Reserved.</p>
+          </div>
+          <div class="footer-links" aria-label="Footer navigation">
+            <a href="Home.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="podcast.html">Podcast</a>
+            <a href="About.html">About</a>
+            <a href="practice.html">Our Practice</a>
+            <a href="NewPatientInformation.html">New Patient Information</a>
+            <a href="https://thesmarthuman.com">The Smart Human Website</a>
+          </div>
+        </div>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.facebook.com/TheSmartHuman" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </span>
+            Facebook
+          </a>
+          <a href="https://www.instagram.com/thesmarthuman/" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </span>
+            Instagram
+          </a>
+          <a href="https://www.linkedin.com/in/aly-cohen-md-facr-0b570749/" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2" />
+              </svg>
+            </span>
+            LinkedIn
+          </a>
+          <a href="https://www.tiktok.com/@thesmarthuman" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18V5l12-2v13" />
+                <path d="M9 9l12-2" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="21" cy="16" r="3" />
+              </svg>
+            </span>
+            TikTok
+          </a>
+          <a href="https://x.com/TheSmartHuman" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line x1="4" y1="4" x2="20" y2="20" />
+                <line x1="4" y1="20" x2="20" y2="4" />
+              </svg>
+            </span>
+            X
+          </a>
+          <a href="https://www.youtube.com/c/TheSmartHuman" target="_blank" rel="noreferrer noopener">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M2.5 7.5c0-1.74 1.41-3.15 3.15-3.15h12.7c1.74 0 3.15 1.41 3.15 3.15v6.9c0 1.74-1.41 3.15-3.15 3.15H5.65c-1.74 0-3.15-1.41-3.15-3.15z" />
+                <polygon points="10 15 15 12 10 9 10 15" />
+              </svg>
+            </span>
+            YouTube
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const orb = document.querySelector(".orb");
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      document.addEventListener("pointermove", (event) => {
+        if (!orb) return;
+        const { innerWidth, innerHeight } = window;
+        const x = (event.clientX / innerWidth - 0.5) * 40;
+        const y = (event.clientY / innerHeight - 0.5) * 40;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+
+      const strips = document.querySelectorAll(".carousel-strip");
+      const syncAnimation = () => {
+        strips.forEach((strip) => {
+          strip.style.animationDuration =
+            window.innerWidth < 640 ? "18s" : "26s";
+        });
+      };
+
+      window.addEventListener("resize", syncAnimation);
+      syncAnimation();
+    </script>
+  </body>
+</html>
+

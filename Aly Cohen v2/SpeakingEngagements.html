@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speaking Engagements | Dr. Aly Cohen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f8fafa;
+        --navy: #2e4a70;
+        --deep-navy: #1f2a36;
+        --teal: #4a9ba8;
+        --emerald: #2c7b6c;
+        --gold: #cf8a40;
+        --slate: #4c5b6a;
+        --border: rgba(46, 74, 112, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--deep-navy);
+        background: radial-gradient(circle at 15% 20%, rgba(74, 155, 168, 0.12), transparent 55%),
+          radial-gradient(circle at 85% 30%, rgba(207, 138, 64, 0.12), transparent 60%),
+          #ffffff;
+        min-height: 100vh;
+        padding: 2rem clamp(1rem, 4vw, 3.5rem);
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 12% -10%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.3), transparent 70%);
+        opacity: 0.5;
+        animation: floatOrb 20s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        top: -10%;
+        right: -8%;
+        left: auto;
+        height: 360px;
+        width: 360px;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.22), transparent 70%);
+        animation-duration: 24s;
+        animation-direction: reverse;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: clamp(1.25rem, 4vw, 4rem);
+        border-radius: 32px;
+        backdrop-filter: blur(6px);
+        z-index: 1;
+      }
+
+      .orb {
+        position: absolute;
+        top: -120px;
+        right: -50px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(44, 123, 108, 0.65), transparent 68%);
+        opacity: 0.45;
+        transition: transform 0.3s ease;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 3.5rem;
+        position: relative;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--navy);
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.12),
+          rgba(207, 138, 64, 0.12)
+        );
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--navy);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 230px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--slate);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--deep-navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.85);
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--slate);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle span::before {
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        top: 6px;
+        background: rgb(0 0 0 / 80%);
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: center;
+        margin-bottom: 3.5rem;
+      }
+
+      .hero-text small {
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--emerald);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .hero-text h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1rem;
+      }
+
+      .hero-text p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: rgba(31, 42, 54, 0.9);
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-list {
+        list-style: none;
+        display: grid;
+        gap: 0.65rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .hero-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-weight: 500;
+        color: var(--deep-navy);
+      }
+
+      .hero-list span {
+        display: inline-flex;
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: var(--emerald);
+        margin-top: 0.35rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        border-radius: 999px;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid transparent;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .btn.solid {
+        background: var(--emerald);
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(44, 123, 108, 0.3);
+      }
+
+      .btn.solid:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(44, 123, 108, 0.35);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        border-color: rgba(44, 123, 108, 0.3);
+        color: var(--emerald);
+      }
+
+      .btn.ghost:hover {
+        background: rgba(44, 123, 108, 0.08);
+      }
+
+      .image-placeholder {
+        width: 100%;
+        min-height: 320px;
+        border-radius: 28px;
+        border: 1px dashed rgba(44, 123, 108, 0.4);
+        background: linear-gradient(135deg, rgba(44, 123, 108, 0.08), rgba(74, 155, 168, 0.08));
+        color: rgba(31, 42, 54, 0.6);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+        margin-bottom: 3.5rem;
+      }
+
+      .metric-card {
+        padding: 1.75rem;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 20px 40px rgba(31, 42, 54, 0.08);
+      }
+
+      .metric-label {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.8rem;
+        color: rgba(31, 42, 54, 0.6);
+      }
+
+      .metric-value {
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 0.4rem 0 0.6rem;
+        color: var(--navy);
+      }
+
+      .metric-card p {
+        color: rgba(31, 42, 54, 0.75);
+        line-height: 1.5;
+      }
+
+      .video-section {
+        margin-bottom: 3.5rem;
+      }
+
+      .section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+      }
+
+      .section-heading p {
+        max-width: 460px;
+        color: rgba(31, 42, 54, 0.75);
+        line-height: 1.6;
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .video-card {
+        border-radius: 24px;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        background: rgba(255, 255, 255, 0.95);
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(31, 42, 54, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .video-card iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+      }
+
+      .video-meta {
+        padding: 1.25rem 1.5rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .video-meta span {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.75rem;
+        color: rgba(31, 42, 54, 0.55);
+      }
+
+      .video-meta h3 {
+        font-size: 1.1rem;
+        color: var(--navy);
+      }
+
+      .video-meta p {
+        color: rgba(31, 42, 54, 0.75);
+        line-height: 1.5;
+      }
+
+      .topics-section {
+        margin-bottom: 3.5rem;
+      }
+
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+
+      .topic-card {
+        border-radius: 20px;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        background: rgba(255, 255, 255, 0.92);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-height: 220px;
+        box-shadow: 0 18px 30px rgba(31, 42, 54, 0.06);
+      }
+
+      .topic-card h3 {
+        font-size: 1.1rem;
+        color: var(--emerald);
+      }
+
+      .topic-card p {
+        color: rgba(31, 42, 54, 0.78);
+        line-height: 1.5;
+      }
+
+      .topic-card ul {
+        list-style: none;
+        margin-top: auto;
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      .topic-card li {
+        font-size: 0.95rem;
+        color: rgba(31, 42, 54, 0.78);
+        position: relative;
+        padding-left: 1rem;
+      }
+
+      .topic-card li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        position: absolute;
+        left: 0;
+        top: 0.45rem;
+      }
+
+      .flow-section {
+        margin-bottom: 3.5rem;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        border-radius: 28px;
+        padding: clamp(1.5rem, 4vw, 2.25rem);
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 24px 45px rgba(31, 42, 54, 0.08);
+      }
+
+      .flow-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .flow-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+
+      .flow-step {
+        border-radius: 18px;
+        border: 1px dashed rgba(44, 123, 108, 0.4);
+        padding: 1.25rem;
+        background: rgba(44, 123, 108, 0.04);
+      }
+
+      .flow-step strong {
+        display: block;
+        color: var(--emerald);
+        margin-bottom: 0.35rem;
+      }
+
+      .flow-step p {
+        color: rgba(31, 42, 54, 0.78);
+        line-height: 1.5;
+      }
+
+      .cta-panel {
+        border-radius: 30px;
+        padding: clamp(1.5rem, 4vw, 2.75rem);
+        background: linear-gradient(135deg, rgba(44, 123, 108, 0.18), rgba(74, 155, 168, 0.2));
+        border: 1px solid rgba(44, 123, 108, 0.3);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        align-items: center;
+        margin-bottom: 3rem;
+      }
+
+      .cta-panel h2 {
+        color: var(--deep-navy);
+      }
+
+      .cta-panel p {
+        color: rgba(31, 42, 54, 0.88);
+        line-height: 1.6;
+        margin: 0.8rem 0 1.25rem;
+      }
+
+      .cta-panel .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .cta-panel .outline {
+        background: transparent;
+        border-color: rgba(46, 74, 112, 0.35);
+        color: var(--navy);
+      }
+
+      .cta-panel .outline:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .cta-panel .details-list {
+        list-style: none;
+        display: grid;
+        gap: 0.5rem;
+        color: var(--deep-navy);
+      }
+
+      footer {
+        text-align: center;
+        color: rgba(31, 42, 54, 0.6);
+        font-size: 0.95rem;
+        padding-top: 1.5rem;
+      }
+
+      @media (max-width: 900px) {
+        header {
+          flex-wrap: wrap;
+        }
+
+        nav {
+          order: 3;
+          width: 100%;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+      .header-cta {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-list-cta {
+        display: block;
+      }
+
+        header.menu-open nav {
+          max-height: 600px;
+          opacity: 1;
+        }
+
+        nav {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+          opacity: 0;
+        }
+
+        header.menu-open nav {
+          margin-top: 1rem;
+          opacity: 1;
+        }
+
+        .cta-panel {
+          text-align: center;
+        }
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate3d(10%, -5%, 0) scale(1.1);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translate3d(-5%, 10%, 0) scale(1);
+          opacity: 0.35;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb" aria-hidden="true"></div>
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary class="active">Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr. Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a class="nav-link active" href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <small>Speaking Engagements</small>
+          <h1>Science-based storytelling that ignites healthier communities.</h1>
+          <p>
+            Dr. Aly Cohen brings complex environmental health research to life with practical,
+            hopeful guidance. From medical conferences to corporate retreats, she equips audiences
+            with actionable strategies for chronic illness prevention.
+          </p>
+          <ul class="hero-list">
+            <li><span></span>Keynotes, panels, fireside chats, and moderated Q&amp;A sessions</li>
+            <li><span></span>Customized content for healthcare, education, policy, and wellness</li>
+            <li><span></span>Interactive learning moments grounded in the latest science</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn solid" href="#speaking-request">Request Dr. Cohen</a>
+            <button class="btn ghost">Download Speaker Kit</button>
+          </div>
+        </div>
+        <div class="image-placeholder">Event Highlight Image Placeholder</div>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-label">Audience Reach</div>
+          <div class="metric-value">50K+</div>
+          <p>People inspired through live talks, summits, and hybrid events.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Experience</div>
+          <div class="metric-value">200+</div>
+          <p>Engagements delivered for hospitals, universities, and Fortune 100 teams.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Satisfaction</div>
+          <div class="metric-value">98%</div>
+          <p>Post-event rating citing clarity, relatability, and practical takeaways.</p>
+        </article>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">
+          <h2>Watch recent talks</h2>
+          <p>
+            Explore clips that showcase Dr. Cohen’s blend of medical expertise, dynamic delivery,
+            and actionable next steps for audiences of all sizes.
+          </p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <iframe
+              src="https://www.youtube.com/embed/HSCeP0hyuTI"
+              title="Dr. Cohen Speaking Engagement 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div class="video-meta">
+              <span>Keynote clip</span>
+              <h3>Everyday strategies to lower toxic load</h3>
+              <p>
+                A practical walk-through of the small, high-impact actions families can take to
+                reduce chronic disease risk.
+              </p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe
+              src="https://www.youtube.com/embed/c3kEf0YKT_U"
+              title="Dr. Cohen Speaking Engagement 2"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div class="video-meta">
+              <span>Panel highlight</span>
+              <h3>Designing safer schools and workplaces</h3>
+              <p>
+                Dr. Cohen joins policy leaders to outline environmental health standards that are
+                attainable today.
+              </p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe
+              src="https://player.vimeo.com/video/210073939?h=89b44ca1b0"
+              title="Dr. Cohen Speaking Engagement 3"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div class="video-meta">
+              <span>Workshop moment</span>
+              <h3>Empowering clinicians with smart tools</h3>
+              <p>
+                Training medical teams to spot toxin-related symptoms and support patients with
+                informed protocols.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="topics-section">
+        <div class="section-heading">
+          <h2>Popular keynote themes</h2>
+          <p>All sessions are customized to your objectives, audience sophistication, and format.</p>
+        </div>
+        <div class="topics-grid">
+          <article class="topic-card">
+            <h3>Environmental health fundamentals</h3>
+            <p>Decode the science behind chemical exposures and chronic disease.</p>
+            <ul>
+              <li>Hidden toxins in daily life</li>
+              <li>Protecting vulnerable populations</li>
+              <li>Systems-level prevention</li>
+            </ul>
+          </article>
+          <article class="topic-card">
+            <h3>Healthy homes & schools</h3>
+            <p>Build safer environments with approachable frameworks for families and educators.</p>
+            <ul>
+              <li>Indoor air and water quality</li>
+              <li>Safer product swaps</li>
+              <li>Policy advocacy starter kit</li>
+            </ul>
+          </article>
+          <article class="topic-card">
+            <h3>Clinician training</h3>
+            <p>Give medical teams actionable screening tools and patient education scripts.</p>
+            <ul>
+              <li>Evidence-based protocols</li>
+              <li>Patient communication tips</li>
+              <li>Case studies & resources</li>
+            </ul>
+          </article>
+          <article class="topic-card">
+            <h3>Corporate wellbeing</h3>
+            <p>Bring sustainability, wellbeing, and productivity strategies into the workplace.</p>
+            <ul>
+              <li>Low-tox office guide</li>
+              <li>Behavior change sprints</li>
+              <li>Leadership Q&amp;A</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="flow-section">
+        <div class="flow-header">
+          <h2>How we partner with your team</h2>
+          <p>
+            A streamlined process keeps planning simple while ensuring every talk is aligned with
+            your goals, schedule, and audience needs.
+          </p>
+        </div>
+        <div class="flow-steps">
+          <article class="flow-step">
+            <strong>01 &mdash; Discovery</strong>
+            <p>Share event format, audience profile, and desired outcomes.</p>
+          </article>
+          <article class="flow-step">
+            <strong>02 &mdash; Strategy</strong>
+            <p>We co-create run-of-show, visuals, and interactive elements.</p>
+          </article>
+          <article class="flow-step">
+            <strong>03 &mdash; Delivery</strong>
+            <p>Dr. Cohen delivers an engaging, science-backed session tailored to your group.</p>
+          </article>
+          <article class="flow-step">
+            <strong>04 &mdash; Follow-up</strong>
+            <p>Receive post-event resources, Q&amp;A summaries, and optional office hours.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-panel" id="speaking-request">
+        <div>
+          <h2>Ready to inspire your audience?</h2>
+          <p>
+            Tell us about your conference, summit, retreat, or broadcast. Our team will respond
+            within three business days with availability, rates, and next steps.
+          </p>
+          <div class="cta-actions">
+            <a class="btn solid" href="ScheduleanAppointment.html">Submit speaking request</a>
+            <button class="btn outline">Email our team</button>
+          </div>
+        </div>
+        <div>
+          <ul class="details-list">
+            <li>Customizable keynotes and fireside chats</li>
+            <li>Virtual, in-person, and hybrid formats</li>
+            <li>Media-trained and experienced moderator</li>
+            <li>Ideal for medical, corporate, and community audiences</li>
+          </ul>
+          <div class="image-placeholder" style="min-height: 180px; margin-top: 1.25rem">
+            Speaker Reel Placeholder
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2025 Dr. Aly Cohen. All rights reserved.</footer>
+    </div>
+
+    <script>
+      const orb = document.querySelector(".orb");
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      document.addEventListener("pointermove", (event) => {
+        if (!orb) return;
+        const { innerWidth, innerHeight } = window;
+        const x = (event.clientX / innerWidth - 0.5) * 40;
+        const y = (event.clientY / innerHeight - 0.5) * 40;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Clock</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flipclock@1.0.1/dist/FlipClock.umd.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flipclock@1.0.1/dist/themes/flipclock.min.css" rel="stylesheet">
+
+<style>
+    span.flip-clock-label {
+       font-size: 18px;
+       font-weight: bold;
+   }
+   
+   .pomodoro {
+       margin-top: 74px;
+   }
+    div#section-LLtXdUiftF {
+           height: 175px
+       }
+   @media only screen and (max-width: 770px) {
+     
+       .pomodoro {
+           zoom: 0.7;
+           -moz-transform: scale(0.7);
+           margin-top: 70px !important;
+       }
+   
+       .your-clock {
+       }
+   
+       div#section-LLtXdUiftF {
+           height: 150px !important;
+       }
+   
+       span.flip-clock-label {
+           font-size: 18px;
+           font-weight: bold;
+       }
+   
+   
+    
+   
+    
+   }
+   .pomodoro {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 500px;  
+     padding-top: 15px;
+     padding-bottom: 25px;  
+   }
+   .flip-clock-divider {
+       float: left;
+       display: inline-block;
+       position: relative;
+       width: 35px !important;
+       height: 100px;
+   }
+   .flip-clock-wrapper{
+     max-width: 620px;
+     margin: 3em auto 2em;
+     display: flex;
+     justify-content: center;
+   }
+   
+   .counter{
+     display: flex;
+     justify-content: center;
+   }
+   .clock{
+     margin-top: 30px;
+   }
+   
+   .middle{
+       display:inline-block;
+   }
+   
+   #sessInc, #sessDec, #breakInc, #breakDec {  
+     font-weight: bold;
+   }
+    
+   </style>
+</head>
+<body>
+   <div class="pomodoro">
+    
+       
+     <div id="clock" class="row">
+       <div class="timer"><div class="middle"></div></div>
+     </div>
+   
+   </div>
+   <script >
+   window.redi = false;
+   
+   function getPhaseAndTimeToNext() {
+       // Get the current UTC time
+       const nowUTC = new Date();
+       
+       // Convert UTC time to PST
+       const nowPST = new Date(nowUTC.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+       
+       const day = nowPST.getDay();
+       const hours = nowPST.getHours();
+   
+       // Helper function to calculate time difference in seconds
+       function timeDifference(targetDay, targetHour, targetMinute = 0, targetSecond = 0) {
+           const targetTime = new Date(nowPST);
+           targetTime.setDate(nowPST.getDate() + ((targetDay + 7 - nowPST.getDay()) % 7));
+           targetTime.setHours(targetHour, targetMinute, targetSecond, 0);
+           
+           if (targetTime < nowPST) {
+               targetTime.setDate(targetTime.getDate() + 7); // move to the next week if necessary
+           }
+   
+           return Math.floor((targetTime - nowPST) / 1000); // return difference in seconds
+       }
+   
+       // Determine the phase based on day and time
+       let phase, timeToNextPhase;
+   
+       // Phase 1: Tuesday 12:00pm to Friday 12:00am
+       if ((day === 2 && hours >= 12) || (day === 3) || (day === 4) || (day === 5 && hours < 0)) {
+           phase = 'Phase 1';
+           timeToNextPhase = timeDifference(5, 0); // Friday 12:00am
+       } 
+       // Phase 2: Friday 12:00am to Tuesday 12:00pm
+       else if ((day === 5 && hours >= 0) || (day === 6) || (day === 0) || (day === 1) || (day === 2 && hours < 12)) {
+           phase = 'Phase 2';
+           window.redi = true;
+           window.location.replace("https://www.x1coaching.com/webinar-home");
+           timeToNextPhase = timeDifference(2, 12); // Tuesday 12:00pm
+       } 
+       else {
+           // Not in a phase, handle default case
+           phase = 'Not in a phase';
+           timeToNextPhase = 0; // No countdown if not in a phase
+       }
+   
+       return { phase, timeToNextPhase };
+   }
+   
+   var waitForJQuery = setInterval(function () {
+       if (typeof $ !== 'undefined' && typeof $(".timer").FlipClock !== 'undefined') {
+           $(document).ready(function () {
+               const { phase, timeToNextPhase } = getPhaseAndTimeToNext();
+               console.log(`Current Phase: ${phase}, Time to Next Phase: ${timeToNextPhase}`);
+   
+               if (phase !== 'Not in a phase') {
+                   var clock = $(".timer").FlipClock(timeToNextPhase, {
+                       countdown: true,
+                       clockFace: 'DailyCounter',
+                       autoStart: true,
+                       callbacks: {
+                           interval: function () {
+                               const { phase, timeToNextPhase } = getPhaseAndTimeToNext();
+                               
+                               if (phase === "Phase 2") {
+                                   if (window.redi) {
+                                       window.redi = false;
+                                       window.location.replace("https://www.x1coaching.com/webinar-home");
+                                   }
+                               }
+                           }
+                       }
+                   });
+               }
+           });
+   
+           clearInterval(waitForJQuery);
+       }
+   }, 10);
+   
+   </script>
+</body>
+</html>

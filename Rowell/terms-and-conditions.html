@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - Content to Clients LIVE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Terms & Conditions Page Specific Styles */
+        .terms-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terms-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 235, 59, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 152, 0, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .terms-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .terms-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 235, 59, 0.3);
+        }
+
+        .terms-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .terms-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .terms-section:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 235, 59, 0.3);
+            box-shadow: 0 12px 40px rgba(255, 235, 59, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-content {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .section-list {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-left: 1.5rem;
+        }
+
+        .section-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .event-details-box {
+            background: linear-gradient(135deg, rgba(255, 235, 59, 0.1), rgba(255, 193, 7, 0.05));
+            border: 1px solid rgba(255, 235, 59, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .event-details-box h4 {
+            color: #ffeb3b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-details-box p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(255, 235, 59, 0.1), rgba(255, 193, 7, 0.05));
+            border: 1px solid rgba(255, 235, 59, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-email {
+            color: #ffeb3b;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: #ffc107;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4);
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .terms-content {
+                padding: 1rem;
+            }
+
+            .terms-title {
+                font-size: 2rem;
+            }
+
+            .terms-section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .section-content,
+            .section-list {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-symbol">C</div>
+            </div>
+            <h1 class="preloader-title">Content to Clients</h1>
+            <p class="preloader-message">Loading Terms & Conditions...</p>
+            <div class="preloader-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="preloader-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p class="preloader-submessage">Reviewing terms...</p>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Page -->
+    <div class="terms-page">
+        <!-- Animated Background -->
+        <div class="page-background">
+            <div class="geometric-grid"></div>
+            <div class="floating-cubes"></div>
+            <div class="energy-waves"></div>
+            <div class="particle-field"></div>
+        </div>
+
+        <div class="terms-content">
+            <!-- Terms Header -->
+            <div class="terms-header">
+                <h1 class="terms-title">Terms & Conditions</h1>
+                <p class="terms-subtitle" id="terms-last-updated">Last Updated: October 21, 2025</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="terms-section">
+                <p class="section-content">
+                    Welcome to Content to Clients LIVE, hosted by Just Simply Wealth ("we," "us," or "our").
+                </p>
+                <p class="section-content">
+                    By registering for or attending this event, you agree to the following terms and conditions.
+                    Please read them carefully before completing your registration.
+                </p>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="terms-section">
+                <h2 class="section-title">1. Event Overview</h2>
+                <p class="section-content">
+                    Content to Clients LIVE is a live, in-person event held in Toronto, Ontario, designed to help attendees learn how to validate their ideas, build their business plans, and turn their passions into profit. The event is operated and managed by Just Simply Wealth.
+                </p>
+                <div class="event-details-box">
+                    <h4>Event Details:</h4>
+                    <p>📍 Modern Meeting & Event Space at BrandEQ Group</p>
+                    <p>1370 Don Mills Road, Toronto, ON M3B 3N7</p>
+                    <p id="terms-event-date">🕘 Date & Time: October 25th, 2025 | 9:00 AM – 12:00 PM EST (Doors open at 8:30 AM)</p>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="terms-section">
+                <h2 class="section-title">2. Ticket Types and Payment Terms</h2>
+                <h4 style="color: #ffeb3b; margin-bottom: 1rem;">Free Ticket</h4>
+                <p class="section-content">
+                    Attendees who register for a free ticket will receive full access to the 3-hour event with no payment required.
+                </p>
+                <h4 style="color: #ffeb3b; margin-bottom: 1rem;">$0 Now, Pay Later Ticket</h4>
+                <p class="section-content">
+                    If you register using the $0 Now, Pay Later option, no payment is collected at registration.
+                </p>
+                <ul class="section-list">
+                    <li>Your payment method on file will be automatically charged 2 hours after the event ends unless you contact us beforehand.</li>
+                    <li>If, after attending the event, you feel you did not receive value, simply email us at <a href="mailto:support@justsimplywealth.com" class="contact-email">support@justsimplywealth.com</a> within 2 hours of the event's conclusion, and we'll ensure your payment is not processed — no questions asked.</li>
+                </ul>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="terms-section">
+                <h2 class="section-title">3. Refund & Cancellation Policy</h2>
+                <ul class="section-list">
+                    <li>All standard paid tickets are non-refundable, except in cases where the event is canceled or rescheduled by us.</li>
+                    <li>For Pay Later tickets, no charges will be processed if you request cancellation within the 2-hour grace period after attending.</li>
+                    <li>If you cannot attend, please notify us in advance by emailing <a href="mailto:support@justsimplywealth.com" class="contact-email">support@justsimplywealth.com</a>. We'll do our best to accommodate transfers or future event credit where possible.</li>
+                </ul>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="terms-section">
+                <h2 class="section-title">4. Event Conduct</h2>
+                <p class="section-content">
+                    We are committed to creating a safe, professional, and inclusive environment.
+                </p>
+                <p class="section-content">By attending, you agree to:</p>
+                <ul class="section-list">
+                    <li>Treat all speakers, staff, and attendees with respect.</li>
+                    <li>Avoid disruptive, harassing, or discriminatory behavior.</li>
+                    <li>Follow all on-site health and safety guidelines.</li>
+                </ul>
+                <p class="section-content">
+                    We reserve the right to remove any attendee who violates these terms without refund.
+                </p>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="terms-section">
+                <h2 class="section-title">5. Media Release</h2>
+                <p class="section-content">
+                    By attending, you acknowledge that photos, videos, or recordings may be taken during the event for promotional purposes.
+                </p>
+                <p class="section-content">
+                    By participating, you grant Just Simply Wealth permission to use your likeness, voice, and any content captured in marketing materials, unless you notify us in writing prior to the event.
+                </p>
+            </div>
+
+            <!-- Section 6 -->
+            <div class="terms-section">
+                <h2 class="section-title">6. Liability Disclaimer</h2>
+                <p class="section-content">
+                    All content and materials presented during Content to Clients LIVE are provided for educational purposes only.
+                </p>
+                <p class="section-content">
+                    We make no guarantees regarding results or earnings. Any success shared by speakers or attendees is not typical and should not be interpreted as a promise of similar outcomes.
+                </p>
+                <p class="section-content">
+                    By attending, you agree to release Just Simply Wealth, its affiliates, and event partners from any claims or liabilities related to your participation.
+                </p>
+            </div>
+
+            <!-- Section 7 -->
+            <div class="terms-section">
+                <h2 class="section-title">7. Privacy</h2>
+                <p class="section-content">
+                    Your privacy is important to us. Any personal information you share will be used only for communication related to this event and in accordance with our <a href="https://www.justsimplywealth.com/privacy-policy" target="_blank" class="contact-email">Privacy Policy</a>.
+                </p>
+            </div>
+
+            <!-- Section 8 -->
+            <div class="terms-section">
+                <h2 class="section-title">8. Contact Us</h2>
+                <p class="section-content">
+                    For any questions regarding these Terms & Conditions, please contact us at:
+                </p>
+                <div class="contact-info">
+                    <p class="section-content">
+                        📧 <a href="mailto:support@justsimplywealth.com" class="contact-email">support@justsimplywealth.com</a>
+                    </p>
+                    <p class="section-content">
+                        🏢 Just Simply Wealth
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Date Utility Functions (same as index.html)
+        (function() {
+            function getURLParameter(name) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(name);
+            }
+
+            function parseDateFromCampaign() {
+                const campaign = getURLParameter('utm_campaign');
+                if (!campaign) return null;
+                const dateMatch = campaign.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+                if (!dateMatch) return null;
+
+                let day, month, year;
+                const dayValue = parseInt(dateMatch[1], 10);
+                const monthValue = parseInt(dateMatch[2], 10);
+                
+                if (dayValue > 12) {
+                    day = dayValue;
+                    month = monthValue;
+                    year = parseInt(dateMatch[3], 10);
+                } else {
+                    if (monthValue > 12) {
+                        day = dayValue;
+                        month = monthValue;
+                        year = parseInt(dateMatch[3], 10);
+                    } else {
+                        month = dayValue;
+                        day = monthValue;
+                        year = parseInt(dateMatch[3], 10);
+                    }
+                }
+
+                if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+                const date = new Date(year, month - 1, day, 9, 0, 0);
+                if (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day) {
+                    return date;
+                }
+                return null;
+            }
+
+            function getNextSaturday() {
+                const now = new Date();
+                const dayOfWeek = now.getDay();
+                let daysUntilSaturday = 6 - dayOfWeek;
+                if (daysUntilSaturday === 0) daysUntilSaturday = 7;
+                const nextSaturday = new Date(now);
+                nextSaturday.setDate(now.getDate() + daysUntilSaturday);
+                nextSaturday.setHours(9, 0, 0, 0);
+                return nextSaturday;
+            }
+
+            function getEventDate() {
+                const urlDate = parseDateFromCampaign();
+                return urlDate || getNextSaturday();
+            }
+
+            function formatDateWithOrdinal(date) {
+                const day = date.getDate();
+                const ordinal = day === 1 || day === 21 || day === 31 ? 'st' :
+                               day === 2 || day === 22 ? 'nd' :
+                               day === 3 || day === 23 ? 'rd' : 'th';
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateStr = date.toLocaleDateString('en-US', options);
+                return dateStr.replace(/\d+/, day + ordinal);
+            }
+
+            window.EventDateManager = {
+                getEventDate: getEventDate,
+                formatDateWithOrdinal: formatDateWithOrdinal
+            };
+        })();
+
+        // Preloader functionality
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            // Animate progress bar
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 500);
+                    }, 500);
+                }
+            }, 100);
+        });
+
+        // Animated background functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create geometric grid
+            const grid = document.querySelector('.geometric-grid');
+            for (let i = 0; i < 50; i++) {
+                const line = document.createElement('div');
+                line.className = 'grid-line';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.animationDelay = Math.random() * 3 + 's';
+                grid.appendChild(line);
+            }
+
+            // Create floating cubes
+            const cubes = document.querySelector('.floating-cubes');
+            for (let i = 0; i < 15; i++) {
+                const cube = document.createElement('div');
+                cube.className = 'cube';
+                cube.style.left = Math.random() * 100 + '%';
+                cube.style.animationDelay = Math.random() * 5 + 's';
+                cubes.appendChild(cube);
+            }
+
+            // Create energy waves
+            const waves = document.querySelector('.energy-waves');
+            for (let i = 0; i < 8; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'wave';
+                wave.style.left = Math.random() * 100 + '%';
+                wave.style.animationDelay = Math.random() * 4 + 's';
+                waves.appendChild(wave);
+            }
+
+            // Create particles
+            const particles = document.querySelector('.particle-field');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particles.appendChild(particle);
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.terms-section');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Populate dynamic date fields
+            const eventDate = window.EventDateManager.getEventDate();
+            
+            // Update terms event date
+            const termsEventDate = document.getElementById('terms-event-date');
+            if (termsEventDate) {
+                const dateWithOrdinal = window.EventDateManager.formatDateWithOrdinal(eventDate);
+                termsEventDate.textContent = `🕘 Date & Time: ${dateWithOrdinal} | 9:00 AM – 12:00 PM EST (Doors open at 8:30 AM)`;
+            }
+            
+            // Update last updated date (use today's date)
+            const lastUpdated = document.getElementById('terms-last-updated');
+            if (lastUpdated) {
+                const today = new Date();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const todayStr = today.toLocaleDateString('en-US', options);
+                lastUpdated.textContent = `Last Updated: ${todayStr}`;
+            }
+        });
+    </script>
+</body>
+</html>

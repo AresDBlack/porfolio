@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books | The Smart Human</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f0f2f2;
+        --navy: #2e4a70;
+        --deep-navy: #2c5f7c;
+        --teal: #4a9ba8;
+        --gold: #cf8a40;
+        --slate: #1f2a36;
+        --text: #1e2833;
+        --glow: rgba(74, 155, 168, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 15% 20%, var(--glow), transparent),
+          radial-gradient(circle at 85% 30%, rgba(207, 138, 64, 0.2), transparent),
+          var(--light);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        padding: 2rem clamp(1rem, 3vw, 3rem);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 10% -10%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.35), transparent 65%);
+        filter: blur(0);
+        opacity: 0.5;
+        z-index: 0;
+        animation: floatOrb 18s ease-in-out infinite;
+      }
+
+      body::after {
+        top: -15%;
+        right: -5%;
+        left: auto;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.25), transparent 70%);
+        animation-duration: 22s;
+        animation-direction: reverse;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 3vw, 4rem);
+        z-index: 1;
+      }
+
+      .orb,
+      .orb::after,
+      .orb::before {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(0px);
+      }
+
+      .orb {
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        right: -80px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.8), transparent);
+        opacity: 0.5;
+        transition: transform 0.3s ease;
+      }
+
+      .orb::before {
+        content: "";
+        width: 220px;
+        height: 220px;
+        bottom: -100px;
+        left: -140px;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.6), transparent);
+      }
+
+      .orb::after {
+        content: "";
+        width: 180px;
+        height: 180px;
+        top: 60px;
+        right: 200px;
+        background: radial-gradient(circle, rgba(46, 74, 112, 0.6), transparent);
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        position: relative;
+        z-index: 1;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.15),
+          rgba(207, 138, 64, 0.15)
+        );
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        font-weight: 500;
+        color: var(--slate);
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+        color: var(--slate);
+        text-decoration: none;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transform-origin: center;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 230px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--slate);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--deep-navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.8);
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-toggle:hover {
+        border-color: rgba(74, 155, 168, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--slate);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle span::before {
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        top: 6px;
+        background: rgb(0 0 0 / 80%);
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: clamp(3rem, 6vw, 5rem);
+        padding: clamp(2rem, 4vw, 3.5rem);
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 28px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(74, 155, 168, 0.3),
+          transparent
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(74, 155, 168, 0.2);
+        box-shadow: 0 4px 12px rgba(74, 155, 168, 0.1);
+      }
+
+      .hero-title {
+        font-size: clamp(2.75rem, 5vw, 4.5rem);
+        line-height: 1.05;
+        color: var(--slate);
+        margin-bottom: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        color: rgba(31, 42, 54, 0.85);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.5;
+        font-weight: 400;
+      }
+
+      .books-section {
+        margin-top: clamp(2rem, 5vw, 4rem);
+      }
+
+      .books-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.5rem, 5vw, 4rem);
+        margin-top: 2rem;
+        position: relative;
+        padding: clamp(1rem, 3vw, 1.5rem) 0;
+      }
+
+      .books-grid::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          rgba(74, 155, 168, 0),
+          rgba(74, 155, 168, 0.4),
+          rgba(207, 138, 64, 0.35),
+          rgba(207, 138, 64, 0)
+        );
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .book-card {
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 28px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.25rem, 3vw, 2rem);
+        padding: clamp(1.75rem, 4vw, 3rem);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+      }
+
+      .book-main {
+        display: flex;
+        align-items: stretch;
+        gap: clamp(1.5rem, 3vw, 3.5rem);
+        width: 100%;
+      }
+
+      .book-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        padding: 1px;
+        background: linear-gradient(130deg, rgba(74, 155, 168, 0.3), transparent);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .book-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 28px 60px rgba(31, 42, 54, 0.15);
+      }
+
+      .book-card:hover::before {
+        opacity: 1;
+      }
+
+      .book-badge {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        background: linear-gradient(120deg, var(--gold), #f3b263);
+        color: var(--light);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        box-shadow: 0 8px 20px rgba(207, 138, 64, 0.3);
+        z-index: 2;
+      }
+
+      .book-media {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .book-image {
+        width: 90%;
+        max-width: 300px;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        background: var(--light);
+        display: block;
+        border-radius: 22px;
+        box-shadow: 0 18px 40px rgba(31, 42, 54, 0.12);
+      }
+
+      .book-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: clamp(0.5rem, 2vw, 1rem) 0;
+      }
+
+      .book-title {
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        color: var(--slate);
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+      }
+
+      .book-meta {
+        font-size: 1.15rem;
+        color: rgba(30, 40, 51, 0.7);
+        margin-bottom: 0.75rem;
+      }
+
+      .book-description {
+        font-size: 1.25rem;
+        line-height: 1.7;
+        color: rgba(30, 40, 51, 0.85);
+        flex: 1;
+      }
+
+      .book-cta {
+        margin-top: 1.5rem;
+        padding: 0.85rem 1.6rem;
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        align-self: flex-start;
+      }
+
+      .book-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+        background: var(--deep-navy);
+      }
+
+      .retailer-links {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+      }
+
+      .book-retailers {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding-top: 0.5rem;
+      }
+
+      .book-retailers .retailer-links {
+        width: min(100%, 560px);
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .retailer-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        border-radius: 18px;
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 6px 16px rgba(31, 42, 54, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+        flex: 1;
+      }
+
+      .retailer-links a:hover {
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 12px 26px rgba(31, 42, 54, 0.12);
+        border-color: rgba(74, 155, 168, 0.4);
+      }
+
+      .retailer-links img {
+        max-height: 32px;
+        width: auto;
+        display: block;
+      }
+
+      .book-card--content-left .book-main .book-content {
+        order: 1;
+        align-items: flex-start;
+      }
+
+      .book-card--content-left .book-main .book-media {
+        order: 2;
+      }
+
+      .book-card--image-left .book-main .book-media {
+        order: 1;
+      }
+
+      .book-card--image-left .book-main .book-content {
+        order: 2;
+        align-items: flex-start;
+      }
+
+      .book-card--content-right .book-main .book-media {
+        order: 1;
+      }
+
+      .book-card--content-right .book-main .book-content {
+        order: 2;
+        text-align: right;
+        align-items: flex-end;
+      }
+
+      .book-card--content-right .book-title,
+      .book-card--content-right .book-meta,
+      .book-card--content-right .book-description {
+        text-align: inherit;
+      }
+
+      .testimonials-section {
+        margin-top: clamp(3rem, 6vw, 5rem);
+        padding: clamp(2rem, 4vw, 3.5rem);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        border-radius: 32px;
+        box-shadow: 0 35px 80px rgba(31, 42, 54, 0.12);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonials-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(74, 155, 168, 0.12), transparent 50%),
+          radial-gradient(circle at bottom left, rgba(207, 138, 64, 0.12), transparent 50%);
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .testimonials-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .testimonials-heading {
+        text-align: center;
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+      }
+
+      .testimonials-heading span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 1.2rem;
+        border-radius: 999px;
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.85rem;
+      }
+
+      .testimonials-heading h2 {
+        margin-top: 1rem;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        color: var(--slate);
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 26px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: clamp(1.25rem, 3vw, 1.75rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        height: 100%;
+        box-shadow: 0 25px 50px rgba(31, 42, 54, 0.08);
+      }
+
+      .testimonial-figure {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .testimonial-figure img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(31, 42, 54, 0.12);
+      }
+
+      .testimonial-figure h3 {
+        font-size: 1.1rem;
+        color: var(--slate);
+      }
+
+      .testimonial-quote {
+        font-size: 0.98rem;
+        line-height: 1.6;
+        color: rgba(30, 40, 51, 0.9);
+        flex: 1;
+        font-style: italic;
+      }
+
+      .testimonial-attribution {
+        font-size: 0.9rem;
+        color: rgba(30, 40, 51, 0.75);
+        font-weight: 500;
+      }
+
+      .proof-section {
+        margin-top: clamp(4rem, 7vw, 6rem);
+      }
+
+      .proof-carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.1);
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .carousel-track {
+        display: flex;
+        gap: clamp(1rem, 2vw, 1.5rem);
+        animation: carousel-scroll 40s linear infinite;
+      }
+
+      .carousel-track:hover {
+        animation-play-state: paused;
+      }
+
+      .proof-item {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .proof-item img {
+        display: block;
+        height: auto;
+        width: auto;
+        max-width: clamp(260px, 28vw, 380px);
+        max-height: clamp(320px, 45vw, 520px);
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(31, 42, 54, 0.15);
+      }
+
+      @keyframes carousel-scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-50% - 0.75rem));
+        }
+      }
+
+      .proof-carousel::before,
+      .proof-carousel::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 80px;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .proof-carousel::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.9), transparent);
+      }
+
+      .proof-carousel::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(255, 255, 255, 0.9), transparent);
+      }
+
+      footer {
+        margin-top: clamp(3rem, 6vw, 5rem);
+        padding-top: 2rem;
+        border-top: 1px solid rgba(46, 74, 112, 0.08);
+        text-align: center;
+        color: rgba(30, 40, 51, 0.8);
+        font-size: 0.95rem;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate3d(10%, -5%, 0) scale(1.1);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translate3d(-5%, 10%, 0) scale(1);
+          opacity: 0.35;
+        }
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: row;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        nav {
+          position: absolute;
+          top: calc(100% + 0.75rem);
+          right: 0;
+          width: min(320px, 90vw);
+          border-radius: 24px;
+          padding: 0.75rem;
+          box-shadow: 0 20px 50px rgba(31, 42, 54, 0.18);
+          display: none;
+          flex: initial;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+
+        .nav-link,
+        .nav-dropdown > summary {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav-list-cta {
+          display: block;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .page {
+          padding: 2rem 0.5rem;
+        }
+
+        .book-card {
+          padding: clamp(1.25rem, 4vw, 1.75rem);
+        }
+
+        .books-grid::before {
+          display: none;
+        }
+
+        .book-main {
+          flex-direction: column;
+        }
+
+        .book-main .book-media,
+        .book-main .book-content {
+          order: initial;
+          text-align: left;
+          align-items: flex-start;
+        }
+
+        .book-retailers .retailer-links {
+          flex-direction: column;
+          width: 100%;
+          gap: 0.5rem;
+        }
+
+        .retailer-links a {
+          width: 100%;
+          padding: 0.6rem 0.9rem;
+        }
+
+        .retailer-links img {
+          max-height: 28px;
+        }
+
+        .books-grid article:nth-of-type(3) .book-main .book-media {
+          order: -1;
+        }
+
+        .testimonial-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .proof-carousel::before,
+        .proof-carousel::after {
+          width: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb" aria-hidden="true"></div>
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link active" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-tag">The Smart Human</span>
+          <h1 class="hero-title">Books by Dr. Aly Cohen</h1>
+          <p class="hero-subtitle">
+            Comprehensive guides to living healthier, toxin-free lives
+          </p>
+        </div>
+      </section>
+
+      <section class="books-section">
+        <div class="books-grid">
+          <article class="book-card book-card--content-left">
+            <span class="book-badge">New Release</span>
+            <div class="book-main">
+              <div class="book-content">
+                <h2 class="book-title">Detoxify</h2>
+                <p class="book-meta">New Release</p>
+                <p class="book-description">
+                  A revolutionary 21-day program to minimize immune-disrupting chemicals
+                  and bolster your immune system. Help relieve chronic illness and
+                  holistically strengthen your body's natural defenses.
+                </p>
+              </div>
+              <div class="book-media">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/blob-187fc74.png/:/rs=w:4605,m"
+                  alt="Detoxify book cover"
+                  class="book-image"
+                />
+              </div>
+            </div>
+            <div class="book-retailers">
+              <div class="retailer-links">
+                <a
+                  href="https://www.amazon.com/exec/obidos/ASIN/1668033534?tag=simonsayscom"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Order Detoxify on Amazon"
+                >
+                  <img
+                    src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b2683e4d735e785bedb2a.webp"
+                    alt="Amazon logo"
+                  />
+                </a>
+                <a
+                  href="https://bookshop.org/p/books/detoxify-the-everyday-toxins-harming-your-immune-system-and-how-to-defend-against-them-md/9e741331f315503d?ean=9781668033531&next=t&"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Order Detoxify on Bookshop.org"
+                >
+                  <img
+                    src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/69174a5bac7fad01d83aa7d2.png"
+                    alt="Bookshop.org logo"
+                  />
+                </a>
+                <a
+                  href="https://www.barnesandnoble.com/w/detoxify-aly-cohen/1146385025?ean=9781668033531"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Order Detoxify on Barnes & Noble"
+                >
+                  <img
+                    src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691749d36c431e407bc6350f.png"
+                    alt="Barnes & Noble logo"
+                  />
+                </a>
+                <a
+                  href="https://www.booksamillion.com/p/9781668033531"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Order Detoxify on Books-A-Million"
+                >
+                  <img
+                    src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691749ef6c431e0218c63858.svg"
+                    alt="Books-A-Million logo"
+                  />
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card book-card--image-left">
+            <div class="book-main">
+              <div class="book-media">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Non-toxic-800.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg=true"
+                  alt="Non-Toxic: Guide to Living Healthy in a Chemical World book cover"
+                  class="book-image"
+                />
+              </div>
+              <div class="book-content">
+                <h2 class="book-title">
+                  Non-Toxic: Guide to Living Healthy in a Chemical World
+                </h2>
+                <p class="book-meta">Oxford University Press, 2020</p>
+                <p class="book-description">
+                  Co-Editor/Author with Dr. Frederick vom Saal. This comprehensive guide
+                  provides practical advice on reducing exposure to environmental toxins
+                  and living a healthier life.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card book-card--content-left">
+            <div class="book-main">
+              <div class="book-content">
+                <h2 class="book-title">Integrative Environmental Medicine</h2>
+                <p class="book-meta">Weil Series, Oxford University Press, 2017</p>
+                <p class="book-description">
+                  Co-Editor/Author. Part of Dr. Andrew Weil's Healthy Living Guide Series,
+                  this book explores the intersection of environmental health and
+                  integrative medicine.
+                </p>
+              </div>
+              <div class="book-media">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Screenshot%202024-01-11%20at%201.25.34%E2%80%AFPM.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:650,cg=true"
+                  alt="Integrative Environmental Medicine book cover"
+                  class="book-image"
+                />
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="testimonials-section">
+        <div class="testimonials-content">
+          <div class="testimonials-heading">
+            <span>Non-Toxic Praise</span>
+            <h2>What experts are saying about Non-Toxic</h2>
+          </div>
+          <div class="testimonial-grid">
+            <article class="testimonial-card">
+              <div class="testimonial-figure">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/FranDrescher.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:75.53%25/rs=w:710,h:710,cg=true"
+                  alt="Fran Drescher"
+                />
+                <h3>Fran Drescher</h3>
+              </div>
+              <p class="testimonial-quote">
+                "As the founder of the Cancer Schmancer movement and an ardent believer that how you live equals how you feel, I can speak first hand that Dr. Aly Cohen, who is one of our medical advisors, is the real deal! Read this book and learn how to live well, be well, and stay well!"
+              </p>
+              <p class="testimonial-attribution">
+                – Fran Drescher, Actor, Producer, Author, Health Activist, and Public Diplomacy Envoy on Health, US State Department
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-figure">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Mark-hyman-hd-headshot.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:730,h:730,cg=true"
+                  alt="Mark Hyman, MD"
+                />
+                <h3>Mark Hyman, MD</h3>
+              </div>
+              <p class="testimonial-quote">
+                "The idea that our home environment and product choices can make us sick is a powerful motivator for cleaner living. Drs. Cohen and vom Saal reveal the dangers lurking within our food, water, clothing, personal care products, household products, and cellular technology, and share practical, cost-effective, tips and recommendations to battle the challenges of 'clean' living in a world without meaningful regulations. This is an important and timely guide to understanding our toxic world and what we can all do to protect our bodies from harmful exposures and their chronic health consequences."
+              </p>
+              <p class="testimonial-attribution">
+                – Mark Hyman, MD, best-selling author of numerous books, including Food Fix: How to Save Our Health, Our Economy, Our Communities, and Our Planet One Bite at a Time
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-figure">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/Living-Room_017-1.png/:/cr=t:0%25,l:25.53%25,w:32.27%25,h:60.24%25/rs=w:730,h:730,cg=true,m"
+                  alt="David Perlmutter, MD"
+                />
+                <h3>David Perlmutter, MD</h3>
+              </div>
+              <p class="testimonial-quote">
+                "Non-Toxic reveals the vast extent of our ever-increasing exposure to toxins coupled with the failure of governmental agencies to intervene for our protection. The text not only makes it clear that to protect our health we have to serve as our own advocates, but also provides clear strategies enabling us to accomplish this goal. This is a clear and eloquent presentation of where we are, how we got here, and what we can do moving forward to offset some of the most important health threats of our modern world."
+              </p>
+              <p class="testimonial-attribution">
+                – David Perlmutter, MD, #1 New York Times bestselling author of Grain Brain and Brain Wash
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-figure">
+                <img
+                  src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/unnamed-13.jpg/:/cr=t:1.27%25,l:17.05%25,w:76.92%25,h:55.08%25/rs=w:716,h:716,cg=true,m"
+                  alt="Tieraona Low Dog, MD"
+                />
+                <h3>Tieraona Low Dog, MD</h3>
+              </div>
+              <p class="testimonial-quote">
+                "Non-Toxic is the blueprint for staying healthy in an increasingly complex environment. You CAN reduce harmful exposures without turning your whole life upside down or breaking the bank. When misinformation abounds, a scientifically based resource with practical recommendations for making safer choices for everything from food to home furnishings is truly a treasure. I will be recommending this book to all my patients and colleagues."
+              </p>
+              <p class="testimonial-attribution">
+                – Tieraona Low Dog, MD, Pecos, NM, integrative physician and author of Healthy at Home
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-section">
+        <div class="proof-carousel">
+          <div class="carousel-track">
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e53ef029d575.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96379d231dfa642cdd.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e505a329d576.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96bb3d03169bc1978b.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e57a8e29d578.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e5026329d577.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96c761d449bebbd989.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96379d236fdc642cd6.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <!-- Duplicate for seamless loop -->
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e53ef029d575.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96379d231dfa642cdd.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e505a329d576.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96bb3d03169bc1978b.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e57a8e29d578.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b9661a0e5026329d577.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96c761d449bebbd989.jpg"
+                alt="Proof image"
+              />
+            </figure>
+            <figure class="proof-item">
+              <img
+                src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b0b96379d236fdc642cd6.jpg"
+                alt="Proof image"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2025 Dr. Aly Cohen. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script>
+      const orb = document.querySelector(".orb");
+      const navToggle = document.querySelector(".nav-toggle");
+      const header = document.querySelector("header");
+      const navLinks = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      document.addEventListener("pointermove", (event) => {
+        if (!orb) return;
+        const { innerWidth, innerHeight } = window;
+        const x = (event.clientX / innerWidth - 0.5) * 40;
+        const y = (event.clientY / innerHeight - 0.5) * 40;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      if (navToggle && header) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = header.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.forEach((link) =>
+          link.addEventListener("click", () => {
+            if (header.classList.contains("menu-open")) {
+              header.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+
+

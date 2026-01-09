@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Confirmed | Michael DiFazio Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <span class="logo">Michael DiFazio</span>
+    </header>
+
+    <section class="hero confirmation-hero">
+      <div class="hero-layout">
+        <div class="hero-content">
+          <span class="eyebrow">VIP Access Confirmed</span>
+          <span class="status-tag vip-tag">VIP Member</span>
+          <h1>VIP Access Confirmed! You're All Set</h1>
+          <p id="confirmationMessage">Thank you for upgrading to VIP. Your extended session, resources, and coaching access are confirmed.</p>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Date</strong>
+              <span id="eventDate">[Workshop Date TBD]</span>
+            </div>
+            <div class="metric">
+              <strong>Time</strong>
+              <span id="eventTime">[Workshop Time TBD]</span>
+            </div>
+            <div class="metric">
+              <strong>Format</strong>
+              Live Online + Replay
+            </div>
+          </div>
+          <div class="confirmation-actions">
+            <a class="cta" href="#" id="calendarLink">Add To Calendar</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-badge vip-badge">VIP</div>
+          <img src="https://images.squarespace-cdn.com/content/v1/5ea71420f0cc300ceb3ea2bf/1714574766469-WEITKDAJI9Q4RFGWTANB/local-woodworking-shop.jpg?format=2500w" alt="Local woodworking shop" class="hero-image">
+          <figcaption class="hero-caption">Welcome to VIP! You're getting the complete experience.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="vip-benefits">
+      <span class="eyebrow">Your VIP Benefits</span>
+      <h2 class="section-title">What You're Getting</h2>
+      <div class="value-stack">
+        <div class="value-item">
+          <strong>Extended 4-Hour Session</strong>
+          Get the full experience with an extra hour of live training and hot seat coaching.
+        </div>
+        <div class="value-item">
+          <strong>Live Hot Seat Coaching</strong>
+          Bring your biggest challenge and get real-time solutions from Michael.
+        </div>
+        <div class="value-item">
+          <strong>7-Day Replay Access</strong>
+          Watch every minute again. Take notes. Share with your team. Implement at your own pace.
+        </div>
+        <div class="value-item">
+          <strong>The Complete Business Blueprint PDF</strong>
+          A 12-month roadmap delivered to your email within 24 hours.
+        </div>
+        <div class="value-item">
+          <strong>Pricing Calculator Tool</strong>
+          Know your true costs instantly. Input materials, time, overhead, and get the exact price you should charge.
+        </div>
+        <div class="value-item">
+          <strong>Client Contract Templates</strong>
+          Professionally written contracts to protect yourself legally.
+        </div>
+        <div class="value-item">
+          <strong>Marketing Templates</strong>
+          Social media posts, email sequences, and client communication templates.
+        </div>
+        <div class="value-item">
+          <strong>Private Q&A Access (30 Days)</strong>
+          Get your questions answered in a private group for 30 days after the workshop.
+        </div>
+        <div class="value-item">
+          <strong>Priority Access to Coaching Program</strong>
+          First access to Michael's deeper coaching program when spots become available.
+        </div>
+      </div>
+    </section>
+
+    <section id="next-steps">
+      <span class="eyebrow">What Happens Next</span>
+      <h2 class="section-title">Here's What To Expect</h2>
+      <div class="timeline">
+        <div class="timeline-step">
+          <span>01</span>
+          <div>
+            <strong>Check Your Email</strong>
+            You'll receive a confirmation email with your VIP access link and workshop details within the next few minutes.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>02</span>
+          <div>
+            <strong>Receive Your Bonus Resources</strong>
+            Your Complete Business Blueprint PDF, Pricing Calculator, Contract Templates, and Marketing Templates will be emailed to you within 24 hours.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>03</span>
+          <div>
+            <strong>Add To Calendar</strong>
+            Mark your calendar for the extended 4-hour session. Use the "Add To Calendar" button above.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>04</span>
+          <div>
+            <strong>Prepare For Hot Seat Coaching</strong>
+            Come ready with your biggest challenge. You'll get personalized coaching during the VIP-only hour.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>05</span>
+          <div>
+            <strong>Join The Private Q&A Group</strong>
+            After the workshop, you'll receive an invite to the private Q&A group (30-day access).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparation" class="cta-block">
+      <h2 class="section-title">Preparation Checklist</h2>
+      <p class="section-text">To get the most out of your VIP experience, come prepared:</p>
+      <ul class="list">
+        <li>Have a notebook ready to take detailed notes</li>
+        <li>Prepare your biggest challenge or question for hot seat coaching</li>
+        <li>Review your current pricing and processes (if applicable)</li>
+        <li>Come with an open mind ready to implement</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Parse URL parameters and display user info
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get('name');
+    const email = urlParams.get('email');
+    const phone = urlParams.get('phone');
+
+    if (name) {
+      const messageEl = document.getElementById('confirmationMessage');
+      if (messageEl) {
+        messageEl.textContent = `Hi ${name}, thank you for upgrading to VIP! Your extended session, resources, and coaching access are confirmed. Check your email (${email}) for access details.`;
+      }
+    }
+
+    // Generate calendar link (Google Calendar format)
+    const eventTitle = encodeURIComponent('Michael DiFazio - VIP Workshop (4 Hours)');
+    const eventDetails = encodeURIComponent('VIP extended session with live hot seat coaching, complete blueprint, and bonus resources.');
+    const eventLocation = encodeURIComponent('Online - Link will be sent via email');
+    const calendarLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}`;
+    
+    const calendarLinkEl = document.getElementById('calendarLink');
+    if (calendarLinkEl) {
+      calendarLinkEl.href = calendarLink;
+      calendarLinkEl.target = '_blank';
+    }
+  </script>
+</body>
+
+</html>
+

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA Confirmation | 3‑Hour Intensive with Dr. Aman</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .ga-confirm-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #020617 0%, #020617 40%, #020617 70%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 0 64px;
+    }
+
+    .ga-confirm-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(147, 111, 231, 0.25) 0, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.18) 0, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ga-confirm-background {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .ga-confirm-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .ga-confirm-success-icon {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1.75rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      color: #f9fafb;
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.55);
+      animation: gaSuccessPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gaSuccessPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(34, 197, 94, 0.55);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 64px rgba(34, 197, 94, 0.75);
+      }
+    }
+
+    .ga-confirm-card {
+      border-radius: 26px;
+      padding: 26px 24px 24px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.25), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(55, 65, 81, 0.6), transparent 60%),
+        rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow:
+        0 26px 70px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      backdrop-filter: blur(26px);
+      text-align: left;
+    }
+
+    .ga-confirm-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 6px;
+    }
+
+    .ga-confirm-title {
+      font-size: clamp(2.1rem, 3.4vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px;
+      color: #f9fafb;
+    }
+
+    .ga-confirm-subtitle {
+      font-size: 0.98rem;
+      color: rgba(209, 213, 219, 0.9);
+      margin: 0 0 18px;
+    }
+
+    .ga-confirm-event-block {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      margin-bottom: 18px;
+    }
+
+    .ga-confirm-event-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(156, 163, 175, 0.95);
+      margin-bottom: 6px;
+    }
+
+    .ga-confirm-event-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 8px;
+    }
+
+    .ga-confirm-event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-size: 0.9rem;
+      color: rgba(209, 213, 219, 0.96);
+    }
+
+    .ga-confirm-event-item-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(148, 163, 184, 0.95);
+      margin-bottom: 2px;
+    }
+
+    .ga-confirm-next-steps-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin: 10px 0 4px;
+    }
+
+    .ga-confirm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: rgba(209, 213, 219, 0.96);
+    }
+
+    .ga-confirm-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .ga-confirm-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-top: 7px;
+      background: #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+    }
+
+    .ga-confirm-footnote {
+      font-size: 0.88rem;
+      color: rgba(156, 163, 175, 0.96);
+      margin-top: 12px;
+    }
+
+    .ga-confirm-footnote strong {
+      color: #f9fafb;
+    }
+
+    .ga-confirm-cta-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .ga-confirm-calendar-btn {
+      padding-inline: 22px;
+      padding-block: 11px;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .ga-confirm-inner {
+        padding-inline: 16px;
+      }
+
+      .ga-confirm-card {
+        padding-inline: 18px;
+      }
+
+      .ga-confirm-event-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="ga-confirm-page">
+    <div class="ga-confirm-background">
+      <div class="geometric-grid">
+        <div class="grid-line grid-line-1"></div>
+        <div class="grid-line grid-line-2"></div>
+        <div class="grid-line grid-line-3"></div>
+        <div class="grid-line grid-line-4"></div>
+        <div class="grid-line grid-line-5"></div>
+        <div class="grid-line grid-line-6"></div>
+      </div>
+      <div class="floating-cubes">
+        <div class="cube cube-1"></div>
+        <div class="cube cube-2"></div>
+        <div class="cube cube-3"></div>
+        <div class="cube cube-4"></div>
+        <div class="cube cube-5"></div>
+        <div class="cube cube-6"></div>
+        <div class="cube cube-7"></div>
+      </div>
+      <div class="energy-waves">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+      </div>
+      <div class="particle-field">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+        <div class="particle particle-6"></div>
+        <div class="particle particle-7"></div>
+        <div class="particle particle-8"></div>
+        <div class="particle particle-9"></div>
+        <div class="particle particle-10"></div>
+        <div class="particle particle-11"></div>
+        <div class="particle particle-12"></div>
+      </div>
+    </div>
+
+    <div class="container ga-confirm-inner">
+      <div class="ga-confirm-success-icon">✓</div>
+      <div class="ga-confirm-card">
+        <div class="ga-confirm-kicker">Confirmation</div>
+        <h1 class="ga-confirm-title">You’re In For The Free 3‑Hour Intensive</h1>
+        <p class="ga-confirm-subtitle">
+          Check your email for your access link and mark your calendar now.
+        </p>
+
+        <div class="ga-confirm-event-block">
+          <div class="ga-confirm-event-label">Your event details</div>
+          <div class="ga-confirm-event-name">
+            [Event Name]: How Working Professionals Are Stepping Into A New Path In The Wealth‑Services Space
+          </div>
+          <div class="ga-confirm-event-grid">
+            <div>
+              <div class="ga-confirm-event-item-label">Date</div>
+              <div>[DAY, DATE]</div>
+            </div>
+            <div>
+              <div class="ga-confirm-event-item-label">Time</div>
+              <div>[TIME + TIMEZONE]</div>
+            </div>
+            <div>
+              <div class="ga-confirm-event-item-label">Location</div>
+              <div>Live on Zoom (link in your email)</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ga-confirm-next-steps-title">Next steps</div>
+          <ul class="ga-confirm-list">
+            <li>
+              <span class="ga-confirm-bullet"></span>
+              <span>
+                <strong>Add the event to your calendar.</strong> Block off the full 3 hours so nothing gets scheduled over it.
+              </span>
+            </li>
+            <li>
+              <span class="ga-confirm-bullet"></span>
+              <span>
+                <strong>Check your inbox.</strong> Look for: ‘[Subject] Your Access To Dr. Aman’s Live Intensive’. Inside is
+                your unique Zoom link and reminders.
+              </span>
+            </li>
+            <li>
+              <span class="ga-confirm-bullet"></span>
+              <span>
+                <strong>Bring your questions.</strong> Come ready to take notes and think honestly about what you want the next
+                5–10 years of your life to look like.
+              </span>
+            </li>
+          </ul>
+
+          <p class="ga-confirm-footnote">
+            <strong>Important:</strong> This is a live‑only GA ticket. There is no replay with this level of access. If you
+            decide you want the VIP‑only Q&amp;A hour, 7‑day replay access, the Wealth‑Services Path Blueprint &amp; Clarity
+            Worksheet, and priority access to private planning calls, you’ll see occasional reminders in your email with a link
+            to upgrade to VIP — as long as VIP seats remain.
+          </p>
+        </div>
+
+        <div class="ga-confirm-cta-row">
+          <button class="cta-button ga-confirm-calendar-btn" type="button">
+            <span class="cta-text">Add To Calendar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Simple confetti burst on load
+    window.addEventListener("load", function () {
+      if (typeof confetti !== "function") return;
+
+      const duration = 1800;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0 },
+          colors: ["#a855f7", "#6366f1", "#facc15", "#22c55e"]
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1 },
+          colors: ["#a855f7", "#6366f1", "#facc15", "#22c55e"]
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    });
+  </script>
+</body>
+
+</html>
+
+

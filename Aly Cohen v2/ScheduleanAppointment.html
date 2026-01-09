@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule an Appointment | Dr. Aly Cohen</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f5f7f7;
+        --navy: #2e4a70;
+        --deep-navy: #1c314c;
+        --teal: #3c9c9c;
+        --emerald: #2c8c74;
+        --gold: #cf8a40;
+        --soft-slate: #2b343f;
+        --border: rgba(27, 41, 59, 0.08);
+        --blur-white: rgba(255, 255, 255, 0.7);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--soft-slate);
+        background: radial-gradient(circle at 15% 20%, rgba(60, 156, 156, 0.22), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(44, 140, 116, 0.2), transparent 65%),
+          var(--light);
+        min-height: 100vh;
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(60, 156, 156, 0.25), transparent 65%);
+        filter: blur(0px);
+        opacity: 0.4;
+        z-index: 0;
+      }
+
+      body::before {
+        top: -80px;
+        right: -80px;
+      }
+
+      body::after {
+        bottom: -120px;
+        left: -120px;
+        background: radial-gradient(circle, rgba(44, 140, 116, 0.25), transparent 65%);
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 1160px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 32px;
+        border: 1px solid var(--border);
+        box-shadow: 0 25px 70px rgba(24, 38, 56, 0.12);
+        padding: clamp(1.5rem, 4vw, 3rem);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: space-between;
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: var(--navy);
+        letter-spacing: 0.08em;
+      }
+
+      nav {
+        flex: 1 1 380px;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(120deg, rgba(60, 156, 156, 0.18), rgba(44, 140, 116, 0.15));
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        list-style: none;
+        gap: 0.35rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--soft-slate);
+        font-weight: 500;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        color: var(--navy);
+        border-color: rgba(46, 74, 112, 0.15);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(60, 156, 156, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 1rem;
+        min-width: 230px;
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 100;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--soft-slate);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(60, 156, 156, 0.12);
+        color: var(--navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.85);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .nav-toggle span,
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--soft-slate);
+        transition: transform 0.2s ease;
+        position: relative;
+        content: "";
+      }
+
+      .nav-toggle span::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: 0;
+      }
+
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 0;
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        align-items: stretch;
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+      }
+
+      .hero-card {
+        padding: clamp(1.5rem, 3vw, 2.2rem);
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 20px 40px rgba(23, 38, 58, 0.08);
+      }
+
+      .hero-card h1 {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.15;
+        color: var(--deep-navy);
+      }
+
+      .hero-card p {
+        margin-top: 1rem;
+        line-height: 1.6;
+        color: rgba(27, 41, 59, 0.8);
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .meta-chip {
+        padding: 0.75rem 1rem;
+        border-radius: 18px;
+        background: rgba(44, 140, 116, 0.08);
+        color: var(--emerald);
+        font-weight: 500;
+      }
+
+      .hero-visual {
+        position: relative;
+        border-radius: 28px;
+        border: 1px dashed rgba(60, 156, 156, 0.35);
+        background-image: linear-gradient(
+            135deg,
+            rgba(14, 29, 47, 0.5),
+            rgba(44, 140, 116, 0.55)
+          ),
+          url("https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b31ca3f8277371be4c0dc.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+        color: #fff;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 320px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+      }
+
+      .contact-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        font-weight: 500;
+        backdrop-filter: blur(4px);
+      }
+
+      .contact-card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+      }
+
+      .contact-card {
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        padding: 1.25rem 1.5rem;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .card-label {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--teal);
+      }
+
+      .card-value {
+        font-size: 1.05rem;
+        line-height: 1.4;
+        color: var(--soft-slate);
+      }
+
+      .schedule-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        align-items: start;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+        box-shadow: 0 20px 40px rgba(23, 38, 58, 0.08);
+      }
+
+      .form-card h2 {
+        font-size: clamp(1.6rem, 2.5vw, 2rem);
+        color: var(--deep-navy);
+        margin-bottom: 0.75rem;
+      }
+
+      .form-card p {
+        color: rgba(27, 41, 59, 0.7);
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--soft-slate);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      input,
+      textarea {
+        border-radius: 18px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        padding: 0.85rem 1rem;
+        font: inherit;
+        background: rgba(255, 255, 255, 0.9);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: rgba(60, 156, 156, 0.8);
+        box-shadow: 0 0 0 3px rgba(60, 156, 156, 0.15);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .form-note {
+        font-size: 0.9rem;
+        color: rgba(27, 41, 59, 0.6);
+      }
+
+      .steps-card {
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: rgba(240, 247, 247, 0.8);
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(46, 74, 112, 0.08);
+      }
+
+      .step:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(44, 140, 116, 0.12);
+        color: var(--emerald);
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+      }
+
+      .step h3 {
+        font-size: 1.05rem;
+        color: var(--deep-navy);
+        margin-bottom: 0.25rem;
+      }
+
+      footer {
+        margin-top: clamp(2.5rem, 5vw, 4rem);
+        border-top: 1px solid rgba(46, 74, 112, 0.1);
+        padding-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: rgba(27, 41, 59, 0.7);
+        font-size: 0.95rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--navy);
+      }
+
+      @media (max-width: 960px) {
+        header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        nav {
+          order: 3;
+          display: none;
+          width: 100%;
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+          order: 2;
+        }
+
+        .header-cta {
+          align-self: flex-end;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .nav-list-cta {
+          display: block;
+          width: 100%;
+        }
+
+        .nav-menu-cta {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary class="active">Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a class="nav-link active" href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <article class="hero-card">
+          <span class="contact-pill">Contact Us</span>
+          <h1>Schedule an appointment</h1>
+          <p>
+            Need an appointment? Please fill out the form below and allow
+            1–2 business days for a response. Our integrative practice
+            combines rheumatology and environmental health guidance for patients
+            seeking whole-person care.
+          </p>
+          <div class="hero-meta">
+            <div class="meta-chip">New + existing patients</div>
+            <div class="meta-chip">Virtual & in-office visits</div>
+            <div class="meta-chip">Secure messaging & follow-up</div>
+          </div>
+        </article>
+        <article class="hero-visual" aria-label="Placeholder for future photography"></article>
+      </section>
+
+      <section class="contact-card-grid">
+        <article class="contact-card">
+          <span class="card-label">Phone</span>
+          <p class="card-value">+1 (609) 555-0123</p>
+          <span class="card-label">Office Hours</span>
+          <p class="card-value">Mon–Thu · 9:00 am – 5:30 pm ET</p>
+        </article>
+        <article class="contact-card">
+          <span class="card-label">Location</span>
+          <p class="card-value">
+            Suite 204 · 12 Chambers Street<br />
+            Princeton, NJ 08542
+          </p>
+        </article>
+        <article class="contact-card">
+          <span class="card-label">Patient Portal</span>
+          <p class="card-value">
+            Already an established patient? Message the care team securely through your portal for
+            refills and follow-up requests.
+          </p>
+        </article>
+      </section>
+
+      <section class="schedule-grid" aria-label="Appointment request and process">
+        <article class="form-card">
+          <h2>Submit your appointment request</h2>
+          <p>
+            Share a few details so we can match you with the right appointment type
+            and follow up with the next steps.
+          </p>
+          <form action="#" method="post">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your full name" />
+            </label>
+            <label>
+              Email*
+              <input type="email" name="email" placeholder="name@email.com" required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" placeholder="Let us know how we can help"></textarea>
+            </label>
+            <p class="form-note">We respond within 1–2 business days. For urgent medical needs, contact your primary care physician or call 911.</p>
+            <button class="cta-primary" type="submit">Send</button>
+          </form>
+        </article>
+
+        <article class="steps-card">
+          <div class="step">
+            <div class="step-number">01</div>
+            <div>
+              <h3>Review intake</h3>
+              <p>Our care coordinator reviews your request and confirms insurance or concierge details.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <div>
+              <h3>Choose your format</h3>
+              <p>Select a virtual consultation or an in-office visit plus optional lab coordination.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <div>
+              <h3>Prep for your visit</h3>
+              <p>Receive personalized prep guidance, forms, and patient portal access before your appointment.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <p>© 2025 Dr. Aly Cohen · All rights reserved.</p>
+        <div class="footer-links">
+          <a href="Home.html">Home</a>
+          <a href="books.html">Books</a>
+          <a href="About.html">About</a>
+          <a href="practice.html">Practice</a>
+          <a href="subscribe.html">Resources</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+
+

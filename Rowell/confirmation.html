@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmed - Content to Clients</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Confirmation Page Specific Styles */
+        .confirmation-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirmation-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 235, 59, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 152, 0, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confirmation-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 0 40px rgba(76, 175, 80, 0.4);
+            animation: successPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(76, 175, 80, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(76, 175, 80, 0.6); }
+        }
+
+        .confirmation-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #4CAF50, #45a049, #2E7D32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .confirmation-subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #ffffff;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .confirmation-details {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .detail-value {
+            color: #ffeb3b;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .next-steps {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(20px);
+        }
+
+        .next-steps h3 {
+            color: #ffeb3b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ffeb3b;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .step-text {
+            color: #ffffff;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Map Container Styles */
+        .map-container {
+            margin: 1.5rem 0;
+        }
+
+        .map-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .directions-btn,
+        .view-map-btn {
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .directions-btn:hover,
+        .view-map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4);
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+        }
+
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .confirmation-content {
+                padding: 1rem;
+            }
+
+            .success-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .confirmation-details,
+            .next-steps {
+                padding: 1.5rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .step-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-symbol">C</div>
+            </div>
+            <h1 class="preloader-title">Content to Clients</h1>
+            <p class="preloader-message">Registration Confirmed!</p>
+            <div class="preloader-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="preloader-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p class="preloader-submessage">Preparing your success journey...</p>
+        </div>
+    </div>
+
+    <!-- Confirmation Page -->
+    <div class="confirmation-page">
+        <!-- Animated Background -->
+        <div class="page-background">
+            <div class="geometric-grid"></div>
+            <div class="floating-cubes"></div>
+            <div class="energy-waves"></div>
+            <div class="particle-field"></div>
+        </div>
+
+        <div class="confirmation-content">
+            <!-- Success Icon -->
+            <div class="success-icon">✓</div>
+
+            <!-- Confirmation Title -->
+            <h1 class="confirmation-title">Registration Confirmed!</h1>
+            <p class="confirmation-subtitle">You're officially on the path to cashing in your passion!</p>
+
+            <!-- Registration Details -->
+            <div class="confirmation-details">
+                <h3 style="color: #ffeb3b; margin-bottom: 1.5rem; font-size: 1.5rem;">Registration Details</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Event Date:</span>
+                    <span class="detail-value" id="confirmation-event-date">Loading...</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Event Time:</span>
+                    <span class="detail-value">9:00 AM - 12:00 PM EST</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Venue:</span>
+                    <span class="detail-value">Modern Meeting & Event Space at BrandEQ Group</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Address:</span>
+                    <span class="detail-value">1370 Don Mills Rd., Toronto, ON M3B 3P3, Canada</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Registration Status:</span>
+                    <span class="detail-value">Confirmed ✓</span>
+                </div>
+            </div>
+
+            <!-- Google Maps Section -->
+            <div class="next-steps">
+                <h3>📍 Event Location & Directions</h3>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2882.257336489681!2d-79.34903332381829!3d43.74675267109774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cdd96fff40f9%3A0x654707b24af9ffa2!2sBrandEQ%20Group!5e0!3m2!1sen!2sin!4v1761057211497!5m2!1sen!2sin"
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="map-actions">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=1370+Don+Mills+Rd.%2C+Toronto%2C+ON+M3B+3P3%2C+Canada" 
+                           target="_blank" 
+                           class="directions-btn">
+                            🗺️ Get Directions
+                        </a>
+                        <a href="https://www.google.com/maps/place/1370+Don+Mills+Rd.%2C+Toronto%2C+ON+M3B+3P3%2C+Canada" 
+                           target="_blank" 
+                           class="view-map-btn">
+                            📍 View on Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="next-steps">
+                <h3>What Happens Next?</h3>
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Check your email for confirmation details and event link</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Add the event to your calendar (link provided in email)</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Prepare for an intensive 2-hour transformation session</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-text" id="confirmation-step-date">Join us on October 25th and start your success journey!</div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        // Date Utility Functions (same as index.html)
+        (function() {
+            function getURLParameter(name) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(name);
+            }
+
+            function parseDateFromCampaign() {
+                const campaign = getURLParameter('utm_campaign');
+                if (!campaign) return null;
+                const dateMatch = campaign.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+                if (!dateMatch) return null;
+
+                let day, month, year;
+                const dayValue = parseInt(dateMatch[1], 10);
+                const monthValue = parseInt(dateMatch[2], 10);
+                
+                if (dayValue > 12) {
+                    day = dayValue;
+                    month = monthValue;
+                    year = parseInt(dateMatch[3], 10);
+                } else {
+                    if (monthValue > 12) {
+                        day = dayValue;
+                        month = monthValue;
+                        year = parseInt(dateMatch[3], 10);
+                    } else {
+                        month = dayValue;
+                        day = monthValue;
+                        year = parseInt(dateMatch[3], 10);
+                    }
+                }
+
+                if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+                const date = new Date(year, month - 1, day, 9, 0, 0);
+                if (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day) {
+                    return date;
+                }
+                return null;
+            }
+
+            function getNextSaturday() {
+                const now = new Date();
+                const dayOfWeek = now.getDay();
+                let daysUntilSaturday = 6 - dayOfWeek;
+                if (daysUntilSaturday === 0) daysUntilSaturday = 7;
+                const nextSaturday = new Date(now);
+                nextSaturday.setDate(now.getDate() + daysUntilSaturday);
+                nextSaturday.setHours(9, 0, 0, 0);
+                return nextSaturday;
+            }
+
+            function getEventDate() {
+                const urlDate = parseDateFromCampaign();
+                return urlDate || getNextSaturday();
+            }
+
+            function formatDateWithOrdinal(date) {
+                const day = date.getDate();
+                const ordinal = day === 1 || day === 21 || day === 31 ? 'st' :
+                               day === 2 || day === 22 ? 'nd' :
+                               day === 3 || day === 23 ? 'rd' : 'th';
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateStr = date.toLocaleDateString('en-US', options);
+                return dateStr.replace(/\d+/, day + ordinal);
+            }
+
+            function formatDateShort(date) {
+                const day = date.getDate();
+                const ordinal = day === 1 || day === 21 || day === 31 ? 'st' :
+                               day === 2 || day === 22 ? 'nd' :
+                               day === 3 || day === 23 ? 'rd' : 'th';
+                const options = { month: 'long', day: 'numeric' };
+                const dateStr = date.toLocaleDateString('en-US', options);
+                return dateStr.replace(/\d+/, day + ordinal);
+            }
+
+            window.EventDateManager = {
+                getEventDate: getEventDate,
+                formatDateWithOrdinal: formatDateWithOrdinal,
+                formatDateShort: formatDateShort
+            };
+        })();
+
+        // Preloader functionality
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            // Animate progress bar
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 500);
+                    }, 500);
+                }
+            }, 100);
+        });
+
+        // Animated background functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create geometric grid
+            const grid = document.querySelector('.geometric-grid');
+            for (let i = 0; i < 50; i++) {
+                const line = document.createElement('div');
+                line.className = 'grid-line';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.animationDelay = Math.random() * 3 + 's';
+                grid.appendChild(line);
+            }
+
+            // Create floating cubes
+            const cubes = document.querySelector('.floating-cubes');
+            for (let i = 0; i < 15; i++) {
+                const cube = document.createElement('div');
+                cube.className = 'cube';
+                cube.style.left = Math.random() * 100 + '%';
+                cube.style.animationDelay = Math.random() * 5 + 's';
+                cubes.appendChild(cube);
+            }
+
+            // Create energy waves
+            const waves = document.querySelector('.energy-waves');
+            for (let i = 0; i < 8; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'wave';
+                wave.style.left = Math.random() * 100 + '%';
+                wave.style.animationDelay = Math.random() * 4 + 's';
+                waves.appendChild(wave);
+            }
+
+            // Create particles
+            const particles = document.querySelector('.particle-field');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particles.appendChild(particle);
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.confirmation-details, .next-steps');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Populate dynamic date fields
+            const eventDate = window.EventDateManager.getEventDate();
+            
+            // Update confirmation event date
+            const confirmationDate = document.getElementById('confirmation-event-date');
+            if (confirmationDate) {
+                const weekday = eventDate.toLocaleDateString('en-US', { weekday: 'long' });
+                confirmationDate.textContent = `${weekday}, ${window.EventDateManager.formatDateWithOrdinal(eventDate)}`;
+            }
+            
+            // Update step 4 date
+            const stepDate = document.getElementById('confirmation-step-date');
+            if (stepDate) {
+                const dateShort = window.EventDateManager.formatDateShort(eventDate);
+                stepDate.textContent = `Join us on ${dateShort} and start your success journey!`;
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: rgba(0, 0, 0, 0.9); padding: 2rem 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 4rem;">
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-bottom: 1rem;">
+                © 2025 Just Simply Wealth. All rights reserved.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="https://www.justsimplywealth.com/privacy-policy" 
+                   target="_blank" 
+                   style="color: #ffeb3b; text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease;">
+                    Privacy Policy
+                </a>
+                <a href="https://www.justsimplywealth.com/terms-and-conditions" 
+                   target="_blank" 
+                   style="color: #ffeb3b; text-decoration: none; font-size: 0.9rem; transition: all 0.3s ease;">
+                    Terms & Conditions
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

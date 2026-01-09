@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Content to Clients LIVE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Privacy Policy Page Specific Styles */
+        .privacy-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privacy-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 235, 59, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 152, 0, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .privacy-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .privacy-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .privacy-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 235, 59, 0.3);
+        }
+
+        .privacy-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .privacy-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .privacy-section:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 235, 59, 0.3);
+            box-shadow: 0 12px 40px rgba(255, 235, 59, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-content {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .section-list {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-left: 1.5rem;
+        }
+
+        .section-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(255, 235, 59, 0.1), rgba(255, 193, 7, 0.05));
+            border: 1px solid rgba(255, 235, 59, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-email {
+            color: #ffeb3b;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: #ffc107;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4);
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .privacy-content {
+                padding: 1rem;
+            }
+
+            .privacy-title {
+                font-size: 2rem;
+            }
+
+            .privacy-section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .section-content,
+            .section-list {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-symbol">C</div>
+            </div>
+            <h1 class="preloader-title">Content to Clients</h1>
+            <p class="preloader-message">Loading Privacy Policy...</p>
+            <div class="preloader-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="preloader-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p class="preloader-submessage">Protecting your privacy...</p>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div class="privacy-page">
+        <!-- Animated Background -->
+        <div class="page-background">
+            <div class="geometric-grid"></div>
+            <div class="floating-cubes"></div>
+            <div class="energy-waves"></div>
+            <div class="particle-field"></div>
+        </div>
+
+        <div class="privacy-content">
+            <!-- Privacy Header -->
+            <div class="privacy-header">
+                <h1 class="privacy-title">Privacy Policy</h1>
+                <p class="privacy-subtitle">Content to Clients LIVE</p>
+                <p class="privacy-subtitle" id="privacy-last-updated">Last updated: October 20th, 2025</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="privacy-section">
+                <p class="section-content">
+                    At JustSimplyWealth, we respect your privacy and are committed to protecting your personal information.
+                </p>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="privacy-section">
+                <h2 class="section-title">1. Information We Collect</h2>
+                <p class="section-content">
+                    We may collect your name, email address, phone number, and any information you share when signing up for our event or submitting a form.
+                </p>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="privacy-section">
+                <h2 class="section-title">2. How We Use Your Information</h2>
+                <p class="section-content">Your information is used solely to:</p>
+                <ul class="section-list">
+                    <li>Provide event updates and reminders</li>
+                    <li>Send relevant offers or resources connected to Content to Clients LIVE</li>
+                    <li>Improve our communication and user experience</li>
+                </ul>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="privacy-section">
+                <h2 class="section-title">3. Sharing Your Information</h2>
+                <p class="section-content">
+                    We do not sell, rent, or share your information with third parties, except as required by law or to fulfill essential event-related services (e.g., payment processors or email systems).
+                </p>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="privacy-section">
+                <h2 class="section-title">4. Data Storage & Security</h2>
+                <p class="section-content">
+                    We use secure, industry-standard systems to store and protect your data from unauthorized access, disclosure, or misuse.
+                </p>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="privacy-section">
+                <h2 class="section-title">5. Your Rights</h2>
+                <p class="section-content">
+                    You can unsubscribe from communications at any time by clicking the unsubscribe link in our emails or contacting us directly at 
+                    <a href="mailto:support@justsimplywealth.com" class="contact-email">support@justsimplywealth.com</a>
+                </p>
+            </div>
+
+            <!-- Section 6 -->
+            <div class="privacy-section">
+                <h2 class="section-title">6. Contact Us</h2>
+                <p class="section-content">
+                    If you have any questions about this Privacy Policy, please contact us at:
+                </p>
+                <div class="contact-info">
+                    <p class="section-content">
+                        📧 <a href="mailto:support@justsimplywealth.com" class="contact-email">support@justsimplywealth.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update last updated date
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastUpdated = document.getElementById('privacy-last-updated');
+            if (lastUpdated) {
+                const today = new Date();
+                const day = today.getDate();
+                const ordinal = day === 1 || day === 21 || day === 31 ? 'st' :
+                               day === 2 || day === 22 ? 'nd' :
+                               day === 3 || day === 23 ? 'rd' : 'th';
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateStr = today.toLocaleDateString('en-US', options);
+                const formattedDate = dateStr.replace(/\d+/, day + ordinal);
+                lastUpdated.textContent = `Last updated: ${formattedDate}`;
+            }
+        });
+
+        // Preloader functionality
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            // Animate progress bar
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 500);
+                    }, 500);
+                }
+            }, 100);
+        });
+
+        // Animated background functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create geometric grid
+            const grid = document.querySelector('.geometric-grid');
+            for (let i = 0; i < 50; i++) {
+                const line = document.createElement('div');
+                line.className = 'grid-line';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.animationDelay = Math.random() * 3 + 's';
+                grid.appendChild(line);
+            }
+
+            // Create floating cubes
+            const cubes = document.querySelector('.floating-cubes');
+            for (let i = 0; i < 15; i++) {
+                const cube = document.createElement('div');
+                cube.className = 'cube';
+                cube.style.left = Math.random() * 100 + '%';
+                cube.style.animationDelay = Math.random() * 5 + 's';
+                cubes.appendChild(cube);
+            }
+
+            // Create energy waves
+            const waves = document.querySelector('.energy-waves');
+            for (let i = 0; i < 8; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'wave';
+                wave.style.left = Math.random() * 100 + '%';
+                wave.style.animationDelay = Math.random() * 4 + 's';
+                waves.appendChild(wave);
+            }
+
+            // Create particles
+            const particles = document.querySelector('.particle-field');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particles.appendChild(particle);
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.privacy-section');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+/* Popup Styles for Dr. Lisa Order Form */
+
+/* Overlay */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 32, 46, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease-out;
+    display: flex !important;
+}
+
+div#row-brhEPRv8KC .inner {
+    padding: 5px !important;
+}
+
+div#row-brhEPRv8KC section {
+    padding: 0;
+}
+
+span.form-heading.active {
+    display: flex;
+    justify-content: center;
+}
+
+span.form-sub-heading {
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Popup Body */
+#hl_main_popup-JV5Tis0H9M.popup-body {
+    position: relative;
+    background: var(--white, #ffffff);
+    border-radius: var(--radius-lg, 32px);
+    box-shadow: 0 25px 60px rgba(18, 32, 46, 0.3);
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 10001;
+    animation: slideUp 0.3s ease-out;
+    border: 1px solid var(--border, rgba(44, 95, 124, 0.12));
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Close Button */
+.closeLPModal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(44, 95, 124, 0.1);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10002;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border, rgba(44, 95, 124, 0.12));
+}
+
+.closeLPModal:hover {
+    background: rgba(44, 95, 124, 0.2);
+    transform: scale(1.1);
+}
+
+.closeLPModal img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+}
+
+.closeLPModal:hover img {
+    opacity: 1;
+}
+
+/* Popup Content */
+.popup-body .inner {
+    padding: 2.5rem;
+}
+
+/* Form Headings */
+.form-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-dark, #1f3f52);
+    margin-bottom: 0.5rem;
+}
+
+.form-sub-heading {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--text-muted, #5f6b7a);
+    margin-bottom: 1.5rem;
+}
+
+/* Form Inputs */
+.form-input.input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid rgba(44, 95, 124, 0.2);
+    background: rgba(44, 95, 124, 0.04);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark, #1f2933);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+.form-input.input:focus {
+    outline: none;
+    border-color: var(--teal, #4a9ba8);
+    box-shadow: 0 0 0 3px rgba(74, 155, 168, 0.1);
+    background: var(--white, #ffffff);
+}
+
+.form-input.input::placeholder {
+    color: var(--text-muted, #5f6b7a);
+    opacity: 0.7;
+}
+
+/* Section Titles */
+.shipping-title-wrapp,
+.payment-title-wrapp {
+    margin: 2rem 0 1rem;
+}
+
+.address-title,
+.payment-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-dark, #1f3f52);
+    margin-bottom: 0.5rem;
+}
+
+.shipping-bar,
+.payment-bar {
+    height: 2px;
+    background: var(--gradient-primary, linear-gradient(120deg, #2c5f7c, #4a9ba8));
+    border-radius: 2px;
+    margin-bottom: 1rem;
+}
+
+/* Shipping Input Split */
+.shipping-input-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Product Section */
+.product-title {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--border, rgba(44, 95, 124, 0.12));
+    font-weight: 600;
+    color: var(--primary-dark, #1f3f52);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.product-description {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    align-items: center;
+}
+
+.product-name {
+    font-weight: 600;
+    color: var(--text-dark, #1f2933);
+}
+
+.item-price {
+    font-weight: 600;
+    color: var(--teal, #4a9ba8);
+    font-size: 1.1rem;
+}
+
+/* Order Summary */
+.separator {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-dark, #1f3f52);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border, rgba(44, 95, 124, 0.12));
+}
+
+.order-total {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--border, rgba(44, 95, 124, 0.12));
+    margin-top: 1rem;
+}
+
+.order-total .item {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-dark, #1f3f52);
+}
+
+.order-total .item-price {
+    font-size: 1.5rem;
+    color: var(--teal, #4a9ba8);
+}
+
+/* CTA button in order total section */
+.order-total + .order-total-cta,
+.order-total .order-total-cta {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+    display: block;
+}
+
+.order-total + .order-total-cta button,
+.order-total + .order-total-cta .btn-primary,
+.order-total .order-total-cta button,
+.order-total .order-total-cta .btn-primary {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary, linear-gradient(120deg, #2c5f7c, #4a9ba8));
+    color: white;
+    border: none;
+    border-radius: var(--radius-md, 20px);
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 15px 35px rgba(23, 50, 68, 0.16);
+}
+
+.order-total + .order-total-cta button:hover,
+.order-total + .order-total-cta .btn-primary:hover,
+.order-total .order-total-cta button:hover,
+.order-total .order-total-cta .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(23, 50, 68, 0.25);
+}
+
+.order-total + .order-total-cta button:active,
+.order-total + .order-total-cta .btn-primary:active,
+.order-total .order-total-cta button:active,
+.order-total .order-total-cta .btn-primary:active {
+    transform: translateY(0);
+}
+
+
+/* Coupon Container */
+.coupon-container {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: rgba(74, 155, 168, 0.05);
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid rgba(74, 155, 168, 0.2);
+}
+
+.coupon-text-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.coupon-input {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.apply-btn {
+    padding: 0.85rem 1.5rem;
+    background: var(--gradient-primary, linear-gradient(120deg, #2c5f7c, #4a9ba8));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm, 12px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.apply-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(44, 95, 124, 0.25);
+}
+
+.apply-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Payment Section */
+.payment-form {
+    margin-top: 1.5rem;
+}
+
+.divider {
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.divider hr {
+    border: none;
+    border-top: 1px solid var(--border, rgba(44, 95, 124, 0.12));
+    margin: 0;
+}
+
+.divider .text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white, #ffffff);
+    padding: 0 1rem;
+    color: var(--text-muted, #5f6b7a);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Complete Order Button */
+.form-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary, linear-gradient(120deg, #2c5f7c, #4a9ba8));
+    color: white;
+    border: none;
+    border-radius: var(--radius-md, 20px);
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 2rem;
+    box-shadow: 0 15px 35px rgba(23, 50, 68, 0.16);
+}
+
+.form-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(23, 50, 68, 0.25);
+}
+
+.form-btn:active {
+    transform: translateY(0);
+}
+
+.form-btn .main-text {
+    font-size: 1.1rem;
+}
+
+.form-btn .sub-text {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Order Form Footer */
+.order-form-footer {
+    text-align: center;
+    padding: 1.5rem 0 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border, rgba(44, 95, 124, 0.12));
+}
+
+.order-form-footer span {
+    font-size: 0.85rem;
+    color: var(--text-muted, #5f6b7a);
+    font-weight: 500;
+}
+
+/* Test Mode Badge */
+.test-mode-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background: rgba(255, 193, 7, 0.15);
+    color: #856404;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #overlay {
+        padding: 0.5rem;
+    }
+    
+    #hl_main_popup-JV5Tis0H9M.popup-body {
+        max-height: 95vh;
+        border-radius: var(--radius-md, 20px);
+    }
+    
+    .popup-body .inner {
+        padding: 1.5rem;
+    }
+    
+    .closeLPModal {
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 35px;
+        height: 35px;
+    }
+    
+    .form-heading {
+        font-size: 1.5rem;
+    }
+    
+    .shipping-input-split {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-title,
+    .product-description {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .product-title .item,
+    .product-description .item {
+        text-align: left !important;
+    }
+}
+
+/* Hide background image if present */
+.bg.bgCover {
+    display: none;
+}
+
+/* Ensure proper spacing */
+.section.info,
+.section.shipping {
+    margin-bottom: 1.5rem;
+}
+
+/* Stripe and PayPal elements */
+.StripeElement,
+#paypal-cone-step-order-wK-BtSDRlU-payment-element {
+    margin: 1rem 0;
+}
+
+/* Custom scrollbar for popup */
+.popup-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.popup-body::-webkit-scrollbar-track {
+    background: rgba(44, 95, 124, 0.05);
+    border-radius: 4px;
+}
+
+.popup-body::-webkit-scrollbar-thumb {
+    background: var(--teal, #4a9ba8);
+    border-radius: 4px;
+}
+
+.popup-body::-webkit-scrollbar-thumb:hover {
+    background: var(--primary, #2c5f7c);
+}
+

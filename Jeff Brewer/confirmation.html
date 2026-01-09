@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lead Loopholes Download Confirmation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #0174c7;
+      --accent: #ef4444;
+      --bg: #f4f7fb;
+      --text-dark: #0f172a;
+      --text-medium: #4b5563;
+      --shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, rgba(3, 20, 45, 0.9), rgba(3, 20, 45, 1)) fixed;
+      color: var(--text-dark);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo {
+      justify-self: center;
+    }
+
+    .logo img {
+      max-height: 56px;
+      width: auto;
+      display: block;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -35% 40% 55% -15%;
+      background: radial-gradient(circle, rgba(1, 116, 199, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    h1 span {
+      display: block;
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      color: var(--primary);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-medium);
+      text-align: center;
+      margin: 0;
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(1, 116, 199, 0.12), rgba(1, 116, 199, 0.03));
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: grid;
+      gap: 0.6rem;
+      border: 1px solid rgba(1, 116, 199, 0.2);
+      justify-items: center;
+      text-align: center;
+      box-shadow: 0 24px 45px rgba(1, 116, 199, 0.2);
+    }
+
+    .callout__icon {
+      font-size: 1.6rem;
+    }
+
+    .callout__text {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .callout__sub {
+      margin: 0;
+      color: var(--text-medium);
+      font-size: 1rem;
+    }
+
+    .step {
+      background: linear-gradient(135deg, rgba(1, 116, 199, 0.1), rgba(1, 116, 199, 0.02));
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: grid;
+      gap: 1rem;
+      border: 1px solid rgba(1, 116, 199, 0.12);
+    }
+
+    .step__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .step__label span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(1, 116, 199, 0.18);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .step__title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text-dark);
+    }
+
+    .step__text {
+      margin: 0;
+      color: var(--text-medium);
+    }
+
+    .step__cta {
+      justify-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(120deg, #0174c7, #0fb2ff);
+      color: #ffffff;
+      border-radius: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 26px 45px rgba(1, 116, 199, 0.35);
+    }
+
+    .step__cta::after {
+      content: "→";
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .step__cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 55px rgba(1, 116, 199, 0.4);
+      filter: brightness(1.05);
+    }
+
+    .note {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--text-medium);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.5rem;
+      justify-items: center;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 1.2rem;
+      font-weight: 600;
+    }
+
+    .footer__links a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer__links a:hover {
+      color: #005fa2;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        gap: 1.25rem;
+      }
+
+      .step {
+        padding: 1.5rem;
+      }
+
+      .step__title {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="logo">
+        <img src="https://www.topleadmagnets.com/hosted/images/df/64ca9eb02749ef83e65ca273872c89/JeffBrewerD25aR01aP01ZL-Arthur1a-rgb.png" alt="Jeff Brewer Logo">
+      </div>
+      <h1>Thank You For Downloading <span>LEAD LOOPHOLES!</span></h1>
+      <p class="lead">Your FREE resource guide to 109 Top Lead Magnets is on its way to you.</p>
+      <div class="callout">
+        <span class="callout__icon">✉️</span>
+        <span class="callout__text">Check your email for the download link</span>
+        <p class="callout__sub">Once it arrives, follow the next step below to keep your launch momentum going.</p>
+      </div>
+      <div class="step">
+        <h2 class="step__title">Daily FREE Product Launch Educational Videos</h2>
+        <p class="step__text">Click the button below to join me on Instagram for daily tips, launch strategies, and behind-the-scenes insights that will keep your funnels growing.</p>
+        <a class="step__cta" href="https://www.instagram.com/jeff_brewer/" target="_blank" rel="noreferrer">Click HERE to Follow Me on Instagram</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer__links">
+        <a href="#">JEFFREYBREWER.COM</a>
+        <a href="#">Contact Support</a>
+      </div>
+      <div>© 2025 JeffreyBrewer.com. All Rights Reserved.</div>
+    </footer>
+  </div>
+</body>
+</html>
+

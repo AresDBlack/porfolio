@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rheumatology Practice | Dr. Aly Cohen</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f0f2f2;
+        --navy: #2e4a70;
+        --deep-navy: #2c5f7c;
+        --teal: #4a9ba8;
+        --emerald: #2c7b6c;
+        --gold: #cf8a40;
+        --slate: #1f2a36;
+        --text: #1e2833;
+        --glow: rgba(74, 155, 168, 0.35);
+        --border: rgba(31, 42, 54, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text);
+        background: #ffffff;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        padding: 2rem clamp(1rem, 3vw, 3rem);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 10% -10%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.35), transparent 65%);
+        filter: blur(0);
+        opacity: 0.5;
+        z-index: 0;
+        animation: floatOrb 18s ease-in-out infinite;
+      }
+
+      body::after {
+        top: -15%;
+        right: -5%;
+        left: auto;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.25), transparent 70%);
+        animation-duration: 22s;
+        animation-direction: reverse;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(1rem, 3vw, 4rem);
+        border-radius: 32px;
+        z-index: 1;
+      }
+
+      .orb,
+      .orb::after,
+      .orb::before {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(0px);
+      }
+
+      .orb {
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        right: -80px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.8), transparent);
+        opacity: 0.5;
+        transition: transform 0.3s ease;
+      }
+
+      .orb::before {
+        content: "";
+        width: 220px;
+        height: 220px;
+        bottom: -100px;
+        left: -140px;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.6), transparent);
+      }
+
+      .orb::after {
+        content: "";
+        width: 180px;
+        height: 180px;
+        top: 60px;
+        right: 200px;
+        background: radial-gradient(circle, rgba(46, 74, 112, 0.6), transparent);
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3.5rem;
+        position: relative;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.15),
+          rgba(207, 138, 64, 0.15)
+        );
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        font-weight: 500;
+        color: var(--text);
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+        color: var(--deep-navy);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transform-origin: center;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 220px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--deep-navy);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--deep-navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.9);
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-toggle:hover {
+        border-color: rgba(74, 155, 168, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--deep-navy);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle span::before {
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        top: 6px;
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate3d(10%, -5%, 0) scale(1.1);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translate3d(-5%, 10%, 0) scale(1);
+          opacity: 0.35;
+        }
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem);
+        margin-bottom: 3rem;
+      }
+
+      .hero-text small {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(44, 123, 108, 0.1);
+        color: var(--emerald);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 4vw, 3.75rem);
+        color: var(--deep-navy);
+        margin: 1rem 0 0.75rem;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: rgba(31, 37, 48, 0.85);
+      }
+
+      .image-placeholder {
+        width: 100%;
+        border-radius: 24px;
+        border: 1px dashed rgba(44, 123, 108, 0.4);
+        background: rgba(44, 123, 108, 0.05);
+        color: rgba(44, 123, 108, 0.7);
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 260px;
+        text-transform: uppercase;
+      }
+
+      .hero-image {
+        width: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(31, 42, 54, 0.25);
+        border: 1px solid rgba(44, 123, 108, 0.15);
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        box-shadow: 0 15px 40px rgba(30, 37, 48, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .card h3 {
+        font-size: 1.25rem;
+        color: var(--deep-navy);
+      }
+
+      .card p {
+        color: rgba(31, 37, 48, 0.8);
+        line-height: 1.5;
+      }
+
+      .card .image-placeholder {
+        min-height: 180px;
+      }
+
+      .card-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(44, 123, 108, 0.15);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .cta {
+        padding: 2.5rem;
+        border-radius: 24px;
+        border: 1px solid rgba(44, 123, 108, 0.2);
+        background: linear-gradient(
+          120deg,
+          rgba(44, 123, 108, 0.08),
+          rgba(79, 155, 168, 0.08)
+        );
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+
+      .cta h2 {
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        color: var(--deep-navy);
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        color: rgba(31, 37, 48, 0.85);
+        margin-bottom: 1rem;
+      }
+
+      .cta-details {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        padding: 1.5rem;
+        box-shadow: 0 15px 35px rgba(31, 42, 54, 0.08);
+      }
+
+      .cta-details h3 {
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--emerald);
+        margin-bottom: 0.75rem;
+      }
+
+      .cta-details strong {
+        display: block;
+        font-size: 1.1rem;
+        color: var(--deep-navy);
+        margin-bottom: 0.5rem;
+      }
+
+      .cta-details p {
+        margin: 0.25rem 0;
+        color: rgba(31, 37, 48, 0.85);
+      }
+
+      .cta-details a {
+        color: var(--teal);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        color: rgba(31, 37, 48, 0.6);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: row;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        nav {
+          position: absolute;
+          top: calc(100% + 0.75rem);
+          right: 0;
+          width: min(320px, 90vw);
+          border-radius: 24px;
+          padding: 0.75rem;
+          box-shadow: 0 20px 50px rgba(31, 42, 54, 0.18);
+          display: none;
+          flex: initial;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+
+        .nav-link,
+        .nav-dropdown > summary {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav-list-cta {
+          display: block;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb" aria-hidden="true"></div>
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary class="active">Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <small>Rheumatology Practice</small>
+          <h1>Comprehensive care with integrative expertise</h1>
+          <p>
+            Dr. Aly Cohen's rheumatology practice combines traditional medical
+            expertise with integrative approaches to provide comprehensive care
+            for patients living with rheumatic diseases.
+          </p>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/874ec3609af1a14d9dfb199d717929b8.jpg/:/cr=t:12.64%25,l:0%25,w:100%25,h:74.72%25/rs=w:800,h:800,cg=true"
+            alt="Dr. Aly Cohen consulting a patient"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <div class="card-image">
+            <img
+              src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b2dc661a0e525ed2d9921.jpg"
+              alt="Patient receiving personalized treatment from Dr. Cohen"
+              loading="lazy"
+            />
+          </div>
+          <h3>Personalized Treatment</h3>
+          <p>
+            With a focus on understanding the connection between environmental
+            factors and autoimmune conditions, Dr. Cohen offers personalized
+            treatment plans that address symptoms and root causes.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img
+              src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b2df2e4d73515e8bffc47.webp"
+              alt="Awards recognizing Dr. Cohen's excellence"
+              loading="lazy"
+            />
+          </div>
+          <h3>Recognized Excellence</h3>
+          <p>
+            Voted Top Doc NJ – Rheumatology from 2016–2025, Dr. Cohen is
+            recognized for exceptional patient care and an innovative approach
+            to rheumatology.
+          </p>
+        </article>
+      </section>
+
+      <section class="cta">
+        <div>
+          <h2>Schedule a Consultation</h2>
+          <p>
+            Discover a care plan designed around your unique needs. Book a visit
+            to explore comprehensive strategies for long-term wellness.
+          </p>
+          <p>
+            Connect with our team to request an appointment, share medical
+            records, or ask questions about becoming a patient.
+          </p>
+        </div>
+        <div class="cta-details">
+          <h3>Office Location & Contact Information</h3>
+          <strong>Integrative Rheumatology Associates</strong>
+          <p>601 Ewing Street, Suite B-1</p>
+          <p>Princeton, New Jersey 08540</p>
+          <p>Office number: <a href="tel:+16094367007">(609) 436-7007</a></p>
+          <p>Office fax: (609) 436-7008</p>
+          <p>
+            Email:
+            <a href="mailto:Aly@AlyCohenMD.com">Aly@AlyCohenMD.com</a>
+          </p>
+        </div>
+      </section>
+
+      <footer>© 2025 Dr. Aly Cohen. All rights reserved.</footer>
+    </div>
+
+    <script>
+      const orb = document.querySelector(".orb");
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      document.addEventListener("pointermove", (event) => {
+        if (!orb) return;
+        const { innerWidth, innerHeight } = window;
+        const x = (event.clientX / innerWidth - 0.5) * 40;
+        const y = (event.clientY / innerHeight - 0.5) * 40;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+

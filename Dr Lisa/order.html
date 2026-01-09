@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Performance Lab Test – Secure Checkout | Dr. Lisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="page">
+        <div class="shell">
+            <div class="content">
+                <section class="hero confirmation-hero">
+                    <div>
+                        <span class="badge">Secure Checkout</span>
+                        <h1 class="hero-title">You're One Step Away From Real Answers!</h1>
+                        <p class="hero-body">
+                            Complete your details below to reserve your Executive Performance Lab Test and private 20‑minute briefing with Dr. Lisa.
+                        </p>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem;">
+                            Encrypted payment • Self‑pay only • You'll receive clear instructions by email within 1 business day.
+                        </p>
+                        <div style="display: flex;
+                        flex-direction: column;
+                        align-items: center; margin-top: 2rem;">
+                            <img src="https://www.gdx.net/images/gdxsite/banner-images/nutreval-report-people.png" 
+                                 alt="NutrEval FMV Lab Test" 
+                                 style="width: 100%; max-width: 600px; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+                            <a href="#" class="btn-primary" id="get-it-now-btn" style="margin-top: 2rem; width: auto; min-width: 200px;">
+                                Get It Now
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-block section-light">
+                    <div class="section-heading">
+                        <h2>What You're Getting Today</h2>
+                    </div>
+                    <div class="card">
+                        <ul class="checklist" style="margin-bottom: 2rem;">
+                            <li>
+                                <i class="fas fa-check-circle" style="color: var(--teal);"></i>
+                                <div>
+                                    <strong>Advanced Executive Performance Lab Test (NutrEval FMV panel) shipped to your home</strong>
+                                    <span style="display: block; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Value: $495</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: var(--teal);"></i>
+                                <div>
+                                    <strong>Analysis report of nutrients, mitochondrial (energy) function, inflammation, and toxin load</strong>
+                                    <span style="display: block; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Value: $100</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: var(--teal);"></i>
+                                <div>
+                                    <strong>Private 20‑minute results briefing with Dr. Lisa, functional medicine physician</strong>
+                                    <span style="display: block; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Value: $700</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: var(--teal);"></i>
+                                <div>
+                                    <strong>Clear explanation of your biggest red flags and which systems need attention first</strong>
+                                    <span style="display: block; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Value: $250</span>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div style="border-top: 2px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <span style="font-size: 1.1rem; font-weight: 600; color: var(--text-dark);">Total value:</span>
+                                <span style="font-size: 1.1rem; font-weight: 600; color: var(--text-muted); text-decoration: line-through;">$1,545</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(74, 155, 168, 0.1); border-radius: var(--radius-sm);">
+                                <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">Total today:</span>
+                                <span class="price" style="font-size: 2rem; color: var(--teal);">$695</span>
+                                <span style="font-size: 0.9rem; color: var(--text-muted);">(USD)</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; text-align: center;">
+                            <a href="#" class="btn-primary" id="order-page-cta-btn" style="width: 100%; max-width: 400px; display: inline-block;">
+                                Complete Order
+                            </a>
+                        </div>
+                        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; font-style: italic;">
+                            One‑time payment. Not billed through insurance
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Function to trigger click on the target button
+        function triggerOrderButton() {
+            const targetButton = document.getElementById('button-Iqc5M-C37u_btn');
+            if (targetButton) {
+                console.log('[ORDER CTA] Target button found, triggering click...');
+                targetButton.click();
+                return true;
+            } else {
+                console.log('[ORDER CTA] Target button not found yet');
+                return false;
+            }
+        }
+        
+        // Add click handler to "Get It Now" button
+        document.addEventListener('DOMContentLoaded', function() {
+            const getItNowBtn = document.getElementById('get-it-now-btn');
+            if (getItNowBtn) {
+                getItNowBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('[ORDER CTA] Get It Now button clicked');
+                    
+                    // Try to trigger immediately
+                    if (triggerOrderButton()) {
+                        return;
+                    }
+                    
+                    // If button not found, wait and retry
+                    let attempts = 0;
+                    const maxAttempts = 20;
+                    const checkInterval = setInterval(function() {
+                        attempts++;
+                        if (triggerOrderButton() || attempts >= maxAttempts) {
+                            clearInterval(checkInterval);
+                            if (attempts >= maxAttempts) {
+                                console.log('[ORDER CTA] Target button not found after ' + maxAttempts + ' attempts');
+                            }
+                        }
+                    }, 500);
+                });
+            }
+        });
+        
+        // Also watch for the button to appear using MutationObserver
+        const observer = new MutationObserver(function(mutations) {
+            const getItNowBtn = document.getElementById('get-it-now-btn');
+            if (getItNowBtn && !getItNowBtn.hasAttribute('data-listener-added')) {
+                getItNowBtn.setAttribute('data-listener-added', 'true');
+                getItNowBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    triggerOrderButton();
+                });
+            }
+            
+            // Add click handler to order page CTA button
+            const orderPageCtaBtn = document.getElementById('order-page-cta-btn');
+            if (orderPageCtaBtn && !orderPageCtaBtn.hasAttribute('data-listener-added')) {
+                orderPageCtaBtn.setAttribute('data-listener-added', 'true');
+                orderPageCtaBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('[ORDER PAGE CTA] Button clicked, triggering popup button...');
+                    triggerOrderButton();
+                });
+            }
+            
+            // Add CTA button to order total section in popup
+            const orderTotal = document.querySelector('.order-total');
+            if (orderTotal && !orderTotal.querySelector('.order-total-cta-injected')) {
+                const ctaButton = document.createElement('div');
+                ctaButton.className = 'order-total-cta-injected';
+                ctaButton.innerHTML = '<button type="button" id="order-total-cta-btn">Complete Order</button>';
+                orderTotal.appendChild(ctaButton);
+                
+                // Add click handler to trigger the form button
+                const ctaBtn = ctaButton.querySelector('button');
+                if (ctaBtn) {
+                    ctaBtn.addEventListener('click', function() {
+                        const formBtn = document.querySelector('.form-btn');
+                        if (formBtn) {
+                            formBtn.click();
+                        }
+                    });
+                }
+            }
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Lisa Ballehr LLC. All rights reserved.</p>
+            <nav class="footer-nav">
+                <a href="/terms">Terms & Conditions</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>

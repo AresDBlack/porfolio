@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 3-Hour Intensive | Dr. Aman</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       Black Friday Preloader (simple)
+       =========================== */
+    .bf-preloader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bf-preloader-inner {
+      text-align: center;
+      padding: 2.5rem 1.75rem;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .bf-preloader-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      color: #e5e7eb;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .bf-preloader-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .bf-preloader-orbit {
+      margin: 1.75rem auto 1.25rem;
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, rgba(250, 204, 21, 0.28), transparent 55%),
+                  radial-gradient(circle at 80% 90%, rgba(96, 165, 250, 0.4), transparent 60%);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 18px 55px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bf-preloader-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: inherit;
+      border: 2px dashed rgba(248, 250, 252, 0.2);
+      animation: bf-spin 6s linear infinite;
+    }
+
+    .bf-preloader-logo {
+      position: relative;
+      z-index: 1;
+      padding: 0.55rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .bf-preloader-title {
+      font-size: 1.5rem;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #f9fafb;
+      margin-top: 0.5rem;
+    }
+
+    .bf-preloader-title span {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bf-preloader-sub {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: rgba(148, 163, 184, 0.96);
+    }
+
+    .bf-preloader-loader {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .bf-preloader-loader span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #facc15;
+      opacity: 0.35;
+      animation: bf-bounce 1.2s infinite ease-in-out;
+    }
+
+    .bf-preloader-loader span:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .bf-preloader-loader span:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .bf-preloader-footnote {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    @keyframes bf-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes bf-bounce {
+      0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.3;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bf-preloader-inner {
+        padding-inline: 1.5rem;
+      }
+
+      .bf-preloader-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* Page-specific tweak: make sticky bottom-right CTA black */
+    .sticky-cta-button {
+      background: #020617;
+      color: #f9fafb;
+      box-shadow:
+        0 16px 40px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    /* Hero layout styled to feel like the Rowell hero, scoped to this page only */
+    .c2c-hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 4.5rem 0 3.5rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .c2c-hero-copy {
+      max-width: 640px;
+    }
+
+    .c2c-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f5f5f5;
+      margin-bottom: 1rem;
+    }
+
+    .c2c-hero-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .c2c-hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .c2c-hero-title span.c2c-hero-gradient {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .c2c-hero-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(241, 245, 249, 0.9);
+      margin-bottom: 1.75rem;
+      max-width: 38rem;
+    }
+
+    .c2c-hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      color: rgba(226, 232, 240, 0.9);
+      font-size: 0.9rem;
+    }
+
+    .c2c-hero-metric-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.9);
+      margin-bottom: 0.2rem;
+    }
+
+    .c2c-hero-metric-value {
+      font-weight: 600;
+    }
+
+    .c2c-hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .c2c-hero-cta-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #020617;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      box-shadow:
+        0 12px 35px rgba(234, 179, 8, 0.45),
+        0 4px 12px rgba(15, 23, 42, 0.7);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .c2c-hero-cta-main:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 18px 45px rgba(234, 179, 8, 0.55),
+        0 6px 18px rgba(15, 23, 42, 0.8);
+      background: linear-gradient(135deg, #fde047, #fb923c);
+    }
+
+    .c2c-hero-cta-note {
+      font-size: 0.9rem;
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .c2c-hero-aside {
+      max-width: 360px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .c2c-hero-card {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.6rem 1.5rem 1.4rem;
+      background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.28), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.45), transparent 60%),
+                  rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 20px 55px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(24px);
+    }
+
+    .c2c-hero-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .c2c-hero-avatar-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      padding: 2px;
+      background: conic-gradient(from 180deg, #facc15, #f97316, #22c55e, #38bdf8, #facc15);
+    }
+
+    .c2c-hero-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .c2c-hero-host-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(148, 163, 184, 0.9);
+      margin-bottom: 0.15rem;
+    }
+
+    .c2c-hero-host-name {
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 0.1rem;
+    }
+
+    .c2c-hero-host-sub {
+      font-size: 0.85rem;
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .c2c-hero-aside-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.1rem 0 1.3rem;
+    }
+
+    .c2c-hero-aside-metric-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.85);
+      margin-bottom: 0.1rem;
+    }
+
+    .c2c-hero-aside-metric-number {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .c2c-hero-footnote {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    @media (max-width: 900px) {
+      .c2c-hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 3.5rem;
+      }
+
+      .c2c-hero-aside {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="preloader-active">
+
+  <!-- Black Friday Preloader -->
+  <div class="bf-preloader" id="bf-preloader" aria-label="Black Friday loading">
+    <div class="bf-preloader-inner">
+      <div class="bf-preloader-badge">
+        <span class="bf-preloader-dot"></span>
+        <span>Black Friday Access</span>
+      </div>
+
+      <div class="bf-preloader-orbit">
+        <div class="bf-preloader-logo">
+          ELITE MINDS
+        </div>
+      </div>
+
+      <h1 class="bf-preloader-title">
+        Unlock your <span>free seat</span> to the 3‑hour intensive
+      </h1>
+      <p class="bf-preloader-sub">
+        Loading your spot and Black Friday‑only VIP savings.
+      </p>
+
+      <div class="bf-preloader-loader" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="bf-preloader-footnote">
+        This will only take a moment.
+      </div>
+    </div>
+  </div>
+
+
+  <main>
+    <!-- Countdown Banner -->
+    <section style="display: none;" class="countdown-bar" aria-label="Event countdown">
+      <div class="container countdown-inner">
+        <div class="countdown-label">
+          Next live intensive starts in
+        </div>
+        <div class="countdown-timer" id="countdown">
+          <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-days">00</span>
+            <span class="countdown-text">Days</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-hours">00</span>
+            <span class="countdown-text">Hours</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-minutes">00</span>
+            <span class="countdown-text">Minutes</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-seconds">00</span>
+            <span class="countdown-text">Seconds</span>
+          </div>
+        </div>
+        <div class="countdown-note">
+          December 6, 2025 · 6:00 PM
+        </div>
+        <div class="countdown-cta">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-background">
+        <div class="geometric-grid">
+          <div class="grid-line grid-line-1"></div>
+          <div class="grid-line grid-line-2"></div>
+          <div class="grid-line grid-line-3"></div>
+          <div class="grid-line grid-line-4"></div>
+          <div class="grid-line grid-line-5"></div>
+          <div class="grid-line grid-line-6"></div>
+        </div>
+        <div class="floating-cubes">
+          <div class="cube cube-1"></div>
+          <div class="cube cube-2"></div>
+          <div class="cube cube-3"></div>
+          <div class="cube cube-4"></div>
+          <div class="cube cube-5"></div>
+          <div class="cube cube-6"></div>
+          <div class="cube cube-7"></div>
+        </div>
+        <div class="energy-waves">
+          <div class="wave wave-1"></div>
+          <div class="wave wave-2"></div>
+          <div class="wave wave-3"></div>
+        </div>
+        <div class="particle-field">
+          <div class="particle particle-1"></div>
+          <div class="particle particle-2"></div>
+          <div class="particle particle-3"></div>
+          <div class="particle particle-4"></div>
+          <div class="particle particle-5"></div>
+          <div class="particle particle-6"></div>
+          <div class="particle particle-7"></div>
+          <div class="particle particle-8"></div>
+          <div class="particle particle-9"></div>
+          <div class="particle particle-10"></div>
+          <div class="particle particle-11"></div>
+          <div class="particle particle-12"></div>
+        </div>
+      </div>
+
+      <!-- Hero Navbar (kept for structural parity with index.html, hidden by default) -->
+      <div class="hero-navbar" style="display: none;">
+        <div class="navbar-content">
+          <div class="navbar-left">
+            <div class="navbar-title-container">
+              <h2 class="navbar-title">Wealth‑Services Intensive</h2>
+              <div class="live-badge">
+                <span class="live-text">LIVE</span>
+                <div class="live-pulse"></div>
+              </div>
+            </div>
+          </div>
+          <div class="navbar-right">
+            <div class="navbar-countdown">
+              <div class="navbar-countdown-timer">
+                <div class="navbar-countdown-item">
+                  <span class="navbar-countdown-number" id="navbar-days">00</span>
+                  <span class="navbar-countdown-label">Days</span>
+                </div>
+                <div class="navbar-countdown-item">
+                  <span class="navbar-countdown-number" id="navbar-hours">00</span>
+                  <span class="navbar-countdown-label">Hours</span>
+                </div>
+                <div class="navbar-countdown-item">
+                  <span class="navbar-countdown-number" id="navbar-minutes">00</span>
+                  <span class="navbar-countdown-label">Min</span>
+                </div>
+                <div class="navbar-countdown-item">
+                  <span class="navbar-countdown-number" id="navbar-seconds">00</span>
+                  <span class="navbar-countdown-label">Sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-logo-row">
+          <img
+            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/58b7a20a-16f5-4e7e-a4e7-afe6d08900d1.svg+xml"
+            alt="Just Simply Wealth logo"
+            class="hero-logo"
+          />
+        </div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1 class="hero-main-title">
+              <span class="hero-title-line hero-title-line-kicker">
+                How Working Professionals
+              </span>
+              <span class="hero-title-line hero-title-line-main">
+                Are Stepping Into A New Path
+              </span>
+              <span class="hero-title-line hero-title-line-sub">
+                In The Wealth‑Services Space In Front Of The $84 Trillion Wealth Transfer
+              </span>
+            </h1>
+        
+          </div>
+
+          <div class="hero-cta">
+            <div class="hero-subheadline-box">
+              <p class="hero-subheadline-line-1">
+                Free 3‑Hour Live Intensive With Dr. Aman Revealing A Practical, Low‑Hype Path Out Of Your 9–5 And Into A More Flexible, Higher‑Impact Career
+              </p>
+              <p class="hero-subheadline-line-2">
+           
+              </p>
+            </div>
+            <a href="vip.html" class="cta-button hero-cta-btn" id="primary-cta">
+              <span class="cta-text">RESERVE YOUR FREE SPOT</span>
+              <span class="cta-arrow">→</span>
+            </a>
+            <p class="urgency-strip">
+              “Limited seats so we can answer questions live.”
+            </p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Bottom Hero Image -->
+    <div class="hero-bottom-image">
+      <img
+        src="https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68f103707fe71a66909814fc.png"
+        alt="Dr. Aman speaking at live intensive"
+      />
+    </div>
+    </section>
+
+    <!-- Current Reality -->
+    <section class="feature-section" id="reality">
+      <div class="container section-inner">
+          <div class="feature-shell">
+            <div class="feature-panel">
+              <div class="feature-eyebrow">Why this intensive is different</div>
+              <h2 class="feature-title">
+                If you did everything “right”—but it still feels <span>wrong</span>
+              </h2>
+              <p class="feature-body">
+                You studied, got the degree, landed the job. On paper, you’re “successful.” But the tradeoff between your income
+                and your life is getting harder to ignore.
+              </p>
+  
+              <div class="feature-reasons">
+                <div class="feature-reason">
+                  <div class="feature-reason-number">01</div>
+                  <div class="feature-reason-content">
+                    <h3>No more guessing your way forward</h3>
+                    <p>
+                      Instead of “figuring it out” alone, you’ll see a clear, step-by-step path into the wealth-services space
+                      that real working professionals are using right now.
+              </p>
+            </div>
+            </div>
+  
+                <div class="feature-reason">
+                  <div class="feature-reason-number">02</div>
+                  <div class="feature-reason-content">
+                    <h3>Trade stress for leverage</h3>
+                    <p>
+                      Learn how to step out of a life where every raise buys you less freedom, and into a role where your effort
+                      compounds instead of burning you out.
+                    </p>
+                  </div>
+                </div>
+  
+                <div class="feature-reason">
+                  <div class="feature-reason-number">03</div>
+                  <div class="feature-reason-content">
+                    <h3>A path built for “regular” working pros</h3>
+                    <p>
+                      This isn’t for finance insiders—it’s for nurses, teachers, engineers, managers and more who know they were
+                      meant for more than clocking in until retirement.
+            </p>
+          </div>
+                </div>
+              </div>
+  
+            </div>
+  
+            <aside class="feature-media-card">
+              <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/67d8a9899065216906268aa0.jpeg" alt="Dr. Aman teaching live">
+              <p class="feature-media-caption">
+                Live teaching from Dr. Aman, breaking down how working professionals are quietly stepping into the $84T wealth-transfer window.
+              </p>
+            </aside>
+        </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- $84T Opportunity -->
+    <section class="feature-section" id="opportunity" style="
+    display: flex;
+">
+      <div class="container section-inner">
+        <div class="feature-shell" style="
+    display: flex;
+    flex-direction: column-reverse;
+">
+          <div class="feature-panel dark">
+            <div class="feature-eyebrow" style="
+    color: #d6a138;
+">Start now &amp; position yourself before it’s too late</div>
+            <h2 class="feature-title">
+              The <span>$84 trillion</span> wealth transfer is already moving
+            </h2>
+            <p class="feature-body">
+              Over the next 20 years, an estimated <span class="text-accent">$84 trillion</span> is moving from one generation to the next.
+              That money is going to move with or without you.
+            </p>
+
+            <div class="feature-reasons">
+              <div class="feature-reason">
+                <div class="feature-reason-number">01</div>
+                <div class="feature-reason-content">
+                  <h3>Families are desperate for real guidance</h3>
+                  <p>
+                    Every day, financial professionals retire while families search for someone they can trust to help them make
+                    life-changing decisions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-reason">
+                <div class="feature-reason-number">02</div>
+                <div class="feature-reason-content">
+                  <h3>The industry is rewriting the rules</h3>
+                  <p>
+                    Legacy firms are saying, “We don’t care if you don’t have a finance degree—we need people who can have
+                    conversations and guide families.”
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-reason">
+                <div class="feature-reason-number">03</div>
+                <div class="feature-reason-content">
+                  <h3>Early movers get the leverage</h3>
+                  <p>
+                    The gap is so wide that people who move now are unlocking income, flexibility, and impact that simply didn’t
+                    exist a decade ago.
+              </p>
+            </div>
+          </div>
+            </div>
+          </div>
+
+          <aside class="feature-media-card">
+            <img src="https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68f103707fe71a66909814fc.png" alt="Professionals learning wealth-services strategy">
+            <p class="feature-media-caption" style="
+    color: #000000;
+    font-weight: 700;
+    background: #d6a138;
+    width: fit-content;
+    font-size: 18px;
+    border-radius: 4px;
+">
+              “Position yourself in front of money that is already moving—instead of trying to hustle for every new dollar.”
+            </p>
+          </aside>
+        </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You’ll Get -->
+    <section class="feature-section" id="what-you-get">
+      <div class="container section-inner">
+        <div class="feature-panel">
+          <div class="feature-eyebrow">Inside the 3-hour intensive</div>
+          <h2 class="feature-title">What you’ll walk away with</h2>
+          <p class="feature-body">
+            In this free intensive, you’ll see exactly how this path works and what stepping into it from your current role could
+            look like over the next 12 months.
+          </p>
+
+          <div class="feature-reasons">
+            <div class="feature-reason">
+              <div class="feature-reason-number">01</div>
+              <div class="feature-reason-content">
+                <h3>Plain-language breakdown</h3>
+                <p>
+                  See how this new path in the wealth-services space actually works in clear, simple language&mdash;no jargon,
+                  no hype, no “guru talk.”
+            </p>
+          </div>
+            </div>
+
+            <div class="feature-reason">
+              <div class="feature-reason-number">02</div>
+              <div class="feature-reason-content">
+                <h3>Real working-pro examples</h3>
+                <p>
+                  Understand how normal working professionals are creating flexible, meaningful income around their existing
+                  lives and responsibilities.
+            </p>
+          </div>
+            </div>
+
+            <div class="feature-reason">
+              <div class="feature-reason-number">03</div>
+              <div class="feature-reason-content">
+                <h3>12-month look ahead</h3>
+                <p>
+                  Get a realistic view of what the next year could look like for you&mdash;financially and practically&mdash;if you decide
+                  to move into this path.
+            </p>
+          </div>
+            </div>
+
+            <div class="feature-reason">
+              <div class="feature-reason-number">04</div>
+              <div class="feature-reason-content">
+                <h3>Decision clarity</h3>
+                <p>
+                  Learn how to evaluate whether this is the right move for you and your family so you can make a confident,
+                  grounded decision.
+            </p>
+          </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who This Is For / Promise -->
+    <section class="promise-section" id="who">
+      <div class="container section-inner">
+        <div class="promise-card">
+          <h2 class="promise-title">My Promise</h2>
+          <p class="promise-text">
+            This training is designed to remove every obstacle standing in your way&mdash;so you can
+            <span class="promise-highlight">confidently build a thriving career, even if you’re starting from scratch</span>.
+            You’ll see a path that works for real working professionals, not just influencers or finance insiders.
+          </p>
+          <p class="promise-text" style="margin-top: 12px;">
+            We’ll also be clear about who this is and isn’t for:
+          </p>
+          <p class="promise-text" style="margin-top: 8px;">
+            If you’re a nurse, teacher, engineer, manager, corporate professional or similar&mdash;and you’re willing to work hard but
+            refuse to waste another decade climbing the wrong ladder&mdash;this is for you.
+          </p>
+          <p class="promise-text" style="margin-top: 8px;">
+            If you’re hunting for crypto plays, trading schemes, or get-rich-quick shortcuts, it’s not.
+          </p>
+        </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories / Proof (Rebuilt from provided section) -->
+    <section class="feature-section" id="stories">
+      <div class="container section-inner">
+        <div class="feature-shell">
+          <div class="feature-panel dark">
+            <div class="feature-eyebrow" style="color: var(--accent);">Real working‑pro results</div>
+            <h2 class="feature-title">
+              How <span>$84 trillion</span> moving hands right now could make you $500–$2,500 a month
+            </h2>
+            <p class="feature-subtitle">
+              <em>Even with <strong>zero</strong> financial background.</em>
+            </p>
+            <p class="feature-body" style="margin-top: 14px;">
+              In the training you’ll see the exact path normal professionals are using to step into this wealth‑services window:
+              what they actually do day‑to‑day, how they’re paid, and how they protect their families while they make the shift.
+            </p>
+            <p class="feature-body" style="margin-top: 10px;">
+              This isn’t theory or “guru talk”—it’s pulled from the same framework behind the video you see here.
+            </p>
+          </div>
+
+          <aside class="feature-media-card">
+            <figure class="feature-media-figure">
+              <video class="feature-video" controls playsinline poster="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/67d8a9899065216906268aa0.jpeg">
+                <source src="https://content.apisystem.tech/hls/medias/DhLqBGqXJxB2nr1Qe5zf/media/transcoded_videos/cts-34f62e22a41efafe_,360,480,720,1080,p.mp4.urlset/master.m3u8" type="application/x-mpegURL" />
+                Your browser doesn’t support this video format.
+              </video>
+            </figure>
+            <p class="feature-media-caption">
+              A clip from Dr. Aman’s free training, walking through how the $84T transfer can open a new wealth‑services path
+              for regular working professionals.
+            </p>
+          </aside>
+          </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Skeptical / Risk Reversal -->
+    <section class="feature-section">
+      <div class="container section-inner">
+        <div class="testimonial-intro">
+          <div class="testimonial-intro-eyebrow">Still Skeptical?</div>
+          <h3 class="testimonial-intro-title">Here's how I eliminate your risk:</h3>
+        </div>
+
+        <div class="testimonial-marquee-shell">
+          <!-- Row 1 -->
+          <div class="testimonial-marquee">
+            <div class="testimonial-track testimonial-track-row-1">
+              <!-- Set 1 -->
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I'm not qualified.”</h3>
+              <p class="testimonial-copy">
+                Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                second month. The most successful people aren’t finance experts—they’re conversation experts.
+              </p>
+              <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+          </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t have time.”</h3>
+              <p class="testimonial-copy">
+                Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                extra $2,812 a month working just 4.5 hours per week.
+              </p>
+              <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’ve failed before.”</h3>
+              <p class="testimonial-copy">
+                Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                We connect families who are already searching for help.
+              </p>
+              <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+              <p class="testimonial-copy">
+                Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                She earned $3,200 helping families she already knew.
+              </p>
+              <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+              <p class="testimonial-copy">
+                Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                earned $30,000 a month.
+              </p>
+              <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+              <p class="testimonial-copy">
+                Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+              </p>
+              <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+              <p class="testimonial-copy">
+                Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+              </p>
+              <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+              <p class="testimonial-copy">
+                Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+              </p>
+              <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+            </article>
+
+              <!-- Set 2 (duplicate for seamless loop) -->
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I'm not qualified.”</h3>
+              <p class="testimonial-copy">
+                Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                second month. The most successful people aren’t finance experts—they’re conversation experts.
+              </p>
+              <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t have time.”</h3>
+              <p class="testimonial-copy">
+                Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                extra $2,812 a month working just 4.5 hours per week.
+              </p>
+              <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’ve failed before.”</h3>
+              <p class="testimonial-copy">
+                Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                We connect families who are already searching for help.
+              </p>
+              <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+              <p class="testimonial-copy">
+                Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                She earned $3,200 helping families she already knew.
+              </p>
+              <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+              <p class="testimonial-copy">
+                Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                earned $30,000 a month.
+              </p>
+              <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+              <p class="testimonial-copy">
+                Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+              </p>
+              <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+              <p class="testimonial-copy">
+                Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+              </p>
+              <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+              <p class="testimonial-copy">
+                Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+              </p>
+              <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+            </article>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="testimonial-marquee">
+            <div class="testimonial-track testimonial-track-row-2">
+              <!-- Same 16-card pattern as row 1 -->
+              <!-- Set 1 -->
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I'm not qualified.”</h3>
+                <p class="testimonial-copy">
+                  Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                  second month. The most successful people aren’t finance experts—they’re conversation experts.
+                </p>
+                <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t have time.”</h3>
+                <p class="testimonial-copy">
+                  Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                  extra $2,812 a month working just 4.5 hours per week.
+                </p>
+                <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I’ve failed before.”</h3>
+                <p class="testimonial-copy">
+                  Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                  We connect families who are already searching for help.
+                </p>
+                <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+                <p class="testimonial-copy">
+                  Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                  She earned $3,200 helping families she already knew.
+                </p>
+                <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+                <p class="testimonial-copy">
+                  Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                  discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                  earned $30,000 a month.
+                </p>
+                <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+                <p class="testimonial-copy">
+                  Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                  he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+                </p>
+                <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+                <p class="testimonial-copy">
+                  Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                  families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+                </p>
+                <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+                <p class="testimonial-copy">
+                  Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                  credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+                </p>
+                <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+              </article>
+
+              <!-- Set 2 duplicate -->
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I'm not qualified.”</h3>
+                <p class="testimonial-copy">
+                  Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                  second month. The most successful people aren’t finance experts—they’re conversation experts.
+                </p>
+                <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t have time.”</h3>
+                <p class="testimonial-copy">
+                  Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                  extra $2,812 a month working just 4.5 hours per week.
+                </p>
+                <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I’ve failed before.”</h3>
+                <p class="testimonial-copy">
+                  Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                  We connect families who are already searching for help.
+                </p>
+                <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+                <p class="testimonial-copy">
+                  Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                  She earned $3,200 helping families she already knew.
+                </p>
+                <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+                <p class="testimonial-copy">
+                  Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                  discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                  earned $30,000 a month.
+                </p>
+                <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+                <p class="testimonial-copy">
+                  Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                  he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+                </p>
+                <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+                <p class="testimonial-copy">
+                  Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                  families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+                </p>
+                <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-avatar">
+                    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                  </div>
+                </div>
+                <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+                <p class="testimonial-copy">
+                  Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                  credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+                </p>
+                <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="testimonial-marquee">
+            <div class="testimonial-track testimonial-track-row-1">
+              <!-- Set 1 -->
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I'm not qualified.”</h3>
+              <p class="testimonial-copy">
+                Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                second month. The most successful people aren’t finance experts—they’re conversation experts.
+              </p>
+              <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t have time.”</h3>
+              <p class="testimonial-copy">
+                Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                extra $2,812 a month working just 4.5 hours per week.
+              </p>
+              <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’ve failed before.”</h3>
+              <p class="testimonial-copy">
+                Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                We connect families who are already searching for help.
+              </p>
+              <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+              <p class="testimonial-copy">
+                Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                She earned $3,200 helping families she already knew.
+              </p>
+              <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+              <p class="testimonial-copy">
+                Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                earned $30,000 a month.
+              </p>
+              <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+              <p class="testimonial-copy">
+                Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+              </p>
+              <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+              <p class="testimonial-copy">
+                Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+              </p>
+              <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+              <p class="testimonial-copy">
+                Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+              </p>
+              <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+            </article>
+
+              <!-- Set 2 (duplicate for seamless loop) -->
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68df37b60ee8504e2a61d6cf.png" alt="Portrait of Michael McKinney" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I'm not qualified.”</h3>
+              <p class="testimonial-copy">
+                Michael McKinney was a supervisor working 50+ hours a week. Using our exact system, he earned $11,000 in his
+                second month. The most successful people aren’t finance experts—they’re conversation experts.
+              </p>
+              <p class="testimonial-meta">Michael McKinney • Supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/66477fbd81d1c12b6bab3c64.webp" alt="Portrait of Dr. Ivy Anderson" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t have time.”</h3>
+              <p class="testimonial-copy">
+                Dr. Ivy Anderson worked 50‑hour weeks as a professor. She started with one hour on Sunday mornings and earned an
+                extra $2,812 a month working just 4.5 hours per week.
+              </p>
+              <p class="testimonial-meta">Dr. Ivy Anderson • Professor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/6647818006d85c6244d84648.webp" alt="Portrait of Terry Louie" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’ve failed before.”</h3>
+              <p class="testimonial-copy">
+                Terry Louie lost $10,000 on other programs. His first client with our system? $9,913 commission. The difference?
+                We connect families who are already searching for help.
+              </p>
+              <p class="testimonial-meta">Terry Louie • Former program-hopper</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5dc86e39606a348bb3ff.webp" alt="Portrait of Maria Santiago" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t know anyone.”</h3>
+              <p class="testimonial-copy">
+                Maria Santiago thought she needed wealthy connections. Her first client was a coworker worried about retirement.
+                She earned $3,200 helping families she already knew.
+              </p>
+              <p class="testimonial-meta">Maria Santiago • Airline supervisor</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/664781888eb3bab371464ccb.webp" alt="Portrait of Rashad Isaac" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“What if the economy crashes?”</h3>
+              <p class="testimonial-copy">
+                Rashad Isaac lived through the 2008 crash and feared building something that disappears during downturns. He
+                discovered economic uncertainty creates more demand for financial guidance. During market downturns, Rashad
+                earned $30,000 a month.
+              </p>
+              <p class="testimonial-meta">Rashad Isaac • Formerly on the sidelines</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee5a30becafcd0ddc90472.jpeg" alt="Portrait of Jason Kesner" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I don’t want to start over.”</h3>
+              <p class="testimonial-copy">
+                Jason Kesner spent 21 years building his Marine Corps career and was terrified of “starting over.” He discovered
+                he wasn’t starting over—he was leveraging everything he’d built. Last month, Jason earned $4,700.
+              </p>
+              <p class="testimonial-meta">Jason Kesner • 21‑year Marine Corps veteran</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ee746f4ae0e03ad3d97e68.jpeg" alt="Portrait of Miguel Chacon" />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“I’m not good with numbers.”</h3>
+              <p class="testimonial-copy">
+                Miguel Chacon, a caregiver, panicked when he heard “financial”—numbers made him feel uneasy. He discovered
+                families need someone who listens, not a math genius. Last month, Miguel earned $4,200.
+              </p>
+              <p class="testimonial-meta">Miguel Chacon • Caregiver</p>
+            </article>
+
+              <article class="testimonial-card">
+              <div class="testimonial-header">
+                <div class="testimonial-avatar">
+                  <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/68ef9f6c629b051e97050e60.jpeg" alt="Portrait of Albasil A.z." />
+                </div>
+              </div>
+              <h3 class="testimonial-title">“How do I know it’s real?”</h3>
+              <p class="testimonial-copy">
+                Albasil A.z., a research specialist, used his research skills to verify the Fortune 500 partnerships and program
+                credentials. The legitimate business structure gave him confidence to proceed. Last month, Albasil earned $7,757.
+              </p>
+              <p class="testimonial-meta">Albasil A.z. • Research specialist</p>
+            </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+      
+    </section>
+
+    <!-- Event Details & VIP -->
+    <section class="section" id="details">
+      <div class="container section-inner">
+        <div class="details-card">
+          <div class="details-header">
+            <div class="details-eyebrow">Logistics & next steps</div>
+            <h2 class="details-title">Event Details & VIP Option</h2>
+            <p class="details-lead">
+              Your spot in the intensive is completely free. After you grab your GA ticket, you’ll have the option to add a VIP experience
+              if you want deeper support.
+            </p>
+          </div>
+
+          <div class="details-grid">
+            <div class="details-column details-column-free">
+              <div class="details-pill details-pill-free">General Admission · Free</div>
+              <h3 class="details-column-title">What your free GA ticket includes</h3>
+              <p class="details-copy">
+                Join the full live intensive, see the entire framework end‑to‑end, and ask your questions in real time — all at no cost.
+              </p>
+              <ul class="details-list">
+                <li>
+                  <span class="details-dot"></span>
+          <div>
+                    <div class="details-list-label">Date</div>
+                    <div class="details-list-text">[DAY, DATE]</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="details-dot"></span>
+                  <div>
+                    <div class="details-list-label">Time</div>
+                    <div class="details-list-text">[TIME + TIMEZONE]</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="details-dot"></span>
+                  <div>
+                    <div class="details-list-label">Location</div>
+                    <div class="details-list-text">Live on Zoom (link sent immediately after registration)</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="details-dot"></span>
+          <div>
+                    <div class="details-list-label">Access</div>
+                    <div class="details-list-text">Full 3‑hour training + live Q&amp;A in real time</div>
+                  </div>
+                </li>
+            </ul>
+            </div>
+
+            <div class="details-column details-column-vip">
+              <div class="details-pill details-pill-vip">Optional VIP Upgrade</div>
+              <h3 class="details-column-title">For those who want to go deeper</h3>
+              <p class="details-copy">
+                After reserving your free GA seat, you’ll see an invite to upgrade into a VIP experience designed for people who already
+                know they want more support implementing what they learn.
+              </p>
+              <ul class="details-list">
+                <li>
+                  <span class="details-dot details-dot-vip"></span>
+                  <div>
+                    <div class="details-list-label">Private Q&amp;A hour</div>
+                    <div class="details-list-text">Small‑group time with Dr. Aman to work through your specific questions.</div>
+          </div>
+                </li>
+                <li>
+                  <span class="details-dot details-dot-vip"></span>
+                  <div>
+                    <div class="details-list-label">Replay access</div>
+                    <div class="details-list-text">Rewatch key segments of the intensive on your own time.</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="details-dot details-dot-vip"></span>
+                  <div>
+                    <div class="details-list-label">Extra planning tools</div>
+                    <div class="details-list-text">Bonus resources to map out your first 12 months in this new path.</div>
+                  </div>
+                </li>
+            </ul>
+              <div class="details-footnote">
+                Available only immediately after registration. The intensive itself is complete and valuable even if you never upgrade.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta-row">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container section-inner">
+        <div class="card" style="margin-top: 14px;">
+          <h2 class="section-title">FAQ</h2>
+          <div class="faq-item">
+            <div class="faq-q">“Will this be recorded?”</div>
+            <div class="faq-a">
+              The free GA ticket is live-only. There is an optional VIP upgrade that includes replay access.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">“Do I need any finance background?”</div>
+            <div class="faq-a">
+              No. This is designed for working professionals with zero previous experience in the wealth-services space.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">“Are you going to sell something?”</div>
+            <div class="faq-a">
+              At the end, Dr. Aman will invite a small group into a deeper program for people who decide this path is right for them. The 3-hour intensive itself is full of training either way.
+            </div>
+          </div>
+        </div>
+        <div class="section-cta-row" style="margin-top: 22px;">
+          <button class="cta-button section-cta-button">Reserve your free seat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky CTA + Social Proof -->
+  <div class="sticky-cta-wrapper">
+    <div class="social-proof-stack" id="social-proof-stack">
+      <!-- Cards populated via JS -->
+    </div>
+    <button class="cta-button sticky-cta-button">
+      <span class="cta-text">RESERVE YOUR FREE SEAT</span>
+    </button>
+  </div>
+  <script>
+    (function () {
+      // Black Friday preloader hide logic
+      const preloader = document.getElementById("bf-preloader");
+      function hidePreloader() {
+        if (!preloader) return;
+        preloader.style.opacity = "0";
+        preloader.style.pointerEvents = "none";
+        document.body.classList.remove("preloader-active");
+        setTimeout(() => {
+          if (preloader && preloader.parentNode) {
+            preloader.parentNode.removeChild(preloader);
+          }
+        }, 400);
+      }
+
+      var PRELOADER_MIN_DURATION = 5000; // 5 seconds
+      var preloaderStart = Date.now();
+
+      function scheduleHide() {
+        var elapsed = Date.now() - preloaderStart;
+        var remaining = PRELOADER_MIN_DURATION - elapsed;
+        var delay = remaining > 0 ? remaining : 0;
+        setTimeout(hidePreloader, delay);
+      }
+
+      if (document.readyState === "complete") {
+        scheduleHide();
+      } else {
+        window.addEventListener("load", scheduleHide);
+      }
+    })();
+
+    (function () {
+      const target = new Date("December 6, 2025 18:00:00").getTime();
+
+      function pad(value) {
+        return String(value).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = target - now;
+
+        const daysEl = document.getElementById("countdown-days");
+        const hoursEl = document.getElementById("countdown-hours");
+        const minutesEl = document.getElementById("countdown-minutes");
+        const secondsEl = document.getElementById("countdown-seconds");
+        const wrapper = document.getElementById("countdown");
+
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl || !wrapper) return;
+
+        if (distance <= 0) {
+          wrapper.classList.add("countdown-ended");
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    // Social proof + sticky CTA
+    (function () {
+      const events = [
+        { name: "Jenna", location: "Toronto, ON", minutesAgo: 2 },
+        { name: "Marcus", location: "Vancouver, BC", minutesAgo: 4 },
+        { name: "Priya", location: "Calgary, AB", minutesAgo: 7 },
+        { name: "Luis", location: "Ottawa, ON", minutesAgo: 9 },
+        { name: "Amir", location: "Mississauga, ON", minutesAgo: 11 },
+        { name: "Sofia", location: "Brampton, ON", minutesAgo: 14 },
+        { name: "Daniel", location: "Montreal, QC", minutesAgo: 16 }
+      ];
+
+      const stackEl = document.getElementById("social-proof-stack");
+      if (!stackEl) return;
+
+      let index = 0;
+
+      function renderCards() {
+        stackEl.innerHTML = "";
+        const slice = [];
+        for (let i = 0; i < 3; i++) {
+          slice.push(events[(index + i) % events.length]);
+        }
+
+        slice.forEach((event, i) => {
+          const card = document.createElement("div");
+          card.className = "social-proof-card";
+
+          const avatar = document.createElement("div");
+          avatar.className = "social-proof-avatar";
+          avatar.textContent = event.name.charAt(0).toUpperCase();
+
+          const body = document.createElement("div");
+          const strong = document.createElement("div");
+          strong.className = "social-proof-text-strong";
+          strong.textContent = `${event.name} just reserved a seat`;
+
+          const meta = document.createElement("div");
+          meta.className = "social-proof-meta";
+          meta.textContent = `${event.location} • ${event.minutesAgo} min ago`;
+
+          body.appendChild(strong);
+          body.appendChild(meta);
+
+          card.appendChild(avatar);
+          card.appendChild(body);
+
+          // Slight stagger on animation
+          card.style.animationDelay = `${i * 0.08}s`;
+          stackEl.appendChild(card);
+        });
+      }
+
+      renderCards();
+      setInterval(() => {
+        index = (index + 1) % events.length;
+        renderCards();
+      }, 5500);
+    })();
+
+  </script>
+</body>
+
+</html>
+
+

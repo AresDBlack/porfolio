@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Client Projects</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .passcode-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+        }
+
+        .passcode-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 24px 22px 20px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.18), transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.18), transparent 55%),
+                rgba(15, 23, 42, 0.98);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            box-shadow:
+                0 24px 60px rgba(15, 23, 42, 0.95),
+                0 0 0 1px rgba(15, 23, 42, 1);
+            color: #e5e7eb;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        }
+
+        .passcode-kicker {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #a5b4fc;
+            margin-bottom: 4px;
+        }
+
+        .passcode-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 0 0 4px;
+        }
+
+        .passcode-subtitle {
+            font-size: 0.9rem;
+            color: rgba(209, 213, 219, 0.9);
+            margin: 0 0 16px;
+        }
+
+        .passcode-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(148, 163, 184, 0.95);
+            margin-bottom: 6px;
+        }
+
+        .passcode-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .passcode-input {
+            flex: 1 1 auto;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            background: rgba(15, 23, 42, 0.9);
+            color: #f9fafb;
+            font-size: 0.9rem;
+        }
+
+        .passcode-input:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.9);
+        }
+
+        .passcode-button {
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: #f9fafb;
+            color: #020617;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .passcode-button:hover {
+            background: #e5e7eb;
+        }
+
+        .passcode-error {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #f97373;
+            min-height: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div id="passcode-gate" class="passcode-gate">
+        <form class="passcode-card" id="passcode-form" autocomplete="off">
+            <div class="passcode-kicker">Protected</div>
+            <h1 class="passcode-title">Enter passcode to view portfolio</h1>
+            <p class="passcode-subtitle">This project gallery is locked. Enter the passcode to continue.</p>
+            <label class="passcode-label" for="passcode-input">Passcode</label>
+            <div class="passcode-input-row">
+                <input id="passcode-input" class="passcode-input" type="password" inputmode="text" />
+                <button type="submit" class="passcode-button">Unlock</button>
+            </div>
+            <div id="passcode-error" class="passcode-error"></div>
+        </form>
+    </div>
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+  
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">Client Projects</div>
+                    <h2 class="hero-title">
+                        <span class="title-line">Crafting Digital</span>
+                        <span class="title-line highlight">Experiences</span>
+                    </h2>
+                    <p class="hero-description">A curated collection of custom websites and digital experiences crafted for clients across various industries.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="container">
+                <div class="search-container">
+                    <input type="text" id="project-search" class="search-input" placeholder="Search projects by name, category, or feature..." autocomplete="off">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="projects-grid">
+                    <!-- Aly Cohen Concept V2 -->
+                    <article class="project-card" data-category="healthcare" data-href="Aly%20Cohen%20v2/Home.html">
+                        <div class="project-preview">
+                            <iframe src="Aly%20Cohen%20v2/Home.html" loading="lazy" title="Dr. Aly Cohen Concept Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-healthcare">Healthcare & Wellness</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Aly Cohen — Concept V2</h3>
+                            </div>
+                            <p class="project-description">
+                                An elevated single-page concept for The Smart Human showcasing award highlights, marquee media features,
+                                and an immersive hero with animated orbs inspired by premium editorial experiences.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Single Page Concept</span>
+                                <span class="feature-tag">Editorial Storytelling</span>
+                                <span class="feature-tag">Animated Accents</span>
+                            </div>
+                            <a href="Aly%20Cohen%20v2/Home.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Lisa Executive Lab -->
+                    <article class="project-card" data-category="executive" data-href="Dr%20Lisa/opt-in.html">
+                        <div class="project-preview">
+                            <iframe src="Dr%20Lisa/opt-in.html" loading="lazy" title="Dr. Lisa Executive Lab Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-executive">Executive Health</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Executive Performance Lab</h3>
+                            </div>
+                            <p class="project-description">
+                                Three-step funnel for Dr. Lisa giving executives clarity on hidden performance drains with elite branding,
+                                guided opt-in, secure checkout, and concierge confirmation flow.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">3-Page Funnel</span>
+                                <span class="feature-tag">Concierge Checkout</span>
+                                <span class="feature-tag">Executive UX</span>
+                            </div>
+                            <a href="Dr%20Lisa/opt-in.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Allison Snowden -->
+                    <article class="project-card" data-category="healthcare" data-href="Dr%20Allison%20Snowden/index.html">
+                        <div class="project-preview">
+                            <iframe src="Dr%20Allison%20Snowden/index.html" loading="lazy" title="Dr. Allison Snowden Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-healthcare">Healthcare & Wellness</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Allison Snowden</h3>
+                            </div>
+                            <p class="project-description">
+                                A modern, elegant website featuring a white and gold gradient theme. Includes comprehensive healthcare services,
+                                patient testimonials, and a professional contact system with responsive design and smooth animations.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Modern UI/UX</span>
+                                <span class="feature-tag">Gold Gradient Theme</span>
+                                <span class="feature-tag">Responsive Design</span>
+                            </div>
+                            <a href="Dr%20Allison%20Snowden/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Dwayne Jackson -->
+                    <article class="project-card" data-category="fitness" data-href="Dr%20Dwayne%20Jackson/index.html">
+                        <div class="project-preview">
+                            <iframe src="Dr%20Dwayne%20Jackson/index.html" loading="lazy" title="Dr. Dwayne Jackson Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-fitness">Fitness & Performance</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Dwayne Jackson</h3>
+                            </div>
+                            <p class="project-description">
+                                A high-energy fitness website featuring personalized coaching programs, premium products, and comprehensive services.
+                                Modern design with dynamic animations, program cards, and an engaging user experience for health & performance coaching.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Premium Programs</span>
+                                <span class="feature-tag">Dynamic Animations</span>
+                                <span class="feature-tag">Fitness Focus</span>
+                            </div>
+                            <a href="Dr%20Dwayne%20Jackson/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Dwayne Jackson V2 -->
+                    <article class="project-card" data-category="fitness" data-href="Dr%20Dwayne%20Jackson%20v2/index.html">
+                        <div class="project-preview">
+                            <iframe src="Dr%20Dwayne%20Jackson%20v2/index.html" loading="lazy" title="Dr. Dwayne Jackson V2 Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-fitness">Fitness & Performance</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Dwayne Jackson — V2</h3>
+                            </div>
+                            <p class="project-description">
+                                A refined version featuring a modern blue gradient theme (#58a0e9). Enhanced visual design with updated color palette,
+                                premium program showcases, and an elevated user experience for health & performance coaching.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Blue Gradient Theme</span>
+                                <span class="feature-tag">Enhanced Design</span>
+                                <span class="feature-tag">Version 2</span>
+                            </div>
+                            <a href="Dr%20Dwayne%20Jackson%20v2/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Dwayne Jackson Lead Magnet -->
+                    <article class="project-card" data-category="fitness" data-href="Dr%20Dwayne%20Jackson/lead-magnet/opt-in.html">
+                        <div class="project-preview">
+                            <iframe src="Dr%20Dwayne%20Jackson/lead-magnet/opt-in.html" loading="lazy" title="Dr. Dwayne Jackson Lead Magnet Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-fitness">Fitness & Performance</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Dwayne Jackson — Lead Magnet</h3>
+                            </div>
+                            <p class="project-description">
+                                High-converting lead magnet funnel for "Longevity Supplement Cheat Sheet". Features compelling copy,
+                                trust indicators, social proof, and optimized email capture form designed to maximize conversions.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Lead Magnet</span>
+                                <span class="feature-tag">Email Capture</span>
+                                <span class="feature-tag">Conversion Optimized</span>
+                            </div>
+                            <a href="Dr%20Dwayne%20Jackson/lead-magnet/opt-in.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Cadillac Chronicles TV -->
+                    <article class="project-card" data-category="entertainment" data-href="Cadillac%20Chronicles%20TV/index.html">
+                        <div class="project-preview">
+                            <iframe src="Cadillac%20Chronicles%20TV/index.html" loading="lazy" title="Cadillac Chronicles TV Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-entertainment">Entertainment & Music</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Cadillac Chronicles TV</h3>
+                            </div>
+                            <p class="project-description">
+                                A premium two-page website for a mobile music and culture interview series. Features dark, cinematic design
+                                with midnight black, warm amber, and burgundy branding. Includes sales page with tiered membership pricing
+                                and confirmation page with dynamic content.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Cinematic Design</span>
+                                <span class="feature-tag">Membership Tiers</span>
+                                <span class="feature-tag">Music Culture</span>
+                            </div>
+                            <a href="Cadillac%20Chronicles%20TV/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Cadillac Chronicles TV Retro -->
+                    <article class="project-card" data-category="entertainment" data-href="Cadillac%20Chronicles%20TV%20Retro/index.html">
+                        <div class="project-preview">
+                            <iframe src="Cadillac%20Chronicles%20TV%20Retro/index.html" loading="lazy" title="Cadillac Chronicles TV Retro Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-entertainment">Entertainment & Music</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Cadillac Chronicles TV — Retro Edition</h3>
+                            </div>
+                            <p class="project-description">
+                                A classic retro version with a 1970s aesthetic. Features vintage color palette (burnt orange, cream, sepia tones),
+                                retro typography, TV scan lines effect, film grain overlay, and classic design elements that capture the essence
+                                of the era when the 1974 Cadillac Eldorado was new.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">1970s Retro Design</span>
+                                <span class="feature-tag">Vintage Aesthetic</span>
+                                <span class="feature-tag">Classic Typography</span>
+                            </div>
+                            <a href="Cadillac%20Chronicles%20TV%20Retro/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Cadillac Chronicles TV Vintage Rap -->
+                    <article class="project-card" data-category="entertainment" data-href="Cadillac%20Chronicles%20TV%20Vintage%20Rap/index.html">
+                        <div class="project-preview">
+                            <iframe src="Cadillac%20Chronicles%20TV%20Vintage%20Rap/index.html" loading="lazy" title="Cadillac Chronicles TV Vintage Rap Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-entertainment">Entertainment & Music</span>
+                                    <span class="project-status status-in-progress">In Progress</span>
+                                </div>
+                                <h3 class="project-title">Cadillac Chronicles TV — Vintage cursive Edition</h3>
+                            </div>
+                            <p class="project-description">
+                                A vintage version with old school hip-hop aesthetics. Features cursive/script fonts (Great Vibes, Dancing Script),
+                                bold gold colors throughout, graffiti overlay effects, bling-inspired animations, and a classic rap album cover vibe
+                                that captures the essence of 80s/90s hip-hop culture.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Vintage Rap Style</span>
+                                <span class="feature-tag">Cursive Typography</span>
+                                <span class="feature-tag">Gold Bling Aesthetic</span>
+                            </div>
+                            <a href="Cadillac%20Chronicles%20TV%20Vintage%20Rap/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Leagence Conference System -->
+                    <article class="project-card" data-category="b2b" data-href="Leagence/conferences.html">
+                        <div class="project-preview">
+                            <iframe src="Leagence/conferences.html" loading="lazy" title="Leagence Conference Funnel Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-b2b">B2B Demand</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Leagence Qualification System</h3>
+                            </div>
+                            <p class="project-description">
+                                Immersive conference-style experience guaranteeing 30 booked calls in 90 days with cinematic preloader,
+                                Calendly embed, and high-intent storytelling for founders and RevOps leaders.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Dynamic Preloader</span>
+                                <span class="feature-tag">Calendly Embed</span>
+                                <span class="feature-tag">Conversion Narrative</span>
+                            </div>
+                            <a href="Leagence/conferences.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Aly Cohen Project -->
+                    <article class="project-card" data-category="healthcare" data-href="aly cohen/index.html">
+                        <div class="project-preview">
+                            <iframe src="aly cohen/index.html" loading="lazy" title="Dr. Aly Cohen Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-healthcare">Healthcare & Wellness</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Aly Cohen</h3>
+                            </div>
+                            <p class="project-description">
+                                A comprehensive healthcare website for Dr. Aly Cohen featuring The Smart Human platform. 
+                                Includes book sales funnels, educational resources, and a modern, toxin-free living focus.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Multi-page Site</span>
+                                <span class="feature-tag">Book Funnel</span>
+                                <span class="feature-tag">Resource Hub</span>
+                            </div>
+                            <a href="aly cohen/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Detoxify Book Funnel -->
+                    <article class="project-card" data-category="book-funnel" data-href="aly cohen/detoxify.html">
+                        <div class="project-preview">
+                            <iframe src="aly cohen/detoxify.html" loading="lazy" title="Detoxify Book Funnel Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-funnel">Book Funnel</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Detoxify Funnel</h3>
+                            </div>
+                            <p class="project-description">
+                                A lemon-toned, Apple-inspired book funnel crafted for Dr. Aly Cohen's Detoxify launch.
+                                Features animated hero stats, bold testimonials, and focused story-driven copy to maximize conversions.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Pure Color UI</span>
+                                <span class="feature-tag">Testimonial Wall</span>
+                                <span class="feature-tag">Conversion Funnel</span>
+                            </div>
+                            <a href="aly cohen/detoxify.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Brian Yang Project -->
+                    <article class="project-card" data-category="coaching" data-href="Brian Yang/home.html">
+                        <div class="project-preview">
+                            <iframe src="Brian Yang/home.html" loading="lazy" title="Awakening with Brian Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-coaching">Transformational Coaching</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Awakening with Brian</h3>
+                            </div>
+                            <p class="project-description">
+                                A transformational mentorship website for Brian Yang featuring breathwork, coaching services, 
+                                and client testimonials. Modern design with engaging video content and clear call-to-actions.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Video Integration</span>
+                                <span class="feature-tag">Testimonials</span>
+                                <span class="feature-tag">Coaching Platform</span>
+                            </div>
+                            <a href="Brian Yang/home.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Jeff Brewer Project -->
+                    <article class="project-card" data-category="marketing" data-href="Jeff Brewer/opt-in.html">
+                        <div class="project-preview">
+                            <iframe src="Jeff Brewer/opt-in.html" loading="lazy" title="Lead Loopholes Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-marketing">Marketing & Lead Generation</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Lead Loopholes</h3>
+                            </div>
+                            <p class="project-description">
+                                A high-converting opt-in funnel for Jeff Brewer's Lead Loopholes book. Features email capture, 
+                                social proof, and benefit-focused design to maximize lead generation and conversions.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Lead Funnel</span>
+                                <span class="feature-tag">Email Capture</span>
+                                <span class="feature-tag">Social Proof</span>
+                            </div>
+                            <a href="Jeff Brewer/opt-in.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Bridge Wolak Project -->
+                    <article class="project-card" data-category="legal" data-href="Bridge Wolak/index.html">
+                        <div class="project-preview">
+                            <iframe src="Bridge Wolak/index.html" loading="lazy" title="Bridge Wolak Website Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-b2b">Legal & Advisory</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Bridge Wolak</h3>
+                            </div>
+                            <p class="project-description">
+                                A professional site for Bridge Wolak highlighting legal expertise, key practice areas, and a clear path
+                                for prospective clients to get in touch and learn more about the firm.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Professional Services</span>
+                                <span class="feature-tag">Service Overview</span>
+                                <span class="feature-tag">Conversion-Focused CTAs</span>
+                            </div>
+                            <a href="Bridge Wolak/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Aman Project -->
+                    <article class="project-card" data-category="events" data-href="Dr Aman/general-admission.html">
+                        <div class="project-preview">
+                            <iframe src="Dr Aman/general-admission.html" loading="lazy" title="Dr. Aman Event Funnel Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-healthcare">Healthcare Events</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Aman — Event Funnel</h3>
+                            </div>
+                            <p class="project-description">
+                                A conversion-optimized general admission funnel for live events with strong hierarchy, trust-building
+                                proof, and streamlined ticket purchase experience.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Event Funnel</span>
+                                <span class="feature-tag">Ticketing Flow</span>
+                                <span class="feature-tag">Conversion Design</span>
+                            </div>
+                            <a href="Dr Aman/general-admission.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dr. Aman V2 Project -->
+                    <article class="project-card" data-category="events" data-href="Dr Aman v2/general-admission.html">
+                        <div class="project-preview">
+                            <iframe src="Dr Aman v2/general-admission.html" loading="lazy" title="Dr. Aman V2 Event Funnel Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-healthcare">Healthcare Events</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Dr. Aman — Funnel V2</h3>
+                            </div>
+                            <p class="project-description">
+                                A refined second version of the Dr. Aman funnel with upgraded visual system, stronger narrative flow,
+                                and split general/vip confirmation experience.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Version 2 Funnel</span>
+                                <span class="feature-tag">VIP Experience</span>
+                                <span class="feature-tag">Refined Layout</span>
+                            </div>
+                            <a href="Dr Aman v2/general-admission.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Rowell Project -->
+                    <article class="project-card" data-category="summit" data-href="Rowell/index.html">
+                        <div class="project-preview">
+                            <iframe src="Rowell/index.html" loading="lazy" title="Rowell Demand System Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-b2b">B2B Growth</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Rowell Demand Driver</h3>
+                            </div>
+                            <p class="project-description">
+                                A high-energy launch and registration experience for Rowell, combining bold typography, urgency elements,
+                                and a clean long-form layout for maximum registrations.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Launch Funnel</span>
+                                <span class="feature-tag">Urgency Elements</span>
+                                <span class="feature-tag">Long-Form Layout</span>
+                            </div>
+                            <a href="Rowell/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Jasper Hagan Project -->
+                    <article class="project-card" data-category="community" data-href="Jasper%20Hagan/index.html">
+                        <div class="project-preview">
+                            <iframe src="Jasper%20Hagan/index.html" loading="lazy" title="The Blueprint Lounge Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-community">Community & Marketing</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">The Blueprint Lounge — Jasper Hagan</h3>
+                            </div>
+                            <p class="project-description">
+                                A high-converting landing page for The Blueprint Lounge, a free community for beauty, wellness, and creative entrepreneurs. 
+                                Features compelling copy, benefit-focused design, and multiple CTAs optimized for community sign-ups with branding color #1328b3.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Community Landing Page</span>
+                                <span class="feature-tag">Conversion Optimized</span>
+                                <span class="feature-tag">Free Resource Funnel</span>
+                            </div>
+                            <a href="Jasper%20Hagan/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Barry Hartman Project -->
+                    <article class="project-card" data-category="membership" data-href="Barry%20Hartman/index.html">
+                        <div class="project-preview">
+                            <iframe src="Barry%20Hartman/index.html" loading="lazy" title="Bolt Accelerator Preview"></iframe>
+                            <div class="preview-overlay"></div>
+                        </div>
+                        <div class="project-card-inner">
+                            <div class="project-header">
+                                <div class="project-header-top">
+                                    <span class="project-category category-b2b">Membership & Business Coaching</span>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <h3 class="project-title">Bolt Accelerator — Barry Hartman</h3>
+                            </div>
+                            <p class="project-description">
+                                A Russell Brunson-style funnel for Junk Removal Accelerator featuring problem/agitation, solution, value stacking, 
+                                social proof, and ROI calculator. Includes two product pages (Growth Program $497/month and Accelerator Program $1,500/month) 
+                                with yellow and black branding, modern dynamic design, and conversion-optimized CTAs.
+                            </p>
+                            <div class="project-features">
+                                <span class="feature-tag">Russell Brunson Funnel</span>
+                                <span class="feature-tag">Membership Platform</span>
+                                <span class="feature-tag">Product Pages</span>
+                                <span class="feature-tag">ROI Calculator</span>
+                            </div>
+                            <a href="Barry%20Hartman/index.html" class="project-link">
+                                <span>View Project</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple passcode gate for this portfolio index
+        (function () {
+            const PASSCODE = 'jsm';
+            const STORAGE_KEY = 'portfolio_passcode_ok';
+
+            function unlock() {
+                const gate = document.getElementById('passcode-gate');
+                const mainEl = document.querySelector('main');
+                const footerEl = document.querySelector('footer');
+                if (gate) gate.style.display = 'none';
+                if (mainEl) mainEl.style.display = 'block';
+                if (footerEl) footerEl.style.display = 'block';
+                try {
+                    localStorage.setItem(STORAGE_KEY, '1');
+                } catch (e) { }
+            }
+
+            function lock() {
+                const gate = document.getElementById('passcode-gate');
+                const mainEl = document.querySelector('main');
+                const footerEl = document.querySelector('footer');
+                if (gate) gate.style.display = 'flex';
+                if (mainEl) mainEl.style.display = 'none';
+                if (footerEl) footerEl.style.display = 'none';
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const hasAccess = (function () {
+                    try {
+                        return localStorage.getItem(STORAGE_KEY) === '1';
+                    } catch (e) {
+                        return false;
+                    }
+                })();
+
+                if (hasAccess) {
+                    unlock();
+                    return;
+                }
+
+                lock();
+
+                const form = document.getElementById('passcode-form');
+                const input = document.getElementById('passcode-input');
+                const errorEl = document.getElementById('passcode-error');
+
+                if (!form || !input) return;
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const value = (input.value || '').trim().toLowerCase();
+                    if (value === PASSCODE) {
+                        unlock();
+                    } else {
+                        if (errorEl) {
+                            errorEl.textContent = 'Incorrect passcode. Please try again.';
+                        }
+                        input.value = '';
+                        input.focus();
+                    }
+                });
+            });
+        })();
+
+        // Make entire project cards clickable
+        document.querySelectorAll('.project-card[data-href]').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Don't navigate if clicking on the nested link
+                if (e.target.closest('.project-link')) {
+                    return;
+                }
+                const href = this.getAttribute('data-href');
+                if (href) {
+                    window.location.href = href;
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('project-search');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            projectCards.forEach(card => {
+                // Get all searchable text from the card
+                const title = card.querySelector('.project-title')?.textContent.toLowerCase() || '';
+                const description = card.querySelector('.project-description')?.textContent.toLowerCase() || '';
+                const category = card.querySelector('.project-category')?.textContent.toLowerCase() || '';
+                const features = Array.from(card.querySelectorAll('.feature-tag'))
+                    .map(tag => tag.textContent.toLowerCase())
+                    .join(' ');
+                
+                const searchableText = `${title} ${description} ${category} ${features}`;
+                
+                // Show/hide card based on search match
+                if (searchableText.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

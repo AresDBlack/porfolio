@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Upgrade | Wealth‑Services Intensive with Dr. Aman</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       VIP Preloader
+       =========================== */
+    .vip-preloader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #020617 0, #000 55%, #020617 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vip-preloader-inner {
+      max-width: 520px;
+      width: 100%;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+    }
+
+    .vip-preloader-hand {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.5rem;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 0, rgba(250, 204, 21, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.45), transparent 60%),
+        #0f172a;
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-preloader-hand::before {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: inherit;
+      border: 2px dashed rgba(248, 250, 252, 0.2);
+      animation: vip-preloader-spin 7s linear infinite;
+    }
+
+    .vip-preloader-hand-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 3.6rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.9));
+    }
+
+    .vip-preloader-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(148, 163, 184, 0.95);
+      margin-bottom: 0.4rem;
+    }
+
+    .vip-preloader-title {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #f9fafb;
+      margin-bottom: 0.5rem;
+    }
+
+    .vip-preloader-title span {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vip-preloader-sub {
+      font-size: 0.95rem;
+      color: rgba(148, 163, 184, 0.96);
+      margin-bottom: 1.3rem;
+    }
+
+    .vip-preloader-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fefce8;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .vip-preloader-highlight-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
+    }
+
+    .vip-preloader-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .vip-preloader-loader span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f97316;
+      opacity: 0.3;
+      animation: vip-preloader-bounce 1.2s infinite ease-in-out;
+    }
+
+    .vip-preloader-loader span:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .vip-preloader-loader span:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .vip-preloader-footnote {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    @keyframes vip-preloader-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes vip-preloader-bounce {
+      0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.3;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .vip-preloader-inner {
+        padding-inline: 1.4rem;
+      }
+
+      .vip-preloader-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Page-scoped VIP styles */
+    .vip-hero-section {
+      position: relative;
+      padding: 40px 0 40px;
+      background: #f7f7f7;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .vip-hero {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Animated background just for this section */
+    .vip-hero-section .hero-background {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .vip-hero-section .vip-bf-bottom-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -140px;
+      width: 620px;
+      height: 320px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 50% 0,
+          rgba(147, 111, 231, 0.9),
+          rgba(129, 140, 248, 0.75),
+          rgba(79, 70, 229, 0.35),
+          transparent 72%);
+      opacity: 0.9;
+      filter: blur(4px);
+      mix-blend-mode: screen;
+    }
+
+    /* Make hero background animations black/dark for VIP page */
+    .vip-hero-section .grid-line {
+      background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.7), transparent);
+    }
+
+    .vip-hero-section .cube {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.75));
+      border-color: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.55);
+    }
+
+    .vip-hero-section .wave {
+      border-color: rgba(15, 23, 42, 0.6);
+    }
+
+    .vip-hero-section .particle {
+      background: #020617;
+      box-shadow: 0 0 10px rgba(15, 23, 42, 0.75);
+    }
+
+    /* Floating Black Friday text tokens in background */
+    .vip-bf-token {
+      position: absolute;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.65);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      white-space: nowrap;
+      mix-blend-mode: screen;
+      animation: vipTokenFloat 16s linear infinite;
+    }
+
+    .vip-bf-token-1 {
+      top: 18%;
+      left: 8%;
+      animation-delay: -4s;
+    }
+
+    .vip-bf-token-2 {
+      top: 32%;
+      right: 6%;
+      animation-delay: -9s;
+    }
+
+    .vip-bf-token-3 {
+      bottom: 16%;
+      left: 18%;
+      animation-delay: -13s;
+    }
+
+    .vip-bf-token-4 {
+      bottom: 24%;
+      right: 20%;
+      animation-delay: -2s;
+    }
+
+    @keyframes vipTokenFloat {
+      0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate3d(14px, -20px, 0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(-10px, -40px, 0);
+        opacity: 0;
+      }
+    }
+
+    .vip-hero {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding-top: 32px;
+    }
+
+
+    .vip-hero-step {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7c3aed;
+      margin-bottom: 20px;
+    }
+
+    .vip-hero-step-note {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: #7c3aed;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(6px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0;
+      z-index: 5;
+    }
+
+    .vip-hero-heading {
+      font-size: clamp(2.1rem, 3.4vw, 2.7rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+
+    .vip-hero-heading span {
+      color: #7c3aed;
+    }
+
+    .vip-price-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding: 4px 11px 5px;
+      border-radius: 999px;
+      background: #020617;
+      color: #f9fafb;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.4);
+    }
+
+    .vip-price-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #7c3aed;
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.8);
+    }
+
+    .vip-price-chip-old {
+      margin-left: 6px;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .vip-hero-copy-cards {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .vip-hero-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 18px 14px 20px;
+      background:
+        radial-gradient(circle at 0 0, rgba(147, 111, 231, 0.06), transparent 55%),
+        #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #4b5563;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .vip-hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -2px;
+      bottom: -2px;
+      width: 3px;
+      background: linear-gradient(to bottom, #a855f7, #6366f1);
+    }
+
+    .vip-hero-card-price {
+      font-size: 0.86rem;
+      color: #6b7280;
+      background:
+        radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.06), transparent 55%),
+        #f9fafb;
+      border-style: solid;
+      border-color: rgba(209, 213, 219, 0.9);
+    }
+
+    .vip-hero-card-price::before {
+      background: linear-gradient(to bottom, #0f172a, #4b5563);
+    }
+
+    .vip-hero-card strong {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .vip-hero-card-highlight {
+      color: #7c3aed;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .vip-hero-copy-cards {
+        gap: 12px;
+      }
+    }
+
+    .vip-hero-countdown {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .vip-hero-video-shell {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+    }
+
+    .vip-hero-video-frame {
+      background: #000;
+      padding: 8px;
+    }
+
+    .vip-hero-video-inner {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .vip-hero-video-inner iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vip-hero-actions {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 12px;
+    }
+
+    .vip-hero-cta {
+      flex: 1 1 260px;
+      justify-content: center;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-color: #020617;
+      background:
+        radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.16), transparent 55%),
+        #020617;
+      color: #f9fafb;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.6),
+        0 0 0 1px rgba(15, 23, 42, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .vip-hero-cta:hover {
+      background:
+        radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.22), transparent 55%),
+        #020617;
+      box-shadow:
+        0 18px 36px rgba(15, 23, 42, 0.75),
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .vip-hero-price {
+      font-size: 0.9rem;
+      color: #6b7280;
+      flex: 1 1 100%;
+      text-align: center;
+    }
+
+    .vip-hero-decline {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #4b5563;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(249, 250, 251, 0.95);
+      text-decoration: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .vip-hero-decline:hover {
+      background: #e5e7eb;
+      border-color: rgba(107, 114, 128, 0.9);
+    }
+
+    @media (max-width: 768px) {
+      .vip-hero-section {
+        padding-top: 28px;
+      }
+
+      .vip-hero-heading {
+        font-size: 1.9rem;
+      }
+
+      .vip-hero-video-shell {
+        margin-inline: 16px;
+      }
+
+      .vip-hero-tight-note {
+        margin-inline: 16px;
+      }
+    }
+
+    .vip-outcome-list {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .vip-outcome-list li {
+      display: flex;
+      gap: 0.55rem;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .vip-outcome-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    .vip-guarantee-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(148, 163, 184, 0.98);
+      margin-bottom: 0.4rem;
+    }
+
+    .vip-guarantee-text {
+      font-size: 0.95rem;
+      color: rgba(15, 23, 42, 0.9);
+    }
+
+    .vip-scarcity-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .vip-scarcity-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .vip-scarcity-text span {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .vip-faq-cta-row {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* GA vs VIP comparison redesign */
+    .vip-compare-section {
+      padding-top: 40px;
+      padding-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-compare-background {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .vip-compare-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .vip-compare-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7c3aed;
+      margin-bottom: 8px;
+    }
+
+    .vip-compare-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      background: linear-gradient(to right, #ffffff, #e5e7eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .vip-compare-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vip-compare-arrow {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+   
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c3aed;
+      font-size: 2.6rem;
+      background: rgba(249, 250, 251, 0);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0);
+      animation: vipArrowBounce 1.4s ease-in-out infinite;
+    }
+
+    .vip-compare-arrow.right {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes vipArrowBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .vip-compare-lead {
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .vip-compare-lead-card {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #7c3aed33;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    border: 1px solid #7c3aed;
+}
+
+    .vip-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .vip-compare-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .vip-compare-card.vip-compare-card-ga::before,
+    .vip-compare-card.vip-compare-card-vip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .vip-compare-card-ga {
+      background: #f9fafb;
+    }
+
+    .vip-compare-card-ga::before {
+      border-top: 3px solid #22c55e;
+    }
+
+    .vip-compare-card-vip {
+      background:
+        radial-gradient(circle at 0 0, rgba(147, 111, 231, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.25), transparent 55%),
+        #020617;
+      border-color: rgba(55, 65, 81, 0.9);
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .vip-compare-card-vip::before {
+      border-top: 3px solid #facc15;
+    }
+
+    .vip-compare-card-ga {
+      transform: translateY(4px);
+      opacity: 0.9;
+    }
+
+    .vip-compare-card-vip {
+      transform: translateY(-2px);
+    }
+
+    .vip-compare-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.15);
+      border-color: rgba(191, 219, 254, 0.9);
+    }
+
+    .vip-compare-card-vip:hover {
+      box-shadow:
+        0 26px 60px rgba(15, 23, 42, 1),
+        0 0 0 1px rgba(248, 250, 251, 0.9);
+      background:
+        radial-gradient(circle at 0 0, rgba(147, 111, 231, 0.32), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.3), transparent 60%),
+        #020617;
+    }
+
+    .vip-compare-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .vip-compare-pill-ga {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #15803d;
+    }
+
+    .vip-compare-pill-vip {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.8);
+      color: #fef3c7;
+    }
+
+    .vip-compare-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: inherit;
+    }
+
+    .vip-compare-mockup {
+      border-radius: 14px;
+      margin-bottom: 12px;
+      height: 140px;
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.25), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(148, 163, 184, 0.2), transparent 60%),
+        #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b5563;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .vip-compare-card-vip .vip-compare-mockup {
+      background:
+        radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.4), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(30, 64, 175, 0.5), transparent 60%),
+        #020617;
+      color: rgba(226, 232, 240, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .vip-compare-card-copy {
+      font-size: 0.94rem;
+      color: inherit;
+      opacity: 0.9;
+      margin: 0 0 10px;
+    }
+
+    .vip-compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .vip-compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(249, 250, 251, 0.9);
+      transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease;
+    }
+
+    .vip-compare-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .vip-compare-icon-ga {
+      background: #22c55e;
+    }
+
+    .vip-compare-icon-vip {
+      background: #facc15;
+    }
+
+    .vip-compare-icon-off {
+      background: transparent;
+      border-radius: 0;
+      width: auto;
+      height: auto;
+      margin-top: 0;
+      color: #ef4444;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .vip-compare-card-vip .vip-compare-icon-off {
+      color: #fecaca;
+    }
+
+    .vip-compare-card-ga .vip-compare-list li {
+      background: rgba(249, 250, 251, 0.95);
+      border-color: rgba(226, 232, 240, 0.9);
+    }
+
+    .vip-compare-card-vip .vip-compare-list li {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(55, 65, 81, 0.9);
+    }
+
+    .vip-compare-card-ga .vip-compare-list li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+      border-color: rgba(147, 197, 253, 0.9);
+      background: #ffffff;
+    }
+
+    .vip-compare-card-vip .vip-compare-list li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      border-color: rgba(248, 250, 251, 0.9);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .vip-compare-vs {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 0, rgba(249, 250, 251, 0.95), transparent 60%),
+        radial-gradient(circle at 70% 100%, rgba(129, 140, 248, 0.9), transparent 60%),
+        #020617;
+      border: 2px solid rgba(248, 250, 251, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      box-shadow:
+        0 16px 40px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .vip-compare-vs-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: vipVsPulse 3s ease-in-out infinite;
+    }
+
+    .vip-compare-vs-inner::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(from 0deg, rgba(147, 111, 231, 0.9), rgba(250, 204, 21, 0.9), rgba(129, 140, 248, 0.9), rgba(147, 111, 231, 0.9));
+      animation: vipVsSpin 6s linear infinite;
+      opacity: 0.7;
+      filter: blur(6px);
+      mix-blend-mode: screen;
+    }
+
+    .vip-compare-vs-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes vipVsPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 16px 40px rgba(15, 23, 42, 0.95),
+          0 0 0 1px rgba(15, 23, 42, 0.9);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow:
+          0 22px 55px rgba(15, 23, 42, 1),
+          0 0 0 1px rgba(248, 250, 251, 0.9);
+      }
+    }
+
+    @keyframes vipVsSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vip-compare-price-line {
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .vip-compare-price-line strong {
+      color: #facc15;
+    }
+
+    .vip-compare-price-line span {
+      opacity: 0.85;
+    }
+
+    /* Sound toggle pulse */
+    .vip-sound-pulse {
+      animation: vipSoundPulse 1.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes vipSoundPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .vip-compare-footer {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .vip-compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Page-specific tweak: make sticky bottom-right VIP CTA black */
+    .sticky-cta-button {
+      background: #020617;
+      color: #f9fafb;
+      box-shadow:
+        0 16px 40px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+  </style>
+</head>
+
+<body class="vip-preloader-active">
+  <!-- VIP Black Friday Preloader -->
+  <div class="vip-preloader" id="vip-preloader" aria-label="VIP Black Friday offer loading">
+    <div class="vip-preloader-inner">
+      <div class="vip-preloader-hand">
+        <div class="vip-preloader-hand-icon">✋</div>
+      </div>
+      <div class="vip-preloader-kicker">Wait one second</div>
+      <h1 class="vip-preloader-title">
+        Before you click away,<br />
+        check this <span>Black Friday VIP</span> upgrade.
+      </h1>
+      <p class="vip-preloader-sub">
+        This is the only time you’ll see this VIP offer at this price. Your GA spot is already locked in.
+      </p>
+      <div class="vip-preloader-highlight">
+        <span class="vip-preloader-highlight-dot"></span>
+        <span>Today only · VIP for $97</span>
+      </div>
+      <div class="vip-preloader-loader" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="vip-preloader-footnote">
+        Loading your VIP checkout page&hellip;
+      </div>
+    </div>
+  </div>
+  <main>
+    <!-- Clean VIP Hero -->
+    <section class="vip-hero-section" id="top">
+      <div class="hero-background">
+        <div class="geometric-grid">
+          <div class="grid-line grid-line-1"></div>
+          <div class="grid-line grid-line-2"></div>
+          <div class="grid-line grid-line-3"></div>
+          <div class="grid-line grid-line-4"></div>
+          <div class="grid-line grid-line-5"></div>
+          <div class="grid-line grid-line-6"></div>
+        </div>
+        <div class="floating-cubes">
+          <div class="cube cube-1"></div>
+          <div class="cube cube-2"></div>
+          <div class="cube cube-3"></div>
+          <div class="cube cube-4"></div>
+          <div class="cube cube-5"></div>
+          <div class="cube cube-6"></div>
+          <div class="cube cube-7"></div>
+        </div>
+        <div class="energy-waves">
+          <div class="wave wave-1"></div>
+          <div class="wave wave-2"></div>
+          <div class="wave wave-3"></div>
+        </div>
+        <div class="particle-field">
+          <div class="particle particle-1"></div>
+          <div class="particle particle-2"></div>
+          <div class="particle particle-3"></div>
+          <div class="particle particle-4"></div>
+          <div class="particle particle-5"></div>
+          <div class="particle particle-6"></div>
+          <div class="particle particle-7"></div>
+          <div class="particle particle-8"></div>
+          <div class="particle particle-9"></div>
+          <div class="particle particle-10"></div>
+          <div class="particle particle-11"></div>
+          <div class="particle particle-12"></div>
+        </div>
+        <div class="vip-bf-bottom-glow"></div>
+        <div class="vip-bf-token vip-bf-token-1">BLACK FRIDAY</div>
+        <div class="vip-bf-token vip-bf-token-2">VIP ACCESS</div>
+        <div class="vip-bf-token vip-bf-token-3">TODAY ONLY</div>
+        <div class="vip-bf-token vip-bf-token-4">LIMITED SEATS</div>
+      </div>
+
+      <p class="vip-hero-step-note">
+        You will only see this page once. When you leave, this VIP offer may not be available again.
+      </p>
+
+      <div class="container vip-hero">
+        <div class="vip-hero-step">Step 2 of 2 · Don’t close this page</div>
+
+        <h1 class="vip-hero-heading">
+          Upgrade To <span>VIP</span> For The Full 4‑Hour Experience, Replay Access, And Priority Access To Private Planning
+          Calls
+        </h1>
+        <div class="vip-price-chip">
+          <span class="vip-price-chip-dot"></span>
+          <span>Black Friday VIP price:</span>
+          <span><strong>$97</strong></span>
+          <span class="vip-price-chip-old">$497</span>
+        </div>
+
+        <div class="vip-hero-copy-cards">
+          <div class="vip-hero-card">
+            <strong>You’re in for the free 3‑hour intensive.</strong>
+            <span class="vip-hero-card-highlight">
+              Here’s how serious action‑takers get more access, more clarity, and more support — so they don’t miss a single
+              opportunity.
+            </span>
+          </div>
+        </div>
+
+        <div class="vip-hero-video-shell">
+          <div class="vip-hero-video-frame">
+            <div class="vip-hero-video-inner">
+              <iframe
+                id="vip-vimeo-player"
+                src="https://player.vimeo.com/video/1141169773?h=28690b9135&amp;badge=0&amp;autopause=0&amp;autoplay=1&amp;muted=1&amp;player_id=0&amp;app_id=58479"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                title="690cda6c1aab93a64b223984"></iframe>
+              <!-- Full-video click overlay -->
+              <div
+                id="vip-video-click-overlay"
+                aria-hidden="true"
+                style="position:absolute;inset:0;cursor:pointer;z-index:1;background:transparent;"
+              ></div>
+              <!-- Sound-on hint button -->
+              <button
+                type="button"
+                id="vip-sound-toggle"
+                aria-label="Click to turn on sound and restart video"
+                style="position:absolute;top:10px;right:10px;border:none;background:transparent;padding:0;cursor:pointer;z-index:2;"
+              >
+                <img
+                  src="https://teamalert.com/wp-content/themes/TeamAlert/style/images/sound-on.png"
+                  alt="Click to turn on sound"
+                  class="vip-sound-pulse"
+                  style="display:block;max-width:130px;height:auto;"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-hero-actions">
+          <a href="vip-confirmation.html" class="cta-button vip-hero-cta">
+            <span class="cta-text">Yes, Upgrade Me To VIP For $97</span>
+          </a>
+          <div class="vip-hero-price"></div>
+        </div>
+
+        <a href="ga-confirmation.html" class="vip-hero-decline">
+          No thanks, I’ll stick with my free GA ticket and go to my confirmation page.
+        </a>
+      </div>
+    </section>
+
+    <!-- GA vs VIP Comparison -->
+    <section class="section vip-compare-section" id="vip-compare">
+      <div class="vip-compare-background">
+        <div class="geometric-grid">
+          <div class="grid-line grid-line-1"></div>
+          <div class="grid-line grid-line-2"></div>
+          <div class="grid-line grid-line-3"></div>
+          <div class="grid-line grid-line-4"></div>
+          <div class="grid-line grid-line-5"></div>
+          <div class="grid-line grid-line-6"></div>
+        </div>
+        <div class="floating-cubes">
+          <div class="cube cube-1"></div>
+          <div class="cube cube-2"></div>
+          <div class="cube cube-3"></div>
+          <div class="cube cube-4"></div>
+          <div class="cube cube-5"></div>
+          <div class="cube cube-6"></div>
+          <div class="cube cube-7"></div>
+        </div>
+        <div class="energy-waves">
+          <div class="wave wave-1"></div>
+          <div class="wave wave-2"></div>
+          <div class="wave wave-3"></div>
+        </div>
+        <div class="particle-field">
+          <div class="particle particle-1"></div>
+          <div class="particle particle-2"></div>
+          <div class="particle particle-3"></div>
+          <div class="particle particle-4"></div>
+          <div class="particle particle-5"></div>
+          <div class="particle particle-6"></div>
+          <div class="particle particle-7"></div>
+          <div class="particle particle-8"></div>
+          <div class="particle particle-9"></div>
+          <div class="particle particle-10"></div>
+          <div class="particle particle-11"></div>
+          <div class="particle particle-12"></div>
+        </div>
+      </div>
+      <div class="container section-inner">
+        <div class="vip-compare-header">
+          <div class="vip-compare-kicker">GA vs VIP</div>
+          <div class="vip-compare-title-row">
+            <div class="vip-compare-arrow left">↓</div>
+            <h2 class="vip-compare-title">Here’s what you just signed up for… and what VIPs get on top of that.</h2>
+            <div class="vip-compare-arrow right">↓</div>
+          </div>
+          <div class="vip-compare-lead-card">
+            <p class="vip-compare-lead">
+              Every VIP ticket includes <strong>everything in General Admission</strong> — and then layers on extra time,
+              replay access, and priority access to implementation support.
+            </p>
+          </div>
+        </div>
+
+        <div class="vip-compare-grid">
+          <div class="vip-compare-vs">
+            <div class="vip-compare-vs-inner">
+              <span class="vip-compare-vs-label">VS</span>
+            </div>
+          </div>
+          <!-- GA Column -->
+          <div class="vip-compare-card vip-compare-card-ga">
+            <div class="vip-compare-pill vip-compare-pill-ga">
+              <span>GA Ticket · Free</span>
+            </div>
+            <div class="vip-compare-mockup">
+              GA EXPERIENCE MOCKUP
+            </div>
+            <h3 class="vip-compare-card-title">What your free GA ticket includes</h3>
+            <p class="vip-compare-card-copy">
+              This is what you’ve already secured: the complete 3‑hour intensive live with Dr. Aman.
+            </p>
+            <ul class="vip-compare-list">
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-ga"></span>
+                <span>3‑hour live intensive with Dr. Aman</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-ga"></span>
+                <span>Learn about the new path in the wealth‑services space</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-ga"></span>
+                <span>High‑level 12‑month roadmap</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-ga"></span>
+                <span>Chat‑only Q&amp;A</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon-off">✕</span>
+                <span>No replay access</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon-off">✕</span>
+                <span>No downloads or written tools</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon-off">✕</span>
+                <span>Call application link sent later (if spots remain)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- VIP Column -->
+          <div class="vip-compare-card vip-compare-card-vip" id="vip-checkout">
+            <div class="vip-compare-pill vip-compare-pill-vip">
+              <span>VIP Ticket · $97 Black Friday Only</span>
+            </div>
+            <div class="vip-compare-mockup">
+              VIP EXPERIENCE MOCKUP
+            </div>
+            <h3 class="vip-compare-card-title">Everything in GA, plus VIP‑only access</h3>
+            <p class="vip-compare-card-copy">
+              For people who know they don’t want to miss anything — and want replay access, tools, and a chance to speak
+              directly with Dr. Aman.
+            </p>
+            <ul class="vip-compare-list">
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>Full 4 hours with Dr. Aman</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>Includes a VIP‑only 4th hour: camera‑on Q&amp;A and hot seats</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>7‑day replay of all sessions</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>Wealth‑Services Path Blueprint (PDF): 0–12 month roadmap in writing</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>“Is This Path For Me?” Clarity Worksheet to discuss with your spouse/family</span>
+              </li>
+              <li>
+                <span class="vip-compare-icon vip-compare-icon-vip"></span>
+                <span>Priority access to apply for a private planning call (VIPs reviewed first)</span>
+              </li>
+            </ul>
+
+            <div class="vip-compare-price-line">
+              <strong>Black Friday VIP Price: $97</strong>
+              <span> (normally $497 when we run this as a standalone workshop.)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vip-compare-footer">
+          <a href="vip-confirmation.html" class="cta-button section-cta-button">
+            <span class="cta-text">Yes, Upgrade Me To VIP For $97</span>
+          </a>
+          <p class="vip-secondary-link" style="margin-top: 0.8rem;">
+            No thanks, I’ll stick with my free GA ticket.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restate Outcome For VIP -->
+    <section class="feature-section" id="vip-outcome">
+      <div class="container section-inner">
+        <div class="feature-shell">
+          <div class="feature-panel">
+            <div class="feature-eyebrow">Inside your VIP upgrade</div>
+            <h2 class="feature-title">What VIPs actually walk away with</h2>
+            <p class="feature-body">
+              In this intensive, you’re not just “learning some info.” You’re stepping inside a real, working path and getting
+              the clarity you need to make a confident decision for you and your family.
+            </p>
+
+            <div class="feature-reasons">
+              <div class="feature-reason">
+                <div class="feature-reason-number">01</div>
+                <div class="feature-reason-content">
+                  <h3>See the real path</h3>
+                  <p>Seeing inside a real, working path in the wealth‑services space.</p>
+                </div>
+              </div>
+
+              <div class="feature-reason">
+                <div class="feature-reason-number">02</div>
+                <div class="feature-reason-content">
+                  <h3>Map your move</h3>
+                  <p>Understanding what it would take for you to transition out of your current role.</p>
+                </div>
+              </div>
+
+              <div class="feature-reason">
+                <div class="feature-reason-number">03</div>
+                <div class="feature-reason-content">
+                  <h3>Answer the real questions</h3>
+                  <p>Getting answers to the questions that actually matter: time, income, family, risk.</p>
+                </div>
+              </div>
+
+              <div class="feature-reason">
+                <div class="feature-reason-number">04</div>
+                <div class="feature-reason-content">
+                  <h3>Don’t miss anything</h3>
+                  <p>
+                    VIP is for people who know they don’t want to miss anything, want the replay, and want a chance to speak
+                    directly with Dr. Aman in the private Q&amp;A hour.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-cta-row">
+              <a href="vip-confirmation.html" class="cta-button">
+                <span class="cta-text">Yes, Upgrade Me To VIP For $97</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="feature-media-card">
+            <img
+              src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DhLqBGqXJxB2nr1Qe5zf/media/67d8a9899065216906268aa0.jpeg"
+              alt="Dr. Aman teaching live to VIP attendees"
+            />
+            <p class="feature-media-caption">
+              A live segment from Dr. Aman walking VIPs through how to turn this wealth‑services window into a concrete,
+              12‑month plan.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantee & Scarcity -->
+    <section class="promise-section" id="vip-guarantee">
+      <div class="container section-inner">
+        <div class="promise-card">
+          <h2 class="promise-title">Your VIP Guarantee & Seat Limit</h2>
+          <p class="promise-text">
+            <strong>Guarantee:</strong> “Attend the full intensive. If by the end you don’t feel you received at least 10x the
+            value of your $97, email us within 24 hours and we’ll refund you. No drama.”
+            <span style="font-size: 0.9rem; opacity: 0.9;"> [Inspired by $100M Offers]</span>
+          </p>
+          <p class="promise-text" style="margin-top: 14px;">
+            <strong>Why seats are capped:</strong> To keep the VIP Q&amp;A manageable and make sure questions actually get
+            answered, we’re capping VIP seats to <span class="promise-highlight">[X]</span> people. Once we hit that number,
+            VIP upgrades close for this run of the intensive.
+          </p>
+          <div class="promise-cta-row">
+            <a href="vip-confirmation.html" class="cta-button">
+              <span class="cta-text">Upgrade Me To VIP For $97</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP FAQ -->
+    <section class="section">
+      <div class="container section-inner">
+        <div class="card">
+          <h2 class="section-title">VIP FAQ</h2>
+
+          <div class="faq-item">
+            <div class="faq-q">“What if I can’t stay for all 4 hours?”</div>
+            <div class="faq-a">
+              VIPs get 7‑day replay access to every minute, including the private Q&amp;A hour.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">“Can I upgrade later?”</div>
+            <div class="faq-a">
+              VIP upgrades are only guaranteed right now. After this page, we can’t promise spots will still be available.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">“Is this right for me if I’m not sure I want to change careers yet?”</div>
+            <div class="faq-a">
+              Yes. VIP is about getting enough clarity and access to make a confident decision, not signing your life away.
+            </div>
+          </div>
+
+          <div class="vip-faq-cta-row">
+            <a href="vip-confirmation.html" class="cta-button section-cta-button">
+              <span class="cta-text">Yes, Upgrade Me To VIP For $97</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Sticky CTA + Social Proof -->
+  <div class="sticky-cta-wrapper">
+    <div class="social-proof-stack" id="social-proof-stack">
+      <!-- Cards populated via JS -->
+    </div>
+    <button class="cta-button sticky-cta-button" onclick="window.location.href='vip-confirmation.html'">
+      <span class="cta-text">UPGRADE ME TO VIP FOR $97</span>
+    </button>
+  </div>
+
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script>
+    // VIP preloader hide logic
+    (function () {
+      const preloader = document.getElementById("vip-preloader");
+
+      function hidePreloader() {
+        if (!preloader) return;
+        preloader.style.opacity = "0";
+        preloader.style.pointerEvents = "none";
+        document.body.classList.remove("vip-preloader-active");
+        setTimeout(() => {
+          if (preloader && preloader.parentNode) {
+            preloader.parentNode.removeChild(preloader);
+          }
+        }, 400);
+      }
+
+      var VIP_PRELOADER_MIN_DURATION = 5000; // 5 seconds
+      var preloaderStart = Date.now();
+
+      function scheduleHide() {
+        var elapsed = Date.now() - preloaderStart;
+        var remaining = VIP_PRELOADER_MIN_DURATION - elapsed;
+        var delay = remaining > 0 ? remaining : 0;
+        setTimeout(hidePreloader, delay);
+      }
+
+      if (document.readyState === "complete") {
+        scheduleHide();
+      } else {
+        window.addEventListener("load", scheduleHide);
+      }
+    })();
+
+    // Vimeo sound toggle: reset to start and unmute on click
+    (function () {
+      document.addEventListener("DOMContentLoaded", function () {
+        var iframe = document.getElementById("vip-vimeo-player");
+        var button = document.getElementById("vip-sound-toggle");
+        var overlay = document.getElementById("vip-video-click-overlay");
+        if (!iframe || !button || typeof Vimeo === "undefined" || !Vimeo.Player) return;
+
+        var player = new Vimeo.Player(iframe);
+        var isHandling = false;
+
+        function handleSoundOn() {
+          if (isHandling) return;
+          isHandling = true;
+          button.disabled = true;
+
+          Promise.all([
+            player.setCurrentTime(0).catch(function () { }),
+            player.setVolume(1).catch(function () { })
+          ]).then(function () {
+            return player.play();
+          }).then(function () {
+            // On successful unmute + play, remove the hint and overlay
+            if (button && button.parentNode) {
+              button.parentNode.removeChild(button);
+            }
+            if (overlay && overlay.parentNode) {
+              overlay.parentNode.removeChild(overlay);
+            }
+          }).catch(function () {
+            // If anything fails, allow user to try again
+            isHandling = false;
+            button.disabled = false;
+          });
+        }
+
+        button.addEventListener("click", handleSoundOn);
+        if (overlay) {
+          overlay.addEventListener("click", handleSoundOn);
+        }
+      });
+    })();
+
+    // Social proof + sticky CTA (VIP version)
+    (function () {
+      const events = [
+        { name: "Jenna", location: "Toronto, ON", minutesAgo: 2 },
+        { name: "Marcus", location: "Vancouver, BC", minutesAgo: 4 },
+        { name: "Priya", location: "Calgary, AB", minutesAgo: 7 },
+        { name: "Luis", location: "Ottawa, ON", minutesAgo: 9 },
+        { name: "Amir", location: "Mississauga, ON", minutesAgo: 11 },
+        { name: "Sofia", location: "Brampton, ON", minutesAgo: 14 },
+        { name: "Daniel", location: "Montreal, QC", minutesAgo: 16 }
+      ];
+
+      const stackEl = document.getElementById("social-proof-stack");
+      if (!stackEl) return;
+
+      let index = 0;
+
+      function renderCards() {
+        stackEl.innerHTML = "";
+        const slice = [];
+        for (let i = 0; i < 3; i++) {
+          slice.push(events[(index + i) % events.length]);
+        }
+
+        slice.forEach((event, i) => {
+          const card = document.createElement("div");
+          card.className = "social-proof-card";
+
+          const avatar = document.createElement("div");
+          avatar.className = "social-proof-avatar";
+          avatar.textContent = event.name.charAt(0).toUpperCase();
+
+          const body = document.createElement("div");
+          const strong = document.createElement("div");
+          strong.className = "social-proof-text-strong";
+          strong.textContent = `${event.name} just upgraded to VIP`;
+
+          const meta = document.createElement("div");
+          meta.className = "social-proof-meta";
+          meta.textContent = `${event.location} • ${event.minutesAgo} min ago`;
+
+          body.appendChild(strong);
+          body.appendChild(meta);
+
+          card.appendChild(avatar);
+          card.appendChild(body);
+
+          // Slight stagger on animation
+          card.style.animationDelay = `${i * 0.08}s`;
+          stackEl.appendChild(card);
+        });
+      }
+
+      renderCards();
+      setInterval(() => {
+        index = (index + 1) % events.length;
+        renderCards();
+      }, 5500);
+    })();
+  </script>
+</body>
+</html>

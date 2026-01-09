@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collaborate with Dr. Cohen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f0f2f2;
+        --navy: #2e4a70;
+        --deep-navy: #1f2a36;
+        --teal: #4a9ba8;
+        --emerald: #2c7b6c;
+        --gold: #cf8a40;
+        --slate: #556070;
+        --border: rgba(31, 42, 54, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--deep-navy);
+        background: #ffffff;
+        min-height: 100vh;
+        padding: 2rem clamp(1rem, 3vw, 3rem);
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 12% -10%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.32), transparent 68%);
+        opacity: 0.5;
+        animation: floatOrb 20s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        top: -12%;
+        right: -8%;
+        left: auto;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.25), transparent 70%);
+        animation-duration: 24s;
+        animation-direction: reverse;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(1rem, 4vw, 4rem);
+        border-radius: 32px;
+        backdrop-filter: blur(6px);
+        z-index: 1;
+      }
+
+      .orb {
+        position: absolute;
+        top: -120px;
+        right: -60px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(44, 123, 108, 0.7), transparent 70%);
+        opacity: 0.45;
+        transition: transform 0.3s ease;
+        pointer-events: none;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 3.5rem;
+        position: relative;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--navy);
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.12),
+          rgba(207, 138, 64, 0.12)
+        );
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--navy);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 220px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--deep-navy);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.9);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .nav-toggle span,
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--deep-navy);
+        transition: transform 0.2s ease;
+        content: "";
+        position: relative;
+      }
+
+      .nav-toggle span::before {
+        position: absolute;
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        position: absolute;
+        top: 6px;
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: clamp(1.5rem, 4vw, 3rem);
+        margin-bottom: 3.5rem;
+      }
+
+      .hero-text small {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(44, 123, 108, 0.1);
+        color: var(--emerald);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        color: var(--deep-navy);
+        margin: 1rem 0 0.75rem;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: rgba(31, 37, 48, 0.8);
+      }
+
+      .image-placeholder {
+        width: 100%;
+        border-radius: 24px;
+        border: 1px dashed rgba(44, 123, 108, 0.4);
+        background: rgba(44, 123, 108, 0.05);
+        color: rgba(44, 123, 108, 0.7);
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 260px;
+        text-transform: uppercase;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        object-fit: cover;
+        box-shadow: 0 15px 40px rgba(30, 37, 48, 0.1);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .info-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        box-shadow: 0 15px 40px rgba(30, 37, 48, 0.06);
+      }
+
+      .info-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .info-card p {
+        color: var(--slate);
+        line-height: 1.55;
+        font-size: 0.98rem;
+      }
+
+      .info-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .info-list li {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+        color: var(--slate);
+      }
+
+      .info-list li::before {
+        content: "•";
+        color: var(--emerald);
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      .contact-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: clamp(1rem, 3vw, 2.5rem);
+        border-radius: 32px;
+        border: 1px solid rgba(44, 123, 108, 0.2);
+        background: linear-gradient(
+          120deg,
+          rgba(44, 123, 108, 0.07),
+          rgba(79, 155, 168, 0.08)
+        );
+        box-shadow: 0 30px 70px rgba(31, 42, 54, 0.08);
+        margin-bottom: 3rem;
+      }
+
+      .contact-intro h2 {
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        margin-bottom: 1rem;
+        color: var(--deep-navy);
+      }
+
+      .contact-intro p {
+        color: rgba(31, 37, 48, 0.8);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-form {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 24px;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid rgba(44, 123, 108, 0.15);
+        box-shadow: 0 20px 60px rgba(31, 42, 54, 0.08);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      label {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--deep-navy);
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      .required {
+        color: #d04d4d;
+        margin-left: 0.2rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(31, 42, 54, 0.2);
+        padding: 0.85rem 1rem;
+        background: rgba(250, 251, 252, 0.9);
+        font-family: inherit;
+        font-size: 1rem;
+        color: var(--deep-navy);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: rgba(44, 123, 108, 0.5);
+        box-shadow: 0 0 0 3px rgba(44, 123, 108, 0.15);
+      }
+
+      textarea {
+        min-height: 160px;
+        resize: vertical;
+      }
+
+      .field {
+        margin-bottom: 1.2rem;
+      }
+
+      .form-hint {
+        font-size: 0.85rem;
+        color: rgba(31, 37, 48, 0.7);
+        margin-bottom: 1.2rem;
+      }
+
+      .cta-secondary {
+        width: 100%;
+        border: none;
+        border-radius: 999px;
+        padding: 0.95rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--emerald), var(--teal));
+        color: white;
+        box-shadow: 0 15px 35px rgba(44, 123, 108, 0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .cta-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 45px rgba(44, 123, 108, 0.35);
+      }
+
+      .cta-blurb {
+        text-align: center;
+        padding: 2.4rem;
+        border-radius: 24px;
+        border: 1px solid rgba(44, 123, 108, 0.2);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 25px 60px rgba(31, 42, 54, 0.08);
+      }
+
+      .cta-blurb h3 {
+        font-size: 1.8rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .cta-blurb p {
+        color: rgba(31, 37, 48, 0.75);
+        line-height: 1.55;
+      }
+
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        color: rgba(31, 37, 48, 0.6);
+        font-size: 0.9rem;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate3d(8%, -5%, 0) scale(1.08);
+          opacity: 0.55;
+        }
+        100% {
+          transform: translate3d(-5%, 5%, 0) scale(1);
+          opacity: 0.35;
+        }
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: row;
+          gap: 0.75rem;
+        }
+
+        nav {
+          position: absolute;
+          top: calc(100% + 0.75rem);
+          right: 0;
+          width: min(320px, 90vw);
+          border-radius: 24px;
+          padding: 0.75rem;
+          box-shadow: 0 20px 50px rgba(31, 42, 54, 0.18);
+          display: none;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+
+        .nav-link,
+        .nav-dropdown > summary {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav-list-cta {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="orb" aria-hidden="true"></div>
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a href="NewPatientInformation.html">New Patient Information</a>
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary class="active">Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a class="nav-link active" href="CollaboratewithDrCohen.html"
+                        >Collaborate with Dr. Cohen</a
+                      >
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <small>Collaborations & Partnerships</small>
+          <h1>Want to collaborate with Dr. Cohen?</h1>
+          <p>
+            For all non-patient-related inquiries, media requests, community initiatives,
+            and expert legal consulting, complete the form below. We'll review your
+            message and respond with next steps tailored to your project.
+          </p>
+        </div>
+        <img src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b522c3f827732fce9cc16.webp" alt="Collaboration with Dr. Cohen" class="hero-image" />
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <h3>Where Dr. Cohen collaborates</h3>
+          <ul class="info-list">
+            <li>Speaking engagements and media interviews focused on integrative health</li>
+            <li>Community events, workshops, and educational campaigns</li>
+            <li>Expert legal consulting on environmental health and rheumatology</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>What to include</h3>
+          <p>
+            Share event dates, project timelines, goals, and audiences. The more context
+            you provide, the faster we can align on scope and availability.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Timeline & response</h3>
+          <p>
+            Our team responds within five business days. If the request is time-sensitive,
+            note that in your message so we can prioritize appropriately.
+          </p>
+        </article>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="contact-intro">
+          <h2>Share your project details</h2>
+          <p>
+            Let us know how you'd like to partner. We'll review your inquiry to ensure the
+            collaboration aligns with Dr. Cohen's expertise and mission.
+          </p>
+          <img src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b529d61a0e55f203386b2.png" alt="Partnership Highlights" class="hero-image" />
+        </div>
+        <form class="contact-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">First Name<span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name<span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email<span class="required">*</span></label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your collaboration request"></textarea>
+          </div>
+          <p class="form-hint">We only use your information to reply to this inquiry.</p>
+          <button type="submit" class="cta-secondary">Send</button>
+        </form>
+      </section>
+
+      <section class="cta-blurb">
+        <h3>Looking for a patient consultation?</h3>
+        <p>
+          Please visit the Rheumatology Practice section to request an appointment. This
+          form is exclusively for media, community, partnership, and legal consulting
+          inquiries.
+        </p>
+      </section>
+
+      <footer>© 2025 Dr. Aly Cohen. All rights reserved.</footer>
+    </div>
+
+    <script>
+      const orb = document.querySelector(".orb");
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      document.addEventListener("pointermove", (event) => {
+        if (!orb) return;
+        const { innerWidth, innerHeight } = window;
+        const x = (event.clientX / innerWidth - 0.5) * 40;
+        const y = (event.clientY / innerHeight - 0.5) * 40;
+        orb.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Confirmed | Michael DiFazio Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <span class="logo">Michael DiFazio</span>
+    </header>
+
+    <section class="hero confirmation-hero">
+      <div class="hero-layout">
+        <div class="hero-content">
+          <span class="eyebrow">General Admission Confirmed</span>
+          <span class="status-tag">Seat Reserved</span>
+          <h1>You're In! Your Free Spot Is Reserved</h1>
+          <p id="confirmationMessage">Check your email for your access link and mark your calendar now.</p>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Date</strong>
+              <span id="eventDate">[Workshop Date TBD]</span>
+            </div>
+            <div class="metric">
+              <strong>Time</strong>
+              <span id="eventTime">[Workshop Time TBD]</span>
+            </div>
+            <div class="metric">
+              <strong>Format</strong>
+              Live Online Workshop
+            </div>
+          </div>
+          <div class="confirmation-actions">
+            <a class="cta" href="#" id="calendarLink">Add To Calendar</a>
+            <a class="cta secondary" href="vip.html">Upgrade To VIP</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-badge">✓ Confirmed</div>
+          <img src="https://images.squarespace-cdn.com/content/v1/5ea71420f0cc300ceb3ea2bf/1712075900243-11R9DNPSY60LNI5TKNUH/local-woodworker.jpg?format=2500w" alt="Local woodworker" class="hero-image">
+          <figcaption class="hero-caption">Your seat is reserved. See you at the workshop!</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="next-steps">
+      <span class="eyebrow">What Happens Next</span>
+      <h2 class="section-title">Here's What To Expect</h2>
+      <div class="timeline">
+        <div class="timeline-step">
+          <span>01</span>
+          <div>
+            <strong>Check Your Email</strong>
+            You'll receive a confirmation email with your access link and workshop details within the next few minutes.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>02</span>
+          <div>
+            <strong>Add To Calendar</strong>
+            Mark your calendar now so you don't miss it. Use the "Add To Calendar" button above.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>03</span>
+          <div>
+            <strong>Prepare For The Workshop</strong>
+            Come ready to learn and ask questions. Have a notebook handy to take notes.
+          </div>
+        </div>
+        <div class="timeline-step">
+          <span>04</span>
+          <div>
+            <strong>Optional VIP Upgrade</strong>
+            After the workshop, you'll have the option to upgrade to VIP for extended coaching, replay access, and bonus resources.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshop-agenda">
+      <span class="eyebrow">Workshop Preview</span>
+      <h2 class="section-title">What You'll Learn</h2>
+      <div class="value-stack">
+        <div class="value-item">
+          <strong>The 3-Pillar Pricing Framework</strong>
+          Learn how to calculate your true costs and price for profit, not just break even.
+        </div>
+        <div class="value-item">
+          <strong>The System Builder's Checklist</strong>
+          Document your process once, scale forever. Build systems that let your team execute without you.
+        </div>
+        <div class="value-item">
+          <strong>The Client Attraction Blueprint</strong>
+          Discover how to attract customers who value your work and pay premium prices.
+        </div>
+        <div class="value-item">
+          <strong>The Time Freedom Formula</strong>
+          Work less, earn more. Learn how to structure your business so you're not the bottleneck.
+        </div>
+        <div class="value-item">
+          <strong>The Exit Strategy</strong>
+          Get the roadmap to transition from employee to entrepreneur.
+        </div>
+      </div>
+    </section>
+
+    <section id="upgrade-cta" class="cta-block">
+      <h2 class="section-title">Want More? Upgrade To VIP</h2>
+      <p class="section-text">Get extended coaching, replay access, bonus resources, and 30-day Q&A support for just $297.</p>
+      <a class="cta" href="vip.html">Upgrade To VIP For $297</a>
+      <p class="form-note">VIP includes: 4-hour extended session, live hot seat coaching, complete blueprint PDF, pricing calculator, contract templates, marketing templates, 7-day replay, and 30-day Q&A access.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Parse URL parameters and display user info
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get('name');
+    const email = urlParams.get('email');
+    const phone = urlParams.get('phone');
+
+    if (name) {
+      const messageEl = document.getElementById('confirmationMessage');
+      if (messageEl) {
+        messageEl.textContent = `Hi ${name}, check your email (${email}) for your access link and mark your calendar now.`;
+      }
+    }
+
+    // Generate calendar link (Google Calendar format)
+    const eventTitle = encodeURIComponent('Michael DiFazio - Sustainable Wood Shop Workshop');
+    const eventDetails = encodeURIComponent('Free 3-hour workshop on building a sustainable wood shop business.');
+    const eventLocation = encodeURIComponent('Online - Link will be sent via email');
+    const calendarLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}`;
+    
+    const calendarLinkEl = document.getElementById('calendarLink');
+    if (calendarLinkEl) {
+      calendarLinkEl.href = calendarLink;
+      calendarLinkEl.target = '_blank';
+    }
+  </script>
+</body>
+
+</html>
+

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Patient Information | Integrative Rheumatology Associates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --light: #f0f2f2;
+        --navy: #2e4a70;
+        --deep-navy: #2c5f7c;
+        --teal: #4a9ba8;
+        --emerald: #2c7b6c;
+        --gold: #cf8a40;
+        --slate: #1f2a36;
+        --text: #1e2833;
+        --border: rgba(31, 42, 54, 0.1);
+        --surface: rgba(255, 255, 255, 0.92);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: #ffffff;
+        color: var(--text);
+        min-height: 100vh;
+        padding: clamp(1.5rem, 3vw, 3rem);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto auto 5% -5%;
+        width: 420px;
+        height: 420px;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(74, 155, 168, 0.25), transparent 70%);
+        opacity: 0.5;
+        transform: translate3d(0, 0, 0);
+        animation: floatOrb 18s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      body::after {
+        top: -10%;
+        left: auto;
+        right: -5%;
+        background: radial-gradient(circle, rgba(207, 138, 64, 0.18), transparent 70%);
+        animation-duration: 22s;
+        animation-direction: reverse;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(8%, -6%, 0);
+        }
+        100% {
+          transform: translate3d(-4%, 8%, 0);
+        }
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-radius: 36px;
+        padding: clamp(1rem, 4vw, 4rem);
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 1;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        position: relative;
+        z-index: 50;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      nav {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        padding: 0.25rem;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        z-index: 10;
+      }
+
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          120deg,
+          rgba(74, 155, 168, 0.15),
+          rgba(207, 138, 64, 0.15)
+        );
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        list-style: none;
+        font-weight: 500;
+        color: var(--slate);
+        position: relative;
+        z-index: 1;
+      }
+
+      .nav-link,
+      .nav-dropdown > summary {
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+        color: var(--slate);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-link.active,
+      .nav-dropdown > summary.active {
+        background: rgba(46, 74, 112, 0.12);
+        border-color: rgba(46, 74, 112, 0.15);
+        color: var(--deep-navy);
+        box-shadow: 0 8px 20px rgba(46, 74, 112, 0.15);
+      }
+
+      .nav-link:hover,
+      .nav-dropdown > summary:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--teal);
+      }
+
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > summary {
+        list-style: none;
+      }
+
+      .nav-dropdown > summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-dropdown[open] > summary::after {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        min-width: 230px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        border: 1px solid rgba(46, 74, 112, 0.08);
+        box-shadow: 0 20px 50px rgba(31, 42, 54, 0.15);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 1000;
+      }
+
+      .dropdown-panel a {
+        text-decoration: none;
+        color: var(--slate);
+        padding: 0.4rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease, color 0.2s ease;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-panel a:hover {
+        background: rgba(74, 155, 168, 0.12);
+        color: var(--deep-navy);
+      }
+
+      .dropdown-panel .sub-dropdown {
+        border: 1px solid rgba(46, 74, 112, 0.1);
+        border-radius: 14px;
+        padding: 0.4rem 0.6rem;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dropdown-panel .sub-dropdown > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--deep-navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-panel .sub-dropdown > summary::after {
+        content: "›";
+        transform: rotate(90deg);
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+
+      .dropdown-panel .sub-dropdown[open] > summary::after {
+        transform: rotate(-90deg);
+      }
+
+      .dropdown-panel .sub-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 0.5rem;
+      }
+
+      .nav-toggle {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(46, 74, 112, 0.15);
+        background: rgba(255, 255, 255, 0.8);
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-toggle:hover {
+        border-color: rgba(74, 155, 168, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--slate);
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .nav-toggle span::before,
+      .nav-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle span::before {
+        top: -6px;
+      }
+
+      .nav-toggle span::after {
+        top: 6px;
+        background: rgb(0 0 0 / 80%);
+      }
+
+      header.menu-open .nav-toggle span {
+        background: transparent;
+      }
+
+      header.menu-open .nav-toggle span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.menu-open .nav-toggle span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .cta-primary {
+        background: var(--navy);
+        color: var(--light);
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(46, 74, 112, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px rgba(46, 74, 112, 0.35);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem);
+        margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+      }
+
+      .hero small {
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--emerald);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(44, 123, 108, 0.08);
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        color: var(--deep-navy);
+        margin: 1rem 0;
+      }
+
+      .hero p {
+        color: rgba(31, 37, 48, 0.85);
+        font-size: 1.05rem;
+      }
+
+      .hero-visual {
+        border: 1px solid rgba(44, 123, 108, 0.2);
+        border-radius: 24px;
+        min-height: 280px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(30, 37, 48, 0.08);
+      }
+
+      .hero-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .content-panel {
+        background: var(--surface);
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        padding: clamp(1.25rem, 3vw, 2.5rem);
+        box-shadow: 0 20px 40px rgba(30, 37, 48, 0.07);
+        margin-bottom: clamp(2rem, 4vw, 3.5rem);
+      }
+
+      .content-panel h2 {
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        color: var(--deep-navy);
+        margin-bottom: 1rem;
+      }
+
+      .content-panel p:not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .info-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .info-card strong {
+        font-size: 1rem;
+        color: var(--deep-navy);
+      }
+
+      .forms-section {
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+      }
+
+      .forms-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .forms-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .form-card {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 1.25rem;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .form-card h3 {
+        font-size: 1.1rem;
+        color: var(--deep-navy);
+      }
+
+      .download-link {
+        border-radius: 16px;
+        border: 1px solid rgba(44, 123, 108, 0.25);
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+        color: var(--emerald);
+        text-decoration: none;
+        text-align: center;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .download-link:hover {
+        background: rgba(44, 123, 108, 0.08);
+        color: var(--deep-navy);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .contact-card {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 1.25rem;
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        color: rgba(31, 37, 48, 0.6);
+        font-size: 0.9rem;
+      }
+
+      .nav-list-cta {
+        display: none;
+        width: 100%;
+      }
+
+      .nav-menu-cta {
+        width: 100%;
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: row;
+          align-items: center;
+        }
+
+        nav {
+          position: absolute;
+          top: calc(100% + 0.75rem);
+          right: 0;
+          width: min(320px, 90vw);
+          border-radius: 24px;
+          padding: 0.75rem;
+          box-shadow: 0 20px 50px rgba(31, 42, 54, 0.18);
+          display: none;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        header.menu-open nav {
+          display: block;
+        }
+
+        .nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+        }
+
+        .nav-link,
+        .nav-dropdown > summary {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav-list-cta {
+          display: block;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">Dr. Aly Cohen</div>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="Home.html">Home</a></li>
+            <li><a class="nav-link" href="About.html">About</a></li>
+            <li><a class="nav-link" href="books.html">Books</a></li>
+            <li>
+              <details class="nav-dropdown">
+                <summary class="active">Practice</summary>
+                <div class="dropdown-panel">
+                  <a href="practice.html">About Our Practice</a>
+                  <a class="nav-link active" href="NewPatientInformation.html"
+                    >New Patient Information</a
+                  >
+                  <a href="ScheduleanAppointment.html">Schedule an Appointment</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="nav-dropdown">
+                <summary>Resources</summary>
+                <div class="dropdown-panel">
+                  <details class="sub-dropdown">
+                    <summary>Work with Dr. Cohen</summary>
+                    <div class="sub-links">
+                      <a href="CollaboratewithDrCohen.html">Collaborate with Dr Cohen</a>
+                      <a href="In-HomeToxinConsulting.html">In-Home Toxin Consulting</a>
+                      <a href="ExpertLegalWork.html">Expert Legal Work</a>
+                      <a href="curricula.html">Curricula</a>
+                    </div>
+                  </details>
+                  <a href="https://thesmarthuman.learnworlds.com/courses" target="_blank" rel="noreferrer noopener">Online Courses</a>
+                  <a href="SpeakingEngagements.html">Speaking Engagements</a>
+                  <a href="subscribe.html">Subscribe</a>
+                  <a href="https://thesmarthuman.com">The Smart Human Website</a>
+                </div>
+              </details>
+            </li>
+            <li class="nav-list-cta">
+              <a class="cta-primary nav-menu-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+            </li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+        <a class="cta-primary header-cta" href="ScheduleanAppointment.html">Book Consultation</a>
+      </header>
+
+      <section class="hero">
+        <div>
+          <small>New Patient Information</small>
+          <h1>Are you a new patient?</h1>
+          <p>
+            Welcome to Integrative Rheumatology Associates. We are committed to providing each
+            patient with personalized, evidence-based care that blends conventional rheumatology
+            with integrative therapies for whole-person wellness.
+          </p>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/691b2ecf14eb6ac49af6d3fb.jpg"
+            alt="Dr. Aly Cohen consulting with a patient"
+          />
+        </div>
+      </section>
+
+      <section class="content-panel">
+        <h2>A message from Aly Cohen MD, FACR</h2>
+        <p>
+          I would like to personally welcome you to Integrative Rheumatology Associates (IRA).
+          We are committed to providing every patient with an exceptional level of care and personal
+          attention. We utilize the latest evidence-based treatments and complement them with
+          available integrative therapies.
+        </p>
+        <p>
+          To expedite your new patient registration, download the forms below, complete them, and
+          submit to the receptionist upon your arrival. Please also bring any recent labs and
+          pertinent diagnostic test reports to your initial visit.
+        </p>
+        <p>
+          We strive to keep prices affordable to keep our services available to as many interested
+          clients as possible. We accept cash, check, MasterCard, or Visa. Payment will be collected
+          at check-in.
+        </p>
+        <p>
+          Thank you for the confidence you have in our practice. We look forward to working with you
+          to regain and maintain full health.
+        </p>
+        <p>All the best,<br />Aly Cohen MD, FACR</p>
+      </section>
+
+      <section class="content-panel info-grid">
+        <article class="info-card">
+          <strong>What to bring</strong>
+          <p>Recent lab results, diagnostic reports, current medication list, and completed forms.</p>
+        </article>
+        <article class="info-card">
+          <strong>Arrival</strong>
+          <p>Please arrive 15 minutes before your appointment to review paperwork and settle in.</p>
+        </article>
+        <article class="info-card">
+          <strong>Payments</strong>
+          <p>Cash, check, MasterCard, or Visa accepted. Payment collected at check-in.</p>
+        </article>
+      </section>
+
+      <section class="forms-section">
+        <div class="forms-header">
+          <small>Download & Prepare</small>
+          <h2>New patient forms</h2>
+          <p>Complete each relevant form and bring printed copies to your first visit.</p>
+        </div>
+        <div class="forms-list">
+          <article class="form-card">
+            <h3>New Patient Form: Rheumatology (PDF)</h3>
+            <p>Detailed rheumatology questionnaire to help us tailor your care plan.</p>
+            <a
+              class="download-link"
+              href="https://img1.wsimg.com/blobby/go/7e325fab-1bf8-44e8-8a4f-bb8154d65443/downloads/Practice%20Documents.pdf?ver=1757192131830"
+              download
+              >Download</a
+            >
+          </article>
+          <article class="form-card">
+            <h3>New Patient Form: Integrative Health Medicine (PDF)</h3>
+            <p>Integrative-focused assessment of nutrition, environment, and daily habits.</p>
+            <a
+              class="download-link"
+              href="https://img1.wsimg.com/blobby/go/7e325fab-1bf8-44e8-8a4f-bb8154d65443/downloads/Practice%20Forms%202.pdf?ver=1757192131831"
+              download
+              >Download</a
+            >
+          </article>
+          <article class="form-card">
+            <h3>New Patient Form: Nutrition Questionnaire (PDF)</h3>
+            <p>Share insights on your dietary patterns to guide personalized recommendations.</p>
+            <a
+              class="download-link"
+              href="https://img1.wsimg.com/blobby/go/7e325fab-1bf8-44e8-8a4f-bb8154d65443/downloads/Practice%20Form%203.pdf?ver=1757192131831"
+              download
+              >Download</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="content-panel contact-grid">
+        <div class="contact-card">
+          <strong>Location</strong>
+          <p>
+            Integrative Rheumatology Associates<br />
+            601 Ewing Street, Suite B-1<br />
+            Princeton, New Jersey 08540
+          </p>
+        </div>
+        <div class="contact-card">
+          <strong>Connect</strong>
+          <p>
+            Office: (609) 436-7007<br />
+            Fax: (609) 436-7008<br />
+            Email: Aly@AlyCohenMD.com
+          </p>
+        </div>
+        <div class="contact-card">
+          <strong>Office Hours</strong>
+          <p>
+            Monday–Thursday, 9 AM – 5 PM<br />
+            Friday, 9 AM – 1 PM
+          </p>
+        </div>
+      </section>
+
+      <footer>© 2025 Integrative Rheumatology Associates. All rights reserved.</footer>
+    </div>
+
+    <script>
+      const navToggle = document.querySelector(".nav-toggle");
+      const headerEl = document.querySelector("header");
+      const navInteractiveElements = document.querySelectorAll(
+        ".nav-list a, .nav-dropdown > summary, .nav-list button"
+      );
+      const navDropdowns = document.querySelectorAll("header .nav-dropdown");
+
+      if (navToggle && headerEl) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = headerEl.classList.toggle("menu-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navInteractiveElements.forEach((el) =>
+          el.addEventListener("click", () => {
+            if (headerEl.classList.contains("menu-open")) {
+              headerEl.classList.remove("menu-open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          })
+        );
+      }
+
+      if (navDropdowns.length) {
+        navDropdowns.forEach((dropdown) => {
+          dropdown.addEventListener("toggle", () => {
+            if (!dropdown.open) return;
+            navDropdowns.forEach((other) => {
+              if (other !== dropdown) {
+                other.removeAttribute("open");
+              }
+            });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+

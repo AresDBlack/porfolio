@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dr. Allison Snowden - ThetaHealing® Master Coach offering energy healing, executive coaching, and certified ThetaHealing® courses">
+    <title>Dr. Allison Snowden | ThetaHealing® Master Coach & Energy Healing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=GFS+Didot&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <svg class="flower-of-life" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer circles -->
+                <circle cx="200" cy="200" r="180" fill="none" stroke="#755d3b" stroke-width="1.5" opacity="0.3"/>
+                <!-- Flower of Life pattern -->
+                <g class="flower-pattern">
+                    <!-- Central circle -->
+                    <circle cx="200" cy="200" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <!-- Six surrounding circles -->
+                    <circle cx="200" cy="140" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <circle cx="251.96" cy="170" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <circle cx="251.96" cy="230" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <circle cx="200" cy="260" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <circle cx="148.04" cy="230" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <circle cx="148.04" cy="170" r="60" fill="none" stroke="#f9ca7c" stroke-width="2" opacity="0.8"/>
+                    <!-- Additional outer circles -->
+                    <circle cx="200" cy="80" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="303.92" cy="140" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="303.92" cy="260" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="200" cy="320" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="96.08" cy="260" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="96.08" cy="140" r="60" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.6"/>
+                    <!-- Hexagram/Star pattern -->
+                    <g class="hexagram" opacity="0.7">
+                        <path d="M 200 140 L 251.96 230 L 148.04 230 Z" fill="none" stroke="#f9ca7c" stroke-width="1.5"/>
+                        <path d="M 200 260 L 251.96 170 L 148.04 170 Z" fill="none" stroke="#f9ca7c" stroke-width="1.5"/>
+                    </g>
+                    <!-- Central hexagon -->
+                    <g class="hexagon" opacity="0.6">
+                        <path d="M 200 140 L 251.96 170 L 251.96 230 L 200 260 L 148.04 230 L 148.04 170 Z" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+                    </g>
+                </g>
+            </svg>
+            <div class="preloader-text">
+                <span class="preloader-logo">Dr. Allison Snowden</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="https://drsnowden.com/wp-content/uploads/2022/01/Logo-Dr-AllisonB.png" alt="Dr. Allison Snowden">
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#book-call" class="nav-link btn-nav-cta">Book Application Call</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-image" style="background-image: url('https://drsnowden.com/wp-content/uploads/2022/01/IMG_8442-scaled.jpg');"></div>
+            <div class="gradient-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Experience the Power of <span class="gradient-text">ThetaHealing®</span> to <span id="typewriter-text"></span><span class="typewriter-cursor">|</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Energy Healing, Coaching and Programs to Help You Live in Your Highest Capacity and Create a Life and Business You Love
+                </p>
+                <div class="hero-buttons">
+                    <a href="#book-call" class="btn btn-primary">Yes, I'm Ready to Have it all!</a>
+                    <a href="#book-call" class="btn btn-secondary">Book A Clarity Call</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Services</span>
+                <h2 class="section-title">Energy Healing, Executive Coaching & Certified and Accredited Courses</h2>
+            </div>
+            <div class="intro-text">
+                <h3>Self-Development & Energy Healing</h3>
+                <p>
+                    Dr. Allison Snowden is a renowned ThetaHealing® Master Coach and Program Facilitator offering energy healing, 
+                    executive coaching, and ThetaHealing® courses and certification programs for those on their personal healing 
+                    journey of self-development and for existing health & wellness practitioners looking to add Theta Healing® to 
+                    their current offering.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card service-card-primary">
+                    <div class="service-image">
+                        <img src="https://drsnowden.com/wp-content/uploads/2022/01/workshops.jpg" alt="Virtual Session Workshops">
+                    </div>
+                    <div class="service-badge">VIRTUAL SESSION</div>
+                    <h3>Private 1-1 Sessions</h3>
+                    <p>
+                        Are you ready to make an investment in your physical, emotional and spiritual health? 
+                        Are you ready to commit to changing and healing? Book a session today!
+                    </p>
+                    <a href="#book-call" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card service-card-primary">
+                    <div class="service-image">
+                        <img src="https://drsnowden.com/wp-content/uploads/2022/05/1-1-MeetGreet.jpg" alt="VIP Meet & Greet">
+                    </div>
+                    <div class="service-badge">IN-PERSON</div>
+                    <h3>VIP Meet & Greet</h3>
+                    <p>
+                        Shifting your life begins with one decision. Why wait any longer? Consider VIP days and weekends 
+                        to accelerate your transformation and have the life you're dreaming about right now.
+                    </p>
+                    <a href="#book-call" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Testimonial Section -->
+    <section class="featured-testimonial">
+        <div class="container">
+            <div class="testimonial-featured">
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="testimonial-text-large">
+                        I discovered Dr Allison Snowden a few years ago when I experienced some legitimate suffering…not your usual "take a Tylenol" pain. 
+                        I fractured two lumbar vertebrae and the pain was simply excruciating. An autoimmune disorder was ravaging my body and western 
+                        medicine had failed me over and over again. In rode Allison to the rescue! Little did I know that this magical woman would 
+                        virtually save my life. She never gave up on me even when I gave up on myself.
+                    </p>
+                    <p class="testimonial-text-large">
+                        Dr Snowden takes you deep inside your struggles with all its wonderfulness and sorrows, it's untouchable griefs and shames and, 
+                        as a therapist- I knew immediately that her practice of ThetaHeaing was gobsmackingly accurate! She brought about a reclamation of 
+                        my life that I had not expected! Allison will fill you to brimming with all the stuff of life; love, hope, loss, joy, searing 
+                        soul pain, and spiritual struggle- all those things that get you sick in the first place- and she puts them to rest.
+                    </p>
+                    <p class="testimonial-text-large">
+                        Dr Snowden is a gift- one I don't want to share! But I will… because the healing process with ThetaHealing is palpable and lasting. 
+                        You are safe in her hands.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://drsnowden.com/wp-content/uploads/2022/05/Sharon-Prentice-Testimonial-img-1.png" alt="Dr. Sharon Prentice PhD">
+                        </div>
+                        <div class="author-info">
+                            <h4>Dr. Sharon Prentice PhD</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">About</span>
+                <h2 class="section-title">Meet Dr. Allison Snowden</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>From a near death experience, not being able to walk and chronic pain to living a life pain free, Dr. Snowden now dedicates her life to helping clients find freedom and healing.</h3>
+                    <p>
+                        Dr. Allison Snowden is a Doctor of Acupuncture and Chinese Medicine (TCM), Licensed Acupuncturist and Herbalist (L.Ac.) 
+                        and Theta Healing ® Teacher. Dr. Snowden works with clients globally both in-person and virtually.
+                    </p>
+                    <p>
+                        Dr. Snowden helps women looking for healing on the spiritual, emotional, physical level into freedom by releasing trauma 
+                        and finding spiritual awakening.
+                    </p>
+                    <a href="#book-call" class="btn btn-primary">Meet Dr. Snowden</a>
+                </div>
+                <div class="about-image">
+                    <div class="image-container">
+                        <img src="https://drsnowden.com/wp-content/uploads/2022/01/Allison-Snowden.jpg" alt="Dr. Allison Snowden">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">Client Testimonials</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Veronica-1024x401.jpeg" alt="Testimonial from Veronica" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Nicole-Willis-1024x291.jpeg" alt="Testimonial from Nicole Willis" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/ErickaCPerkins-1024x343.jpeg" alt="Testimonial from Ericka C. Perkins" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Emily-S-1024x374.jpeg" alt="Testimonial from Emily S." loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Daisy-Sambolin-1024x350.jpeg" alt="Testimonial from Daisy Sambolin" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Brittany-Kalmick-1024x550.jpeg" alt="Testimonial from Brittany Kalmick" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Anonymous3-1024x433.jpeg" alt="Client Testimonial" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Anonymous2-1024x277.jpeg" alt="Client Testimonial" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Jenn-Frank-1024x381.jpeg" alt="Testimonial from Jenn Frank" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Frieda-Mavor-1024x293.jpeg" alt="Testimonial from Frieda Mavor" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Ericka-Perkins-1024x942.jpeg" alt="Testimonial from Ericka Perkins" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Anonymous1-1024x455.jpeg" alt="Client Testimonial" loading="lazy">
+                </div>
+                <div class="testimonial-image-card">
+                    <img src="https://drsnowden.com/wp-content/uploads/2022/05/Ashlee-Morris-1024x790.jpeg" alt="Testimonial from Ashlee Morris" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Call Section -->
+    <section class="book-call" id="book-call">
+        <div class="container">
+            <div class="book-call-content">
+                <h2>Ready to Transform Your Life?</h2>
+                <p>Book your application call today and take the first step towards living in your highest capacity.</p>
+                <a href="#contact" class="btn btn-primary btn-large">Book Application Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-description">
+                    Connect with Dr. Allison Snowden and begin your healing journey
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <h3>Phone</h3>
+                        <p>Contact for booking</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email</h3>
+                        <p>info@drsnowden.com</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3>Location</h3>
+                        <p>Virtual & In-Person Sessions Available<br>Global Reach</p>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dr. Allison Snowden</h3>
+                    <p class="footer-tagline">Soul Alignment Medicine</p>
+                    <p>Dedicated to helping you find freedom and healing through ThetaHealing® and energy medicine.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#book-call">Book Application Call</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="TikTok" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dr. Allison Snowden. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Confetti on page load
+        window.addEventListener("load", function () {
+            if (typeof confetti !== "function") return;
+
+            const duration = 3000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0 },
+                    colors: ["#f9ca7c", "#755d3b", "#D4AF37"]
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1 },
+                    colors: ["#f9ca7c", "#755d3b", "#D4AF37"]
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        });
+    </script>
+</body>
+</html>

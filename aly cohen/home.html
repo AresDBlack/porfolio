@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Aly Cohen | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --light: #F0F2F2;
+            --navy: #2E4A70;
+            --deep-navy: #2C5F7C;
+            --teal: #4A9BA8;
+            --gold: #CF8A40;
+            --slate: #1F2A36;
+            --text: #1E2833;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Source Sans 3", "Helvetica Neue", sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, rgba(74, 155, 168, 0.08), transparent 45%), var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 16px;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(90deg, rgba(44, 95, 124, 0.08), rgba(74, 155, 168, 0.08), rgba(240, 242, 242, 0.95));
+            border-bottom: 1px solid rgba(46, 74, 112, 0.07);
+        }
+
+        .header-row {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-mark {
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.08em;
+            color: var(--deep-navy);
+        }
+
+        .primary-nav {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .primary-nav a {
+            padding: 0.25rem 0;
+            position: relative;
+        }
+
+        .primary-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.35rem;
+            width: 100%;
+            height: 2px;
+            background: var(--teal);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .primary-nav a:hover::after,
+        .primary-nav a.active::after {
+            transform: scaleX(1);
+        }
+
+        .cta-pill {
+            padding: 0.65rem 1.4rem;
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--gold), var(--teal));
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(207, 138, 64, 0.25);
+        }
+
+        main {
+            margin-top: 92px;
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .section-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            padding-top: 5rem;
+            background: linear-gradient(135deg, rgba(44, 95, 124, 0.12), rgba(74, 155, 168, 0.08), transparent 65%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid::after {
+            content: "";
+            position: absolute;
+            inset: -4rem;
+            z-index: -1;
+            background: radial-gradient(circle at 30% 20%, rgba(74, 155, 168, 0.25), transparent 55%);
+            filter: blur(40px);
+        }
+
+        .hero-eyebrow {
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            margin: 0 0 1.2rem;
+            color: var(--slate);
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            max-width: 34ch;
+            color: rgba(30, 40, 51, 0.85);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .ghost-link {
+            border: 1px solid rgba(44, 95, 124, 0.35);
+            padding: 0.65rem 1.4rem;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--deep-navy);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .ghost-link:hover {
+            background: var(--deep-navy);
+            color: var(--light);
+        }
+
+        .hero-media {
+            position: relative;
+        }
+
+        .hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 12%;
+            border-radius: 32px;
+            border: 1px solid rgba(74, 155, 168, 0.45);
+            z-index: 0;
+        }
+
+        .hero-media img {
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 30px 60px rgba(46, 74, 112, 0.15);
+            border-radius: 32px;
+        }
+
+        .hero-title .title-line {
+            display: block;
+        }
+
+        .hero-title .highlight {
+            color: var(--teal);
+        }
+
+        .hero-subtitle {
+            margin: 0 0 1rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+        }
+
+        .hero-author {
+            margin-top: 1.75rem;
+            font-style: italic;
+            color: rgba(30, 40, 51, 0.75);
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            font-size: 0.8rem;
+            color: var(--teal);
+        }
+
+        .section-intro {
+            color: rgba(30, 40, 51, 0.75);
+            max-width: 60ch;
+        }
+
+        .about-section .quote-card,
+        .awards-section,
+        .publications-section,
+        .editorial-section {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 60px rgba(12, 23, 35, 0.08);
+            border: 1px solid rgba(46, 74, 112, 0.08);
+        }
+
+        .quote-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .quote-content {
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .quote-text {
+            margin: 1rem 0 0;
+            color: rgba(30, 40, 51, 0.85);
+        }
+
+        .quote-author {
+            margin-top: 1.5rem;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--slate);
+        }
+
+        .author-title {
+            font-size: 0.95rem;
+            color: rgba(30, 40, 51, 0.7);
+        }
+
+        .quote-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(120deg, var(--gold), var(--teal));
+            box-shadow: 0 20px 40px rgba(74, 155, 168, 0.25);
+        }
+
+        .cta-button.large {
+            font-size: 1.05rem;
+        }
+
+        .awards-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .awards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .award-card {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 24px;
+            background: rgba(240, 242, 242, 0.8);
+            border: 1px solid rgba(46, 74, 112, 0.12);
+        }
+
+        .award-icon {
+            font-size: 1.5rem;
+        }
+
+        .award-content h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--slate);
+        }
+
+        .award-content p {
+            margin: 0.25rem 0 0;
+            color: rgba(30, 40, 51, 0.7);
+        }
+
+        .award-years {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--teal);
+        }
+
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .publication-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            padding: 1.75rem;
+            border: 1px solid rgba(46, 74, 112, 0.1);
+            box-shadow: 0 20px 40px rgba(8, 15, 30, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .book-item + .book-item,
+        .speaking-item + .speaking-item {
+            margin-top: 1rem;
+        }
+
+        .book-title,
+        .speaking-title {
+            font-weight: 600;
+            color: var(--slate);
+        }
+
+        .book-meta,
+        .speaking-topic,
+        .speaking-venues {
+            font-size: 0.95rem;
+            color: rgba(30, 40, 51, 0.7);
+        }
+
+        .speaking-venues {
+            line-height: 1.5;
+        }
+
+        .editorial-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 32px;
+            padding: 2.5rem;
+            border: 1px solid rgba(46, 74, 112, 0.08);
+            box-shadow: 0 20px 50px rgba(12, 23, 35, 0.08);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .editorial-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .media-name {
+            font-weight: 500;
+            color: var(--slate);
+        }
+
+        .media-role {
+            color: rgba(30, 40, 51, 0.65);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            color: rgba(30, 40, 51, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-row {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .primary-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .metrics-band {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-row">
+            <div class="brand-mark">DR. ALY COHEN</div>
+            <nav class="primary-nav" aria-label="Primary">
+                <a href="home.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="books.html">Books</a>
+                <a href="speaking.html">Speaking</a>
+                <a href="academy.html">Academy</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a class="cta-pill" href="subscribe.html">Stay Informed</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="section-shell hero-grid">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Learn how to live</span>
+                        <span class="title-line highlight">healthier and toxin-free</span>
+                        <span class="title-line">with Dr. Aly Cohen</span>
+                    </h1>
+                    <p class="hero-subtitle">Intro to toxin-free living</p>
+                    <p class="hero-description">
+                        Everybody can become a "Smart Human," if the appropriate information is presented – knowing the potential threats in your environment, will empower you to choose better.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="cta-pill" href="books.html">Order New Book</a>
+                        <a class="ghost-link" href="academy.html">Explore Academy</a>
+                    </div>
+                    <p class="hero-author">— Aly Cohen MD, Founder of The Smart Human</p>
+                </div>
+                <div class="hero-media">
+                    <img src="https://img1.wsimg.com/isteam/ip/7e325fab-1bf8-44e8-8a4f-bb8154d65443/886C1AD1-F24E-41DC-98A1-E80F1A37F507.jpg/:/cr=t:6.23%25,l:0%25,w:100%25,h:60.33%25/rs=w:727,h:547,cg=true" alt="Portrait of Dr. Aly Cohen">
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="section-shell">
+                <div class="section-header">
+                    <span class="section-label">About</span>
+                    <h2>Dr. Aly Cohen is a clinician and researcher</h2>
+                    <p class="section-intro">She is an author and collaborator for Dr. Andrew Weil's Healthy Living Guide Series</p>
+                </div>
+
+                <div class="quote-card">
+                    <div class="quote-content">
+                        <div class="quote-icon">"</div>
+                        <blockquote>
+                            <p class="quote-text">Drs. Cohen and Frederick vom Saal have produced a book for the reading public, a volume in Oxford Dr. Weil's Healthy Living Guides. It not only summarizes the best evidence about environmental toxins, it gives practical advice about what you can do to reduce the risk of being harmed by them.</p>
+                            <p class="quote-text">I have long stressed the basic elements of healthy living: good nutrition, regular physical activity, adequate rest and sleep, practices to neutralize harmful effects of stress and optimize mental and emotional wellness, and wise use of preventative medical services. Sad to say, I must now add to that list: awareness of environmental toxins and hazards and ways to protect yourself from them. This book gives you the information you need.</p>
+                        </blockquote>
+                        <div class="quote-author">
+                            <div class="author-name">Andrew Weil, MD</div>
+                            <div class="author-title">Founder & Director / Professor of Medicine and Public Health<br>Lovell-Jones Endowed Chair in Integrative Medicine</div>
+                        </div>
+                    </div>
+                    <div class="quote-image">
+                        <img src="https://img1.wsimg.com/isteam/stock/uWVPyJJYrgFoopjjn/:/rs=w:1280,h:853" alt="Group enjoying a healthy lifestyle at sunset">
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <a href="books.html" class="cta-button large">Order Dr. Aly Cohen's New Book</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="awards-section">
+            <div class="section-shell">
+                <div class="section-header">
+                    <span class="section-label">Recognition</span>
+                    <h2>Awards & Honors</h2>
+                </div>
+                <div class="awards-grid">
+                    <div class="awards-row awards-row-top">
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="award-content">
+                                <h3>Top Doc NJ</h3>
+                                <p>Rheumatology</p>
+                                <span class="award-years">2016-2025</span>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-star"></i></div>
+                            <div class="award-content">
+                                <h3>Exceptional Women in Medicine</h3>
+                                <p>Castle Connolly</p>
+                                <span class="award-years">2018-2025</span>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-newspaper"></i></div>
+                            <div class="award-content">
+                                <h3>Featured Top Doc</h3>
+                                <p>Philadelphia Magazine & New York Magazine</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="awards-row awards-row-bottom">
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="award-content">
+                                <h3>Healthcare Heroes Award</h3>
+                                <p>New Jersey - Education</p>
+                                <span class="award-years">2015</span>
+                            </div>
+                        </div>
+                        <div class="award-card">
+                            <div class="award-icon"><i class="fas fa-heart"></i></div>
+                            <div class="award-content">
+                                <h3>Burton L. Eichler Humanitarian Award</h3>
+                                <p>Winner</p>
+                                <span class="award-years">2016</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="publications-section">
+            <div class="section-shell">
+                <div class="section-header">
+                    <span class="section-label">Work</span>
+                    <h2>Publications & Speaking</h2>
+                </div>
+                <div class="publications-grid">
+                    <div class="publication-card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-book"></i></div>
+                            <h3>Published Books</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="book-item">
+                                <div class="book-title">Non-Toxic: Guide to Living Healthy in a Chemical World</div>
+                                <div class="book-meta">Co-Editor/Author • Oxford University Press • 2020</div>
+                            </div>
+                            <div class="book-item">
+                                <div class="book-title">Integrative Environmental Medicine</div>
+                                <div class="book-meta">Co-Editor/Author • Weil Series, Oxford University Press • 2017</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publication-card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-microphone"></i></div>
+                            <h3>Speaking Engagements</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="speaking-item highlight-item">
+                                <div class="speaking-title">TEDx Talk</div>
+                                <div class="speaking-topic">"How to Protect your Kids from Toxic Chemicals"</div>
+                            </div>
+                            <div class="speaking-item">
+                                <div class="speaking-venues">Cleveland Clinic, Princeton University, Penn Medicine, Dupont Children's Hospital, Harvard Club, Icahn School of Medicine at Mount Sinai, Gordon Research Conference, Institute for Functional Medicine, A4M, Academy of Integrative Health and Medicine, Integrative Healthcare Symposium, South African Congress of Integrative Medicine, and more.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="editorial-section">
+            <div class="section-shell">
+                <div class="section-header">
+                    <span class="section-label">Media</span>
+                    <h2>Editorial Contributions & Guest Appearances</h2>
+                </div>
+                <div class="editorial-container">
+                    <div class="editorial-grid">
+                        <div class="editorial-column">
+                            <ul>
+                                <li><span class="media-name">Time Magazine</span></li>
+                                <li><span class="media-name">New York Times</span></li>
+                                <li><span class="media-name">U.S. News & World Report</span></li>
+                                <li><span class="media-name">Fox News NY</span></li>
+                                <li><span class="media-name">NewsNation</span></li>
+                                <li><span class="media-name">EverydayHealth.com</span></li>
+                                <li><span class="media-name">Healthline.com</span></li>
+                                <li><span class="media-name">Parade.com</span></li>
+                            </ul>
+                        </div>
+                        <div class="editorial-column">
+                            <ul>
+                                <li><span class="media-name">Reframe.com</span></li>
+                                <li><span class="media-name">HealthCentral.com</span></li>
+                                <li><span class="media-name">Women's Running Magazine</span></li>
+                                <li><span class="media-name">Princeton Magazine</span></li>
+                                <li><span class="media-name">Grid Magazine</span></li>
+                                <li><span class="media-name">Healthy Living Magazine</span></li>
+                                <li><span class="media-name">Thrillist.com</span></li>
+                                <li><span class="media-name">Firstforwomen.com</span></li>
+                            </ul>
+                        </div>
+                        <div class="editorial-column">
+                            <ul>
+                                <li><span class="media-name">WebMD</span></li>
+                                <li><span class="media-name">Good Housekeeping</span></li>
+                                <li><span class="media-name">Integrative and Complimentary Therapies</span></li>
+                                <li><span class="media-name">Breast Cancer Fund</span></li>
+                                <li><span class="media-name">Environmental Working Group</span></li>
+                                <li><span class="media-name">Women's Voices for the Earth</span></li>
+                                <li><span class="media-name">Cancer Schmancer</span> <span class="media-role">(medical board advisor)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dr. Aly Cohen. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+

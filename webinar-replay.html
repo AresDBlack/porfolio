@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webinar Replay - Income Accelerator Webinar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+<style id="donotremove2">
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #ffffff;
+        background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+        overflow-x: hidden;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    
+    .highlight {
+        color: #00ff88;
+    }
+    
+    /* Scroll Progress Bar */
+    .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 9999;
+    }
+    
+    .scroll-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00ff88 0%, #00cc6a 100%);
+        width: 0%;
+        transition: width 0.1s ease;
+        border-radius: 0 3px 3px 0;
+        box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    
+    /* Webinar Header */
+    .webinar-header {
+        background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        border-bottom: 2px solid #00ff88;
+    }
+    
+    .webinar-header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    
+    .logo-image {
+        height: 50px;
+        width: auto;
+        max-width: 200px;
+        object-fit: contain;
+        filter: brightness(1.1);
+        transition: all 0.3s ease;
+    }
+    
+    .logo-image:hover {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+    
+    .steps {
+        display: flex;
+        gap: 0;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 8px;
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 255, 136, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        height: 50px;
+        justify-content: space-between;
+    }
+    
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 24px;
+        background: transparent;
+        border: none;
+        border-radius: 40px;
+        color: #cccccc;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        cursor: pointer;
+        min-width: 180px;
+        justify-content: center;
+        transition: all 0.4s ease;
+    }
+    
+    .step.active {
+        background: linear-gradient(135deg, #00ff88, #00ffff);
+        color: #000000;
+        box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        transform: translateY(-2px);
+        height: 39px;
+    }
+    
+    .step-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(0, 255, 136, 0.2);
+        border: 2px solid rgba(0, 255, 136, 0.4);
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .step.active .step-number {
+        background: rgba(0, 0, 0, 0.2);
+        border-color: rgba(0, 0, 0, 0.3);
+        color: #000000;
+    }
+    
+    .step-text {
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Hero Section */
+    .replay-hero {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #001a0a 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .replay-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    
+    .replay-hero-content {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .replay-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 20px;
+        font-weight: 900;
+        line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff 0%, #00ff88 50%, #ffffff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .replay-subtitle {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        color: #cccccc;
+        margin-bottom: 40px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Timer Section */
+    .timer-section {
+        margin: 40px 0;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        border: 2px solid rgba(0, 255, 136, 0.2);
+        backdrop-filter: blur(10px);
+    }
+    
+    .timer-label {
+        font-size: 1.2rem;
+        color: #00ff88;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .countdown-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 30px 0;
+    }
+    
+    .countdown-item {
+        background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 204, 102, 0.05) 100%);
+        border: 2px solid rgba(0, 255, 136, 0.3);
+        border-radius: 12px;
+        padding: 20px 15px;
+        min-width: 100px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0, 255, 136, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .countdown-item:hover {
+        transform: translateY(-3px);
+        border-color: rgba(0, 255, 136, 0.5);
+        box-shadow: 0 12px 30px rgba(0, 255, 136, 0.3);
+    }
+    
+    .countdown-number {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #00ff88;
+        line-height: 1;
+        margin-bottom: 8px;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    
+    .countdown-label {
+        font-size: 0.85rem;
+        color: #cccccc;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+    
+    .countdown-separator {
+        font-size: 2rem;
+        color: #00ff88;
+        font-weight: 900;
+        margin: 0 5px;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    
+    /* CTA Button Section */
+    .cta-section {
+        margin: 40px 0;
+        text-align: center;
+    }
+    
+    .cta-button {
+        background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+        color: #000000;
+        border: none;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 900;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 255, 136, 0.5);
+    }
+    
+    .cta-button:active {
+        transform: translateY(-1px);
+    }
+    
+    .cta-button-text {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .cta-subtext {
+        margin-top: 15px;
+        font-size: 0.95rem;
+        color: #cccccc;
+        font-weight: 600;
+    }
+    
+    .cta-subtext .highlight {
+        color: #00ff88;
+        font-weight: 700;
+    }
+    
+    @media only screen and (max-width: 770px) {
+        .cta-button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 400px;
+            justify-content: center;
+        }
+        
+        .cta-subtext {
+            font-size: 0.85rem;
+            padding: 0 20px;
+        }
+    }
+    
+    @media only screen and (max-width: 770px) {
+        .countdown-container {
+            gap: 10px;
+        }
+        
+        .countdown-item {
+            min-width: 80px;
+            padding: 15px 10px;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+        }
+        
+        .countdown-separator {
+            font-size: 1.5rem;
+        }
+    }
+    
+    /* Video Section */
+    .video-section {
+        padding: 60px 0;
+        background: rgba(0, 0, 0, 0.3);
+    }
+    
+    .video-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
+        border: 2px solid rgba(0, 255, 136, 0.3);
+        background: #000;
+    }
+    
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    
+    /* Responsive */
+    @media only screen and (max-width: 770px) {
+        .steps {
+            flex-direction: column;
+            height: auto;
+            padding: 12px;
+        }
+        
+        .step {
+            width: 100%;
+            min-width: auto;
+            margin-bottom: 8px;
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .webinar-header .container {
+            flex-direction: column;
+        }
+        
+        .replay-title {
+            font-size: 1.8rem;
+        }
+        
+        .replay-subtitle {
+            font-size: 1rem;
+        }
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.7;
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress">
+        <div class="scroll-fill"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="replay-hero">
+        <div class="container">
+            <div class="replay-hero-content">
+                <h1 class="replay-title">Income Accelerator Webinar Replay</h1>
+                <p class="replay-subtitle">
+                    Watch the complete webinar replay and discover the exact blueprint showing what the 
+                    <span class="highlight">TOP 1% of Life Agents</span> are doing differently that the other 99% are not.
+                </p>
+                
+                <!-- Timer Section -->
+                <div class="timer-section">
+                    <div class="timer-label">Replay Available Until:</div>
+                    <div class="countdown-container" id="countdownContainer">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <span class="countdown-separator">:</span>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <span class="countdown-separator">:</span>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <span class="countdown-separator">:</span>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://player.vimeo.com/video/1093992435?h=share&autoplay=0&muted=0&controls=1&loop=0&title=1&byline=0&portrait=0" 
+                    frameborder="0" 
+                    allow="autoplay; fullscreen; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        
+        <!-- CTA Button Section -->
+        <div class="cta-section">
+            <a href="https://www.x1coaching.com/vip-only?utm_source=source-1750471750414&utm_medium=R2HR2&utm_campaign={{ custom_values.htpc_for_utm }}&utm_content=mt" class="cta-button">
+                <span class="cta-button-text">Join The High Ticket Premium Challenge</span>
+            </a>
+            <div class="cta-subtext">
+                Starts on <span class="highlight">{{ custom_values.htpc_day_1 }}</span>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Scroll progress bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.querySelector('.scroll-fill').style.width = scrollPercent + '%';
+        });
+        
+        // Timer logic from testclock.html
+        window.redi = false;
+        
+        function getPhaseAndTimeToNext() {
+            // Get the current UTC time
+            const nowUTC = new Date();
+            
+            // Convert UTC time to EST (America/New_York)
+            const nowPST = new Date(nowUTC.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+            
+            const day = nowPST.getDay();
+            const hours = nowPST.getHours();
+        
+            // Helper function to calculate time difference in seconds
+            function timeDifference(targetDay, targetHour, targetMinute = 0, targetSecond = 0) {
+                const targetTime = new Date(nowPST);
+                targetTime.setDate(nowPST.getDate() + ((targetDay + 7 - nowPST.getDay()) % 7));
+                targetTime.setHours(targetHour, targetMinute, targetSecond, 0);
+                
+                if (targetTime < nowPST) {
+                    targetTime.setDate(targetTime.getDate() + 7); // move to the next week if necessary
+                }
+        
+                return Math.floor((targetTime - nowPST) / 1000); // return difference in seconds
+            }
+        
+            // Determine the phase based on day and time
+            let phase, timeToNextPhase;
+        
+            // Phase 1: Tuesday 12:00pm to Friday 12:00am
+            if ((day === 2 && hours >= 12) || (day === 3) || (day === 4) || (day === 5 && hours < 0)) {
+                phase = 'Phase 1';
+                timeToNextPhase = timeDifference(5, 0); // Friday 12:00am
+            } 
+            // Phase 2: Friday 12:00am to Tuesday 12:00pm
+            else if ((day === 5 && hours >= 0) || (day === 6) || (day === 0) || (day === 1) || (day === 2 && hours < 12)) {
+                phase = 'Phase 2';
+                window.redi = true;
+                window.location.replace("https://www.x1coaching.com/webinar-home");
+                timeToNextPhase = timeDifference(2, 12); // Tuesday 12:00pm
+            } 
+            else {
+                // Not in a phase, handle default case
+                phase = 'Not in a phase';
+                timeToNextPhase = 0; // No countdown if not in a phase
+            }
+        
+            return { phase, timeToNextPhase };
+        }
+        
+        // Custom countdown timer
+        function updateCountdown() {
+            try {
+                const { phase, timeToNextPhase } = getPhaseAndTimeToNext();
+                
+                // Check for Phase 2 redirect
+                if (phase === "Phase 2") {
+                    if (window.redi) {
+                        window.redi = false;
+                        window.location.replace("https://www.x1coaching.com/webinar-home");
+                        return;
+                    }
+                }
+                
+                if (phase === 'Not in a phase' || timeToNextPhase <= 0) {
+                    const daysEl = document.getElementById('days');
+                    const hoursEl = document.getElementById('hours');
+                    const minutesEl = document.getElementById('minutes');
+                    const secondsEl = document.getElementById('seconds');
+                    
+                    if (daysEl) daysEl.textContent = '00';
+                    if (hoursEl) hoursEl.textContent = '00';
+                    if (minutesEl) minutesEl.textContent = '00';
+                    if (secondsEl) secondsEl.textContent = '00';
+                    return;
+                }
+                
+                // Calculate time components
+                const days = Math.floor(timeToNextPhase / (24 * 60 * 60));
+                const hours = Math.floor((timeToNextPhase % (24 * 60 * 60)) / (60 * 60));
+                const minutes = Math.floor((timeToNextPhase % (60 * 60)) / 60);
+                const seconds = timeToNextPhase % 60;
+                
+                // Update display
+                const daysEl = document.getElementById('days');
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+                
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            } catch (error) {
+                console.error('Error updating countdown:', error);
+            }
+        }
+        
+        // Initialize countdown when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                updateCountdown();
+                // Update every second
+                setInterval(updateCountdown, 1000);
+            });
+        } else {
+            // DOM already loaded
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+    </script>
+</body>
+</html>
+

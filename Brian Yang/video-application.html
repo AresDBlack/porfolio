@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Yang | Video Application</title>
+  <style>
+    :root {
+      --brand-forest: #364739;
+      --brand-gold: #ba9f59;
+      --brand-white: #ffffff;
+      --text-body: rgba(255, 255, 255, 0.82);
+      --text-muted: rgba(255, 255, 255, 0.64);
+      --dark-overlay: rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(800px circle at 20% 12%, rgba(186, 159, 89, 0.32) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(640px circle at 82% -6%, rgba(54, 71, 57, 0.22) 0%, rgba(255, 255, 255, 0) 68%),
+        linear-gradient(195deg, #f9f6ec 0%, #ffffff 45%, #eef3ed 100%);
+      color: var(--brand-forest);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+      padding: 20px 0 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo {
+      height: clamp(80px, 16vw, 140px);
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.25));
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(32px, 6vw, 30px);
+      padding: clamp(48px, 7vw, 50px);
+      border-radius: 40px;
+      text-align: center;
+      color: var(--brand-white);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(186, 159, 89, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(34, 48, 38, 0.98) 0%, rgba(24, 32, 26, 0.94) 55%, rgba(16, 22, 17, 0.96) 100%);
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px) saturate(120%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(10, 12, 10, 0.45), 0 54px 96px rgba(16, 24, 16, 0.5);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::before {
+      background: conic-gradient(from 120deg at 50% 50%, rgba(186, 159, 89, 0.35), rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06), rgba(186, 159, 89, 0.05), rgba(186, 159, 89, 0.35));
+      mix-blend-mode: screen;
+      opacity: 0.65;
+      transform: translate3d(0, 0, 0);
+      animation: heroDrift 34s linear infinite;
+    }
+
+    .hero::after {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 85% 10%, rgba(217, 188, 112, 0.32), transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(36, 50, 40, 0.55), transparent 70%);
+      opacity: 0.65;
+      filter: saturate(120%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 3vw, 24px);
+      align-items: center;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-content-lower {
+      gap: clamp(18px, 3.5vw, 26px);
+      margin-top: clamp(28px, 5vw, 36px);
+    }
+
+    .headline {
+      font-size: clamp(2.8rem, 5vw, 3.9rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      line-height: 1.05;
+      text-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .headline .highlight {
+      color: var(--brand-gold);
+      text-shadow: 0 16px 32px rgba(186, 159, 89, 0.35);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.92rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .hero-note {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+      max-width: 60ch;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 16px);
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-gold);
+      box-shadow: 0 0 8px rgba(186, 159, 89, 0.6);
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--brand-gold) 0%, #d7ba67 100%);
+      color: #182118;
+      border: none;
+      border-radius: 999px;
+      padding: clamp(16px, 2.8vw, 18px) clamp(28px, 6vw, 42px);
+      font-size: clamp(1rem, 1.9vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 24px 45px rgba(186, 159, 89, 0.42);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-primary::after {
+      content: "→";
+      font-size: 1.1em;
+      transition: transform 0.25s ease;
+    }
+
+    .cta-primary:hover,
+    .cta-primary:focus-visible {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 32px 52px rgba(186, 159, 89, 0.5);
+    }
+
+    .cta-primary:hover::after,
+    .cta-primary:focus-visible::after {
+      transform: translateX(4px);
+    }
+
+    .video-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 620px);
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(8, 12, 10, 0.92);
+      border: 1px solid rgba(186, 159, 89, 0.3);
+      box-shadow: 0 0 0 1px rgba(186, 159, 89, 0.28), 0 40px 70px rgba(0, 0, 0, 0.45), 0 30px 60px rgba(186, 159, 89, 0.18);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(25, 38, 25, 0.72);
+      color: var(--brand-white);
+      font-size: clamp(1.05rem, 2vw, 1.4rem);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.3s ease, background 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      z-index: 2;
+      padding: 24px;
+    }
+
+    .video-overlay:hover,
+    .video-overlay:focus-visible {
+      background: rgba(25, 38, 25, 0.82);
+    }
+
+    .video-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: scale(1.02);
+    }
+
+    .video-overlay .icon {
+      width: clamp(60px, 7vw, 72px);
+      height: clamp(60px, 7vw, 72px);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .video-overlay .icon::before {
+      content: "";
+      border-style: solid;
+      border-width: 16px 0 16px 24px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.95);
+      margin-left: 6px;
+    }
+
+    .video-overlay .label {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .video-overlay .hint {
+      font-size: clamp(0.85rem, 1.6vw, 1rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cta-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      align-self: stretch;
+      background: var(--brand-forest);
+      color: var(--brand-white);
+      border-radius: 20px;
+      padding: clamp(16px, 3vw, 22px);
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      box-shadow: 0 28px 48px rgba(25, 38, 25, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .cta-banner:hover,
+    .cta-banner:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 36px 60px rgba(25, 38, 25, 0.26);
+      background: #2a382c;
+    }
+
+    .cta-caption {
+      font-size: 0.92rem;
+      color: rgba(54, 71, 57, 0.68);
+      max-width: 520px;
+    }
+
+    .success-stories {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(243, 247, 245, 0.92));
+      color: #1d261d;
+      border-radius: 36px;
+      padding: clamp(36px, 5.5vw, 56px);
+      box-shadow: 0 36px 68px rgba(20, 30, 20, 0.22);
+      border: 1px solid rgba(54, 71, 57, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .success-stories::before,
+    .success-stories::after {
+      content: "";
+      position: absolute;
+      inset: -120px -160px auto;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(186, 159, 89, 0.26), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(0.4px);
+    }
+
+    .success-stories::after {
+      inset: auto -140px -140px;
+      background: radial-gradient(circle, rgba(54, 71, 57, 0.2), transparent 70%);
+    }
+
+    .success-stories header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .success-header-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .success-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(54, 71, 57, 0.55);
+      font-weight: 600;
+    }
+
+    .success-stories h2 {
+      font-size: clamp(2.1rem, 3.4vw, 2.8rem);
+      color: var(--brand-forest);
+      letter-spacing: -0.01em;
+    }
+
+    .success-copy {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1rem, 1.7vw, 1.12rem);
+      color: rgba(29, 38, 29, 0.78);
+      max-width: 68ch;
+      line-height: 1.6;
+    }
+
+    .success-stories .cta-secondary {
+      background: linear-gradient(135deg, var(--brand-forest), #1f2d23);
+      color: var(--brand-white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .success-stories .cta-secondary::after {
+      content: "→";
+      font-size: 1.05em;
+      transition: transform 0.22s ease;
+    }
+
+    .success-stories .cta-secondary:hover,
+    .success-stories .cta-secondary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px rgba(54, 71, 57, 0.24);
+    }
+
+    .success-stories .cta-secondary:hover::after,
+    .success-stories .cta-secondary:focus-visible::after {
+      transform: translateX(4px);
+    }
+
+    .cms-carousel {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.4vw, 24px);
+    }
+
+    .carousel-item {
+      overflow: hidden;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      height: clamp(420px, 54vw, 560px);
+      display: flex;
+    }
+
+    .testimonial-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: clamp(18px, 2vw, 22px);
+      animation: scrollColumn 32s linear infinite;
+    }
+
+    .carousel-item:nth-of-type(2) .testimonial-column {
+      animation-duration: 40s;
+      animation-direction: reverse;
+    }
+
+    .carousel-item:nth-of-type(3) .testimonial-column {
+      animation-duration: 36s;
+    }
+
+    .testimonial-column:hover,
+    .testimonial-column:focus-within {
+      animation-play-state: paused;
+    }
+
+    .cms-carousel:hover .testimonial-column {
+      animation-play-state: paused;
+    }
+
+    .t-cms-image {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes scrollColumn {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+
+    @keyframes heroDrift {
+      0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0.55;
+      }
+      35% {
+        transform: rotate(120deg) scale(1.02);
+        opacity: 0.72;
+      }
+      65% {
+        transform: rotate(220deg) scale(1.03);
+        opacity: 0.78;
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 0.55;
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(54, 71, 57, 0.6);
+      font-size: 0.85rem;
+      padding-bottom: 32px;
+    }
+
+    @media (max-width: 1120px) {
+      .cms-carousel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .cms-carousel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 36px 24px;
+        border-radius: 28px;
+        gap: 32px;
+      }
+
+      .hero-content-lower {
+        margin-top: 18px;
+      }
+
+      .hero-badges {
+        gap: 10px;
+      }
+
+      .cta-primary {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .video-card {
+        border-radius: 24px;
+      }
+
+      .success-stories {
+        border-radius: 24px;
+      }
+
+      .carousel-item {
+        border-radius: 20px;
+      }
+
+      .success-stories {
+        padding: 32px 24px 40px;
+        gap: 26px;
+      }
+
+      .success-stories header {
+        align-items: flex-start;
+      }
+
+      .success-stories .cta-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .cms-carousel {
+        grid-template-columns: 1fr;
+      }
+
+      .cms-carousel .carousel-item {
+        display: none;
+      }
+
+      .cms-carousel .carousel-item:first-child {
+        display: flex;
+      }
+
+      .carousel-item {
+        height: clamp(520px, 140vw, 720px);
+      }
+
+      .testimonial-column {
+        padding: clamp(16px, 6vw, 24px);
+        gap: clamp(16px, 5vw, 24px);
+        animation-duration: 26s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <img class="logo" src="https://lh3.googleusercontent.com/SxuWVo_wS5EBhqPwovLs1Iwnv6Zh53N51wARyRnie7dFpOcXk8gM-0pwpeKBpgi8MKaFb6vuIjxy1TkJY7y9uKbrCRIuPzP5VA=w488" alt="Brian Yang logo">
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="headline">Transformation <span class="highlight">Awaits</span>.</h1>
+        <p class="hero-eyebrow">Awakening with Brian</p>
+      </div>
+      <div class="video-card">
+        <button class="video-overlay" type="button" aria-label="Play video with sound">
+          <span class="icon"></span>
+          <span class="label">Tap to Play With Sound</span>
+          <span class="hint">Best experienced with headphones</span>
+        </button>
+        <video autoplay muted preload="metadata" playsinline poster="https://lh3.googleusercontent.com/SxuWVo_wS5EBhqPwovLs1Iwnv6Zh53N51wARyRnie7dFpOcXk8gM-0pwpeKBpgi8MKaFb6vuIjxy1TkJY7y9uKbrCRIuPzP5VA=w488">
+          <source src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/6915f3976489c758b2f17727.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="hero-note">Tap play with your audio up. This is the first step in reshaping the path ahead.</p>
+      <div class="hero-content hero-content-lower">
+        <div class="hero-badges">
+          <span class="hero-badge">High-Impact Breathwork</span>
+          <span class="hero-badge">Strategic Empowerment</span>
+          <span class="hero-badge">World-Class Community</span>
+        </div>
+        <a class="cta-primary" href="https://awakeningwithbrian.pro.typeform.com/to/LWQ0VSLY?typeform-source=awakeningwithbrian.com" target="_blank" rel="noopener">Start The Application!</a>
+      </div>
+    </section>
+
+    <section class="success-stories">
+      <header>
+        <div class="success-header-group">
+          <span class="success-eyebrow">Real People · Real Transformations</span>
+          <h2>Success Stories</h2>
+        </div>
+        <a class="cta-secondary" href="testimonial.html">Read More Testimonials!</a>
+      </header>
+
+      <p class="success-copy">See how intentional breathwork, guidance, and community translated into tangible wins for clients stepping into their purpose. Hover to pause and explore each story at your own pace.</p>
+
+      <div class="cms-carousel" aria-label="Client success stories gallery">
+        <div class="carousel-item">
+          <div class="testimonial-column">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/JRqT6Px_78jkNzlc5QXfrS0pDQaddTwXko4NkS1pieCWLHYm8khZC4WwoG3MCVKjr7Xfp92O8z5XMtUqJlcrfuN2kRW_bUOzmAca=w956" alt="Client success story featuring Jonathan Mercado’s win">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/nRE9KDlyS9wyy70h1s_7ihAAVzglOgUhZdn4y5rR1A1juXd7ChYj_poQ-p0ya2YZ4rKltziMEIZDedxflJIh1WWXclGSaC04j1fv=w822" alt="Client success story featuring Zain Taha’s success">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/6rRiwPGQOtttWD69aym_YvVrVAyAAbJXlZptvKOockeY_HC0IBZMhRKg6BUR1_889Rj8bD-CXLdWVnKOXv006Le7QNyiXpUOhXI=w956" alt="Client success story featuring Indiya Palacio’s milestone">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/DwXIF5Z6OoIs8_6GSVmFrf8Gq6oI_d3c6sgfaaw-3dGF2yAS0BIs1L12w5kSrjD2o1I-JPuntnjKMzgKpVlf_Rm4EQn5QrGnE1o=w956" alt="Client success story featuring Andrew and Cmom Gavlak">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/VA8SYhTS5tmspucaEEPG15IpWvlRibU_u3rpZ9r4p-x4689J4Osj2nU6eNhR8g7lPFAylBDd9wVWzfPLpd7uzepFxweobJirBw=w956" alt="Client success story featuring Len Curtis’s win">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/JRqT6Px_78jkNzlc5QXfrS0pDQaddTwXko4NkS1pieCWLHYm8khZC4WwoG3MCVKjr7Xfp92O8z5XMtUqJlcrfuN2kRW_bUOzmAca=w956" alt="Client success story featuring Jonathan Mercado’s win">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/nRE9KDlyS9wyy70h1s_7ihAAVzglOgUhZdn4y5rR1A1juXd7ChYj_poQ-p0ya2YZ4rKltziMEIZDedxflJIh1WWXclGSaC04j1fv=w822" alt="Client success story featuring Zain Taha’s success">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/6rRiwPGQOtttWD69aym_YvVrVAyAAbJXlZptvKOockeY_HC0IBZMhRKg6BUR1_889Rj8bD-CXLdWVnKOXv006Le7QNyiXpUOhXI=w956" alt="Client success story featuring Indiya Palacio’s milestone">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/DwXIF5Z6OoIs8_6GSVmFrf8Gq6oI_d3c6sgfaaw-3dGF2yAS0BIs1L12w5kSrjD2o1I-JPuntnjKMzgKpVlf_Rm4EQn5QrGnE1o=w956" alt="Client success story featuring Andrew and Cmom Gavlak">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/VA8SYhTS5tmspucaEEPG15IpWvlRibU_u3rpZ9r4p-x4689J4Osj2nU6eNhR8g7lPFAylBDd9wVWzfPLpd7uzepFxweobJirBw=w956" alt="Client success story featuring Len Curtis’s win">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="testimonial-column">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/T8jxEC_pp-Y58uJfXamHliVnofMtRF4G_jSvg6tzlg0JCaW4hP8wNqheIpaBHVKXAMs2WQQki-etyZOC2z_a7TB-L4-CbjSbcHg=w956" alt="Client success story highlighting Booker Brown III">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/qc0CywHHmUsYZ6Jk_JN9Gtgie5WtXtMUrK30fCvoh9z3MguESOrq7g3TyHGKiBlJrjeGcbo04Br_PMR_8hdKayL4gw14k3y9S0Y=w890" alt="Client success story outlining Georgette Achimbi’s achievement">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/CnmTDOJahwpB6LOYNImnl3cFoE2a9RbH1McnAAi6OJOY7FcdjmVJp58XUbHEPBu32SKsgyE69bz-8gMRvWt9tN7ezKXqRud0LzI=w890" alt="Client success story illustrating community wins">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/57EW8ZmQ2r_SqrJCOOQdZK4PKOE-iFZFeAfIrj8G55MFJoLEWvQclyh5yE_Y0RGkN6uZ29VQqFOY-ebgz6lvkur32E1PjdLkaek=w890" alt="Client success story celebrating a high-performing week">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/6rRiwPGQOtttWD69aym_YvVrVAyAAbJXlZptvKOockeY_HC0IBZMhRKg6BUR1_889Rj8bD-CXLdWVnKOXv006Le7QNyiXpUOhXI=w956" alt="Client success story featuring Indiya Palacio’s milestone">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/T8jxEC_pp-Y58uJfXamHliVnofMtRF4G_jSvg6tzlg0JCaW4hP8wNqheIpaBHVKXAMs2WQQki-etyZOC2z_a7TB-L4-CbjSbcHg=w956" alt="Client success story highlighting Booker Brown III">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/qc0CywHHmUsYZ6Jk_JN9Gtgie5WtXtMUrK30fCvoh9z3MguESOrq7g3TyHGKiBlJrjeGcbo04Br_PMR_8hdKayL4gw14k3y9S0Y=w890" alt="Client success story outlining Georgette Achimbi’s achievement">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/CnmTDOJahwpB6LOYNImnl3cFoE2a9RbH1McnAAi6OJOY7FcdjmVJp58XUbHEPBu32SKsgyE69bz-8gMRvWt9tN7ezKXqRud0LzI=w890" alt="Client success story illustrating community wins">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/57EW8ZmQ2r_SqrJCOOQdZK4PKOE-iFZFeAfIrj8G55MFJoLEWvQclyh5yE_Y0RGkN6uZ29VQqFOY-ebgz6lvkur32E1PjdLkaek=w890" alt="Client success story celebrating a high-performing week">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/6rRiwPGQOtttWD69aym_YvVrVAyAAbJXlZptvKOockeY_HC0IBZMhRKg6BUR1_889Rj8bD-CXLdWVnKOXv006Le7QNyiXpUOhXI=w956" alt="Client success story featuring Indiya Palacio’s milestone">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="testimonial-column">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/DwXIF5Z6OoIs8_6GSVmFrf8Gq6oI_d3c6sgfaaw-3dGF2yAS0BIs1L12w5kSrjD2o1I-JPuntnjKMzgKpVlf_Rm4EQn5QrGnE1o=w956" alt="Client success story featuring Andrew and Cmom Gavlak">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/CnmTDOJahwpB6LOYNImnl3cFoE2a9RbH1McnAAi6OJOY7FcdjmVJp58XUbHEPBu32SKsgyE69bz-8gMRvWt9tN7ezKXqRud0LzI=w890" alt="Client success story showing consistent volume">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/JRqT6Px_78jkNzlc5QXfrS0pDQaddTwXko4NkS1pieCWLHYm8khZC4WwoG3MCVKjr7Xfp92O8z5XMtUqJlcrfuN2kRW_bUOzmAca=w956" alt="Client success story sharing 12k AP submission">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/57EW8ZmQ2r_SqrJCOOQdZK4PKOE-iFZFeAfIrj8G55MFJoLEWvQclyh5yE_Y0RGkN6uZ29VQqFOY-ebgz6lvkur32E1PjdLkaek=w890" alt="Client success story recapping multiple applications">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/nRE9KDlyS9wyy70h1s_7ihAAVzglOgUhZdn4y5rR1A1juXd7ChYj_poQ-p0ya2YZ4rKltziMEIZDedxflJIh1WWXclGSaC04j1fv=w822" alt="Client success story supporting confident rollovers">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/DwXIF5Z6OoIs8_6GSVmFrf8Gq6oI_d3c6sgfaaw-3dGF2yAS0BIs1L12w5kSrjD2o1I-JPuntnjKMzgKpVlf_Rm4EQn5QrGnE1o=w956" alt="Client success story featuring Andrew and Cmom Gavlak">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/CnmTDOJahwpB6LOYNImnl3cFoE2a9RbH1McnAAi6OJOY7FcdjmVJp58XUbHEPBu32SKsgyE69bz-8gMRvWt9tN7ezKXqRud0LzI=w890" alt="Client success story showing consistent volume">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/JRqT6Px_78jkNzlc5QXfrS0pDQaddTwXko4NkS1pieCWLHYm8khZC4WwoG3MCVKjr7Xfp92O8z5XMtUqJlcrfuN2kRW_bUOzmAca=w956" alt="Client success story sharing 12k AP submission">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/57EW8ZmQ2r_SqrJCOOQdZK4PKOE-iFZFeAfIrj8G55MFJoLEWvQclyh5yE_Y0RGkN6uZ29VQqFOY-ebgz6lvkur32E1PjdLkaek=w890" alt="Client success story recapping multiple applications">
+            <img class="t-cms-image" src="https://lh3.googleusercontent.com/nRE9KDlyS9wyy70h1s_7ihAAVzglOgUhZdn4y5rR1A1juXd7ChYj_poQ-p0ya2YZ4rKltziMEIZDedxflJIh1WWXclGSaC04j1fv=w822" alt="Client success story supporting confident rollovers">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Brian Yang. All rights reserved.
+  </footer>
+
+  <script>
+    const yearElement = document.getElementById("year");
+    const currentYear = new Date().getFullYear();
+    if (yearElement) {
+      yearElement.textContent = currentYear;
+    }
+
+    const heroVideo = document.querySelector(".video-card video");
+    const videoOverlay = document.querySelector(".video-overlay");
+
+    if (heroVideo && videoOverlay) {
+      let soundActivated = false;
+
+      heroVideo.controls = false;
+
+      const hideOverlay = () => videoOverlay.classList.add("is-hidden");
+
+      const ensureMutedAutoplay = () => {
+        if (soundActivated) {
+          return;
+        }
+        heroVideo.muted = true;
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      ensureMutedAutoplay();
+      heroVideo.addEventListener("loadeddata", ensureMutedAutoplay, { once: true });
+
+      videoOverlay.addEventListener("click", () => {
+        soundActivated = true;
+        hideOverlay();
+        heroVideo.pause();
+        heroVideo.currentTime = 0;
+        heroVideo.muted = false;
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.catch(() => {});
+        }
+      });
+
+      const togglePlayback = () => {
+        if (heroVideo.paused) {
+          const playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.catch(() => {});
+          }
+        } else {
+          heroVideo.pause();
+        }
+      };
+
+      heroVideo.style.cursor = "pointer";
+      heroVideo.addEventListener("click", (event) => {
+        // Ignore clicks intercepted by the overlay before sound is activated
+        if (!soundActivated) {
+          videoOverlay.click();
+          return;
+        }
+
+        event.preventDefault();
+        togglePlayback();
+      });
+
+      heroVideo.addEventListener("ended", () => {
+        if (soundActivated) {
+          heroVideo.currentTime = 0;
+          const playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.catch(() => {});
+          }
+        } else {
+          ensureMutedAutoplay();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+

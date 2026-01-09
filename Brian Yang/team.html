@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Yang | Team</title>
+  <script defer src="shared-header.js"></script>
+  <style>
+    :root {
+      --brand-deep: #0f1712;
+      --brand-forest: #364739;
+      --brand-gold: #c5aa63;
+      --brand-emerald: #1d6b4e;
+      --brand-mist: #f4f8f4;
+      --brand-white: #ffffff;
+      --text-body: rgba(18, 28, 23, 0.85);
+      --text-muted: rgba(18, 28, 23, 0.62);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-soft: rgba(255, 255, 255, 0.82);
+      --shadow-soft: 0 32px 68px rgba(15, 23, 18, 0.16);
+      --shadow-card: 0 45px 90px rgba(12, 20, 15, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(1200px circle at 18% 10%, rgba(197, 170, 99, 0.28) 0%, transparent 60%),
+        radial-gradient(1000px circle at 82% -12%, rgba(29, 107, 78, 0.22) 0%, transparent 54%),
+        linear-gradient(180deg, #fdfbf5 0%, #f2f7f3 45%, #f9faf8 100%);
+      color: var(--brand-forest);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 48px) 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(36px, 5vw, 72px);
+    }
+
+
+    .hero {
+      position: relative;
+      padding: clamp(25px, 6vw, 88px);
+      border-radius: clamp(32px, 4vw, 50px);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(197, 170, 99, 0.32), transparent 64%),
+        radial-gradient(circle at 86% -6%, rgba(36, 71, 57, 0.26), transparent 66%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(240, 247, 242, 0.98));
+      border: 1px solid rgba(54, 71, 57, 0.1);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: clamp(24px, 3vw, 36px);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+      animation: heroGlow 26s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: clamp(18px, 2.6vw, 24px);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.9rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(18, 28, 23, 0.6);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 3.9rem);
+      letter-spacing: -0.02em;
+      color: var(--brand-forest);
+      line-height: 1.07;
+    }
+
+    .hero h1 span {
+      color: var(--brand-emerald);
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2.2vw, 1.28rem);
+      color: var(--text-body);
+      max-width: 68ch;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: clamp(18px, 2vw, 28px);
+    }
+
+    .principle-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: clamp(20px, 2.5vw, 28px);
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      box-shadow: 0 24px 48px rgba(10, 18, 12, 0.08);
+      display: grid;
+      gap: 12px;
+    }
+
+    .principle-card span {
+      font-size: 0.85rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--brand-emerald);
+      font-weight: 600;
+    }
+
+    .principle-card p {
+      color: var(--text-body);
+      font-size: 1rem;
+    }
+
+    .section {
+      display: grid;
+      gap: clamp(20px, 3vw, 32px);
+    }
+
+    .section-header {
+      display: grid;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(18, 28, 23, 0.54);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 3.4vw, 3rem);
+      letter-spacing: -0.015em;
+      color: var(--brand-forest);
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 74ch;
+    }
+
+    .team-grid {
+      display: grid;
+      gap: clamp(28px, 4vw, 42px);
+    }
+
+    .team-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(24px, 3vw, 40px);
+      padding: clamp(28px, 4vw, 48px);
+      border-radius: clamp(28px, 4vw, 40px);
+      background: linear-gradient(140deg, var(--surface) 0%, rgba(250, 252, 250, 0.92) 80%);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      overflow: hidden;
+    }
+
+    .team-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -160px auto;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 170, 99, 0.25), transparent 70%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .profile-visual {
+      position: relative;
+      border-radius: clamp(24px, 3vw, 32px);
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 320px;
+      background: linear-gradient(160deg, rgba(25, 38, 28, 0.82), rgba(54, 71, 57, 0.4));
+    }
+
+    .profile-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: lighten;
+    }
+
+    .profile-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 10%, rgba(15, 23, 18, 0.6) 100%);
+    }
+
+    .profile-meta {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      color: var(--brand-white);
+      z-index: 1;
+      display: grid;
+      gap: 6px;
+    }
+
+    .profile-meta span {
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .profile-meta h3 {
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-content {
+      display: grid;
+      gap: clamp(18px, 2.4vw, 26px);
+      align-content: start;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--text-body);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--brand-emerald);
+      background: rgba(29, 107, 78, 0.12);
+      border: 1px solid rgba(29, 107, 78, 0.24);
+    }
+
+    .story-block {
+      display: grid;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(54, 71, 57, 0.1);
+      border-radius: 22px;
+      padding: clamp(20px, 2.4vw, 28px);
+    }
+
+    .story-block h4 {
+      font-size: 1rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(18, 28, 23, 0.5);
+    }
+
+    .story-block p {
+      color: var(--text-body);
+    }
+
+    .quote-panel {
+      position: relative;
+      padding: clamp(32px, 4vw, 54px);
+      border-radius: clamp(28px, 4vw, 42px);
+      background: linear-gradient(130deg, rgba(18, 28, 20, 0.92), rgba(23, 42, 32, 0.94));
+      color: var(--brand-white);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 54px 120px rgba(8, 12, 10, 0.45);
+      overflow: hidden;
+    }
+
+    .quote-panel::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, rgba(197, 170, 99, 0.35), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .quote-panel p {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      line-height: 1.5;
+    }
+
+    .cta-section {
+      display: grid;
+      gap: 18px;
+      padding: clamp(32px, 4vw, 48px);
+      border-radius: clamp(28px, 4vw, 40px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(243, 249, 245, 0.9));
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      text-align: center;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: var(--text-body);
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #0b130d;
+      background: linear-gradient(120deg, var(--brand-emerald), var(--brand-gold));
+      box-shadow: 0 28px 48px rgba(29, 107, 78, 0.25);
+    }
+
+    .cta-section .cta-primary {
+      justify-self: center;
+      width: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding: 20px;
+      border-top: 1px solid rgba(54, 71, 57, 0.12);
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-decoration-color: rgba(29, 107, 78, 0.5);
+    }
+
+    @keyframes heroGlow {
+      from {
+        transform: scale(1) translate3d(-5%, -5%, 0);
+      }
+      to {
+        transform: scale(1.05) translate3d(5%, 5%, 0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .team-card {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-visual {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: 100%;
+        padding-inline: clamp(18px, 8vw, 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div data-component="global-header"></div>
+
+    <header class="hero" id="team-hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Team</p>
+        <h1>Depth-led practitioners supporting Brian’s <span>mission</span>.</h1>
+        <p>Hey, it’s Brian. Because I help so many people, I need a team to support me and the mission. My team is carefully selected based on the depth of their individual healing journeys, their training, and the past work they’ve done. Above all, it’s their personal life experience—meeting their own fears and pain with honesty—that makes them the right mirrors for this community.</p>
+        <p>Their integrity safeguards every container we create. Each guide has walked through their shadows, integrated profound lessons, and earned the right to hold space for others doing the same.</p>
+      </div>
+      <div class="hero-grid" aria-label="Team principles">
+        <article class="principle-card">
+          <span>Embodied</span>
+          <p>Every guide has lived through the depths they help others navigate—no theory without embodiment.</p>
+        </article>
+        <article class="principle-card">
+          <span>Trauma-informed</span>
+          <p>Safety, consent, and nervous-system literacy shape every session, ritual, and integration plan.</p>
+        </article>
+        <article class="principle-card">
+          <span>Aligned</span>
+          <p>The team’s personal lives reflect the same integrity, devotion, and humility we ask of our clients.</p>
+        </article>
+      </div>
+    </header>
+
+    <section class="section team-grid" id="team">
+      <div class="section-header">
+        <p class="eyebrow">Guides</p>
+        <h2 class="section-title">Meet the space holders</h2>
+        <p class="section-body">What makes Alain, Casey, and the rest of this team unique isn’t only their skill set. It’s their authentic embodiment of the work—people who have thoroughly faced their own traumas, patterns, and shadows <em>before</em> they agreed to serve here.</p>
+      </div>
+
+      <article class="team-card" id="casey-hunnicut">
+        <div class="profile-visual">
+          <img src="https://lh3.googleusercontent.com/JGv334-_myMp6GgtLj9BmdvNNqBTXjmtoqhhsHb9OZ8zAOmEFL08UFIuk9c8Kgs7Q6E6JRq7QInKhplwQwfgZ1ZOj292B6LeL2nR=w466" alt="Portrait of Casey Hunnicut">
+          <div class="profile-meta">
+            <span>Guide</span>
+            <h3>Casey Hunnicut</h3>
+            <small>Compassionate space holder &amp; holistic coach</small>
+          </div>
+        </div>
+        <div class="profile-content">
+          <p class="lead">Casey is a compassionate space holder and holistic coach, drawing on extensive experience with plant medicine, energy work, Compassionate Inquiry, and Somatic Experiencing. His mission is to create spaces that foster vulnerability and authenticity, empowering clients to reconnect with the truth within themselves.</p>
+          <div class="badge-row" aria-label="Modalities Casey uses">
+            <span class="badge">Compassionate Inquiry</span>
+            <span class="badge">Somatic Experiencing (in progress)</span>
+            <span class="badge">Plant medicine facilitation</span>
+            <span class="badge">Usui Reiki Master</span>
+            <span class="badge">Kambo provider</span>
+          </div>
+          <div class="story-block">
+            <h4>Origin Story</h4>
+            <p>Growing up in a small Texas town, Casey faced profound struggles with depression, anxiety, and suicidal ideation as a queer man in a chaotic environment. These challenges, while painful, became the foundation for awakening his unique gifts.</p>
+            <p>After hitting rock bottom at 22, he experienced a spiritual awakening in 2017 through Ayahuasca, which revealed the transformative power of vulnerability and the importance of safe, facilitated spaces for healing.</p>
+          </div>
+          <div class="story-block">
+            <h4>Depth of Practice</h4>
+            <p>Casey’s journey deepened as he worked with Iboga, serving as a trauma-informed assistant facilitator, and being initiated into the Bwiti tradition in Gabon. He is a certified Usui Reiki Master and Kambo provider, and has completed Compassionate Inquiry training with Dr. Gabor Maté.</p>
+            <p>Currently pursuing certification as a Somatic Experiencing Practitioner, Casey integrates these tools and wisdom into his work, transforming his passion for growth and healing into meaningful service.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="team-card" id="alain-tanti">
+        <div class="profile-visual">
+          <img src="https://lh3.googleusercontent.com/JPwa0bBeBIY8wyo18yp9xrtX4U7SY_SiAo7S7w9zSMeGLDORnlUdG3qPmgkbOePbu4Izx2jPLmRRI6ZJD4Wl_VIRDK_cXLprATk=w192" alt="Portrait of Alain Tanti">
+          <div class="profile-meta">
+            <span>Guide</span>
+            <h3>Alain Tanti</h3>
+            <small>Grounded intuitive guide</small>
+          </div>
+        </div>
+        <div class="profile-content">
+          <p class="lead">Alain is a grounded and intuitive guide who helps others navigate life transitions, emotional healing, and self-realization through authenticity, presence, and lived wisdom. Trained directly by Brian through Self Mastery Mentorship, he blends deep emotional awareness with practical groundedness so transformation can unfold naturally and sustainably.</p>
+          <div class="badge-row" aria-label="Modalities Alain uses">
+            <span class="badge">Vipassana meditation</span>
+            <span class="badge">Breathwork</span>
+            <span class="badge">Brian Yang Self Mastery</span>
+            <span class="badge">Conscious relationships</span>
+            <span class="badge">Plant medicine integration</span>
+          </div>
+          <div class="story-block">
+            <h4>Embodied Experience</h4>
+            <p>What makes Alain and the rest of this team unique is not just their skills, but their authentic embodiment of the work. They have thoroughly worked through their own traumas and shadows prior to joining the team.</p>
+            <p>Originally from Canada and now living in Mexico, Alain’s path has been one of shedding old identities and embracing his authentic self. His journey led him through toxic relationships, self-sabotage, and unworthiness toward self-acceptance, emotional maturity, and love rooted in integrity.</p>
+          </div>
+          <div class="story-block">
+            <h4>How He Guides</h4>
+            <p>Alain’s practice is informed by long-standing meditation and breathwork alongside plant medicine experiences that opened him to the deeper intelligence of the heart and the healing power of surrender.</p>
+            <p>Through these explorations, he bridges the mystical with the embodied—guiding others not as a guru, but as a mirror and co-journeyer. His mission is to help people come home to themselves, honor their emotions, embrace worthiness, and live from grounded authenticity, freedom, and love.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="quote-panel" aria-live="polite">
+      <p>“Safe space isn’t an aesthetic; it’s a frequency. Everyone on this team has met the depth of their own fears and pains. That’s why they can hold yours with reverence.”</p>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <h2 class="section-title">Walk with us</h2>
+      <p>Your healing deserves guides who have walked the terrain. Reach out to explore 1:1 mentorship, ceremonial support, or integration.</p>
+      <a class="cta-primary" href="https://awakeningwithbrian.pro.typeform.com/to/LWQ0VSLY?typeform-source=awakeningwithbrian.com" target="_blank" rel="noopener">Connect with the team</a>
+    </section>
+
+    <footer>
+      <p>©2025 Awakening With Brian. All rights reserved. <a href="#">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
+

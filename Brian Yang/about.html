@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Yang | About</title>
+  <script defer src="shared-header.js"></script>
+  <style>
+    :root {
+      --brand-deep: #0f1712;
+      --brand-forest: #364739;
+      --brand-gold: #c5aa63;
+      --brand-emerald: #1d6b4e;
+      --brand-cloud: #f0f5f0;
+      --brand-white: #ffffff;
+      --text-body: rgba(18, 28, 23, 0.82);
+      --text-muted: rgba(18, 28, 23, 0.64);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-fade: rgba(255, 255, 255, 0.78);
+      --shadow-soft: 0 30px 70px rgba(15, 23, 18, 0.14);
+      --shadow-strong: 0 48px 96px rgba(9, 15, 10, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(1200px circle at 12% 6%, rgba(197, 170, 99, 0.25) 0%, transparent 58%),
+        radial-gradient(1000px circle at 82% -12%, rgba(29, 107, 78, 0.18) 0%, transparent 52%),
+        linear-gradient(180deg, #fdfbf5 0%, #f2f7f3 48%, #f9faf8 100%);
+      color: var(--brand-forest);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .anchor-spacer {
+      display: block;
+      width: 100%;
+      height: 0;
+    }
+
+    .page {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 42px) 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(36px, 5vw, 72px);
+    }
+
+
+    .hero {
+      position: relative;
+      padding: clamp(48px, 6vw, 80px);
+      border-radius: clamp(32px, 4vw, 48px);
+      background:
+        radial-gradient(circle at 18% 16%, rgba(197, 170, 99, 0.35), transparent 60%),
+        radial-gradient(circle at 82% -8%, rgba(36, 71, 57, 0.26), transparent 66%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(244, 249, 245, 0.95));
+      border: 1px solid rgba(54, 71, 57, 0.1);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 3vw, 30px);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+      animation: heroGlow 28s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.88rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: rgba(18, 28, 23, 0.58);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 4.8vw, 3.6rem);
+      letter-spacing: -0.02em;
+      color: var(--brand-forest);
+    }
+
+    .hero h1 span {
+      color: var(--brand-emerald);
+    }
+
+    .hero p {
+      font-size: clamp(1.15rem, 2.4vw, 1.32rem);
+      color: var(--text-body);
+      max-width: 60ch;
+      margin-top: 30px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: clamp(32px, 4vw, 52px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: grid;
+      gap: clamp(18px, 4.4vw, 90px);
+      align-content: start;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: clamp(14px, 2.4vw, 18px) clamp(26px, 4.4vw, 36px);
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-primary {
+      background: linear-gradient(120deg, var(--brand-emerald), var(--brand-gold));
+      color: #0b130d;
+      box-shadow: 0 22px 38px rgba(29, 107, 78, 0.28);
+    }
+
+    .cta-secondary {
+      background: rgba(29, 107, 78, 0.08);
+      color: var(--brand-forest);
+      border: 1px solid rgba(29, 107, 78, 0.3);
+    }
+
+    .cta-primary:hover,
+    .cta-secondary:hover,
+    .cta-primary:focus-visible,
+    .cta-secondary:focus-visible {
+      transform: translateY(-3px);
+    }
+
+    .hero-portrait {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+    }
+
+    .hero-portrait figure {
+      width: min(360px, 100%);
+      aspect-ratio: 3 / 4;
+      border-radius: clamp(32px, 4vw, 40px);
+      overflow: hidden;
+      border: 1px solid rgba(54, 71, 57, 0.18);
+      box-shadow: var(--shadow-strong);
+      background: transparent;
+      isolation: isolate;
+    }
+
+    .hero-portrait figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      display: grid;
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      letter-spacing: -0.01em;
+      color: var(--brand-forest);
+    }
+
+    .section-body {
+      font-size: clamp(1rem, 1.9vw, 1.15rem);
+      color: var(--text-body);
+      max-width: 78ch;
+    }
+
+    .story-grid {
+      background: var(--surface);
+      border-radius: clamp(28px, 4vw, 40px);
+      padding: clamp(32px, 5vw, 52px);
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(22px, 3vw, 36px);
+    }
+
+    .story-block {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: clamp(20px, 3vw, 28px);
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid rgba(54, 71, 57, 0.08);
+      box-shadow: 0 14px 26px rgba(15, 23, 18, 0.06);
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .story-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(18, 28, 20, 0.6);
+      font-weight: 600;
+    }
+
+    .story-block h3 {
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: var(--brand-forest);
+    }
+
+    .story-highlight {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(197, 170, 99, 0.14);
+      border: 1px solid rgba(197, 170, 99, 0.4);
+      font-weight: 600;
+      color: var(--brand-forest);
+      line-height: 1.5;
+    }
+
+    .story-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(29, 107, 78, 0.12);
+      color: var(--brand-emerald);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .story-pill::before {
+      content: "◆";
+      font-size: 0.9rem;
+    }
+
+    .story-quote {
+      margin: 8px 0 0;
+      padding-left: clamp(14px, 3vw, 20px);
+      border-left: 3px solid var(--brand-emerald);
+      color: rgba(18, 28, 23, 0.86);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(16px, 3vw, 24px);
+    }
+
+    .stat-card {
+      border-radius: 24px;
+      padding: clamp(20px, 3vw, 26px);
+      background: var(--surface-fade);
+      border: 1px solid rgba(54, 71, 57, 0.1);
+      box-shadow: 0 18px 36px rgba(15, 23, 18, 0.08);
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-card strong {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      color: var(--brand-emerald);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-card span {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .sibs {
+      display: grid;
+      gap: clamp(24px, 4vw, 36px);
+      background:
+        linear-gradient(140deg, rgba(16, 24, 18, 0.92), rgba(12, 18, 13, 0.98)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      padding: clamp(40px, 5vw, 56px);
+      border-radius: clamp(32px, 4vw, 44px);
+      color: var(--brand-white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 52px 110px rgba(8, 12, 9, 0.6);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .sibs::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 24%, rgba(197, 170, 99, 0.4), transparent 60%);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sibs-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: clamp(18px, 3vw, 24px);
+    }
+
+    .sibs-content .hero-eyebrow {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .sibs-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sibs-button {
+      border-radius: 18px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sibs-button.is-active {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--brand-white);
+      transform: translateY(-2px);
+    }
+
+    .sibs-panels {
+      display: grid;
+      gap: 18px;
+    }
+
+    .sibs-panel {
+      display: none;
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .sibs-panel.is-active {
+      display: block;
+      animation: fadeUp 0.45s ease;
+    }
+
+    .influences {
+      background: var(--surface);
+      border-radius: clamp(28px, 4vw, 36px);
+      padding: clamp(32px, 5vw, 52px);
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: clamp(18px, 3vw, 26px);
+    }
+
+    .influence-tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: clamp(12px, 2vw, 18px);
+    }
+
+    .influence-tag {
+      position: relative;
+      border-radius: 20px;
+      padding: 16px 20px 16px 52px;
+      border: 1px solid rgba(29, 107, 78, 0.28);
+      background: linear-gradient(120deg, rgba(29, 107, 78, 0.12), rgba(197, 170, 99, 0.08));
+      font-size: 0.95rem;
+      color: var(--brand-forest);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 34px rgba(15, 23, 18, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: tagReveal 0.9s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    .influence-tag::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(120deg, var(--brand-emerald), var(--brand-gold));
+      box-shadow: 0 0 0 6px rgba(29, 107, 78, 0.1), 0 0 24px rgba(29, 107, 78, 0.45);
+      animation: beaconPulse 3.4s ease-in-out infinite;
+    }
+
+    .influence-tag::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .influence-tag:hover,
+    .influence-tag:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 48px rgba(15, 23, 18, 0.14);
+      border-color: rgba(197, 170, 99, 0.45);
+    }
+
+    .influence-tag:hover::after,
+    .influence-tag:focus-visible::after {
+      opacity: 1;
+    }
+
+    .influence-tag:nth-child(1) { animation-delay: 0s; }
+    .influence-tag:nth-child(2) { animation-delay: 0.08s; }
+    .influence-tag:nth-child(3) { animation-delay: 0.16s; }
+    .influence-tag:nth-child(4) { animation-delay: 0.24s; }
+    .influence-tag:nth-child(5) { animation-delay: 0.32s; }
+    .influence-tag:nth-child(6) { animation-delay: 0.4s; }
+    .influence-tag:nth-child(7) { animation-delay: 0.48s; }
+    .influence-tag:nth-child(8) { animation-delay: 0.56s; }
+    .influence-tag:nth-child(9) { animation-delay: 0.64s; }
+    .influence-tag:nth-child(10) { animation-delay: 0.72s; }
+    .influence-tag:nth-child(11) { animation-delay: 0.8s; }
+
+    @keyframes tagReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes beaconPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .issues {
+      display: grid;
+      gap: clamp(24px, 4vw, 32px);
+    }
+
+    .issues-grid {
+      border-radius: clamp(28px, 4vw, 36px);
+      padding: clamp(32px, 5vw, 50px);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(197, 170, 99, 0.18), transparent 58%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(237, 244, 239, 0.95));
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: clamp(16px, 3vw, 24px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .issues-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(29, 107, 78, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .issue-item {
+      position: relative;
+      padding: clamp(18px, 3vw, 24px);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(54, 71, 57, 0.08);
+      font-weight: 600;
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 36px rgba(15, 23, 18, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      animation: issueRise 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    .issue-item::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-emerald), var(--brand-gold));
+      box-shadow: 0 0 12px rgba(29, 107, 78, 0.4);
+      flex-shrink: 0;
+    }
+
+    .issue-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(186, 159, 89, 0.24);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .issue-item:hover,
+    .issue-item:focus-visible {
+      transform: translateY(-4px) scale(1);
+      box-shadow: 0 28px 48px rgba(15, 23, 18, 0.15);
+      border-color: rgba(29, 107, 78, 0.3);
+    }
+
+    .issue-item:hover::after,
+    .issue-item:focus-visible::after {
+      opacity: 1;
+    }
+
+    .issue-item:nth-child(1) { animation-delay: 0s; }
+    .issue-item:nth-child(2) { animation-delay: 0.05s; }
+    .issue-item:nth-child(3) { animation-delay: 0.1s; }
+    .issue-item:nth-child(4) { animation-delay: 0.15s; }
+    .issue-item:nth-child(5) { animation-delay: 0.2s; }
+    .issue-item:nth-child(6) { animation-delay: 0.25s; }
+    .issue-item:nth-child(7) { animation-delay: 0.3s; }
+    .issue-item:nth-child(8) { animation-delay: 0.35s; }
+    .issue-item:nth-child(9) { animation-delay: 0.4s; }
+    .issue-item:nth-child(10) { animation-delay: 0.45s; }
+    .issue-item:nth-child(11) { animation-delay: 0.5s; }
+
+    @keyframes issueRise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .testimonial-section {
+      display: grid;
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: clamp(28px, 4vw, 40px);
+      overflow: hidden;
+      border: 1px solid rgba(54, 71, 57, 0.18);
+      box-shadow: var(--shadow-strong);
+      background: #0d140f;
+      isolation: isolate;
+    }
+
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      background: rgba(11, 18, 14, 0.7);
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.18em;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 2;
+    }
+
+    .video-overlay span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-overlay .play-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-overlay .play-icon::before {
+      content: "";
+      border-style: solid;
+      border-width: 10px 0 10px 16px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.9);
+      margin-left: 4px;
+    }
+
+    .video-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cta-section {
+      text-align: center;
+      background:
+        linear-gradient(140deg, rgba(29, 107, 78, 0.18), rgba(197, 170, 99, 0.2)),
+        var(--surface);
+      border-radius: clamp(32px, 5vw, 48px);
+      padding: clamp(20px, 6vw, 60px);
+      border: 1px solid rgba(54, 71, 57, 0.12);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      margin-top: clamp(-48px, -5vw, -20px);
+    }
+
+    .cta-section p {
+      max-width: 62ch;
+      color: var(--text-body);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(18, 28, 23, 0.6);
+      padding: 32px 30px;
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      filter: blur(8px);
+      transition:
+        opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+        filter 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+
+    @media (max-width: 640px) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    @keyframes heroGlow {
+      0% {
+        transform: translate3d(-4%, -4%, 0) scale(1.02);
+      }
+      50% {
+        transform: translate3d(4%, 6%, 0) scale(1.05);
+      }
+      100% {
+        transform: translate3d(-2%, 2%, 0) scale(1.03);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: 100%;
+        padding-inline: clamp(18px, 6vw, 24px);
+      }
+
+      .hero {
+        padding: clamp(20px, 7vw, 20px);
+      }
+
+      .hero h1 {
+        line-height: 1.1;
+      }
+
+      .cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-group a {
+        width: 100%;
+      }
+
+      .issue-item {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div data-component="global-header"></div>
+
+    <header class="hero reveal-on-scroll" id="home">
+      <span class="hero-eyebrow">Who is Brian?</span>
+      <h1>Meet <span>Brian Yang</span> - guide, mentor.</h1>
+      <div class="hero-layout">
+        <div class="hero-content">
+          <p>After a lifetime navigating toxic dynamics, trauma loops and spiritual initiations, Brian built a proprietary depth methodology that fuses evidence-informed tools with mystic intelligence. This page shares the story, the system and the proof.</p>
+          <div class="cta-group">
+            <a class="cta-primary" href="https://awakeningwithbrian.pro.typeform.com/to/LWQ0VSLY?typeform-source=awakeningwithbrian.com" target="_blank" rel="noopener">Apply to work with Brian</a>
+            <a class="cta-secondary" href="testimonial.html">Watch client stories</a>
+          </div>
+        </div>
+        <div class="hero-portrait" aria-label="Portrait of Brian Yang">
+          <figure>
+            <img src="https://lh3.googleusercontent.com/jxY2BYAUD0QnNfREYJTVPxbmF3NsZbNuIl-szfVH0t7ARFk3HaDEbK3hkXfeIuwJDHzRlwtMKQYqt_8KjWi_69rLOFgY3UMSLg=s0" alt="Brian Yang portrait">
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <section class="section reveal-on-scroll" aria-labelledby="story-title" id="who">
+      <h2 class="section-title" id="story-title">The origin story</h2>
+      <div class="story-grid">
+        <article class="story-block">
+          <span class="story-eyebrow">Pattern Recognition</span>
+          <h3>Why am I attracting these relationships?</h3>
+          <p>After spending almost a lifetime in toxic relationships (family, friends, lovers), anxious-avoidant, pleaser-narcissist, savior-victim traps and more, I began to ask myself the most important question..</p>
+          <p class="story-highlight">"Why am I attracting these relationships into my life?" "Why does this keep repeating?"</p>
+        </article>
+        <article class="story-block">
+          <span class="story-eyebrow">Facing the mirror</span>
+          <h3>Seeing trauma bonding from both sides</h3>
+          <p>I then began to learn about my own traumas and wounding. And that my "toxic" partners were just the other side of trauma bonding coin - both of us equally insecure, wounded and hurt.</p>
+          <p>I began a long journey hiring therapists, coaches, going to seminars, doing energy healing, shamanic healing, taking insane plant medicines and brutally looking into my darkness and deepest trauma that I didn't even know was there. A lot of it didn't work, but some of it did.</p>
+        </article>
+        <article class="story-block">
+          <span class="story-eyebrow">Integration over quick fixes</span>
+          <h3>Going to the depths</h3>
+          <p>What I discovered is that no 1 technique or modality works by itself. It's the integration of the best parts together that allowed me to go deep into myself and heal. Many times I felt like I was going to die. But through the darkness I reemerged into the light like a phoenix rising from the ashes.</p>
+          <div class="story-pill">$331,568 INVESTED</div>
+          <p>Through this journey, I spent over $331,568 to figure out the science and art of healing and transforming myself. I never envisioned myself ever helping people in this journey, I just wanted to heal myself and move on. But as I began transforming and connecting more to my heart, the desire to be of service to others emerged.</p>
+          <p>It also became clear that what I had learned and healed in myself was a very rare asset that I could use to help people in a profound way.</p>
+        </article>
+        <article class="story-block">
+          <span class="story-eyebrow">Birth of SIBS</span>
+          <h3>From self-healing to guiding others</h3>
+          <p>And so I developed an organic and intuitive approach to coaching. On the cognitive side, deep intuition and pattern recognition of client's challenges. On the emotional and subconscious side, somatic work, neurolinguistic programming, hypnosis, meditation and breathwork to guide clients into the deepest parts of themselves to reprocess and heal the toughest emotional pains often carried since childhood.</p>
+          <p>I call my system of healing "SIBS" which stands for Somatic work, Inner child work, Breathwork and Support. Each component has subcomponents to them, it is a very deep system surpassing what client's have experienced before with clinical psychology, therapy, coaching and other programs.</p>
+          <blockquote class="story-quote">In reality, it doesn't matter what certificates, licenses and degrees one collects to prove they can help people... a person can only take you as deep as they've gone within themselves. And thats ultimately what distinguishes me from others.</blockquote>
+          <p>This process of healing and transformation is the journey that I take clients through now. And I welcome the opportunity to be a part of your journey, in the same way many have been a part of mine.</p>
+        </article>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <strong>$331,568+</strong>
+          <span>invested across therapists, shamans, teachers & immersive medicine journeys</span>
+        </article>
+        <article class="stat-card">
+          <strong>1 Method</strong>
+          <span>An integrated system blending somatic science with spiritual technology</span>
+        </article>
+        <article class="stat-card">
+          <strong>Depth First</strong>
+          <span>Clients only go as deep as their guide has travelled—this is Brian's difference</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="sibs reveal-on-scroll" aria-labelledby="sibs-title">
+      <div class="sibs-content">
+        <span class="hero-eyebrow" aria-hidden="true">SIBS Framework</span>
+        <h2 class="section-title" id="sibs-title" style="color: var(--brand-white);">System of Somatic + Subconscious Repatterning</h2>
+        <p class="section-body" style="color: rgba(255, 255, 255, 0.84);">SIBS integrates the most potent elements of nervous system repair and consciousness work. Tap through each pillar to see how the journey unfolds.</p>
+        <div class="sibs-buttons" role="tablist">
+          <button class="sibs-button is-active" type="button" data-sibs-control="somatic" role="tab" aria-selected="true">Somatic</button>
+          <button class="sibs-button" type="button" data-sibs-control="inner" role="tab" aria-selected="false">Inner Child</button>
+          <button class="sibs-button" type="button" data-sibs-control="breath" role="tab" aria-selected="false">Breathwork</button>
+          <button class="sibs-button" type="button" data-sibs-control="support" role="tab" aria-selected="false">Support</button>
+        </div>
+        <div class="sibs-panels">
+          <div class="sibs-panel is-active" data-sibs-panel="somatic" role="tabpanel">
+            Somatic Experiencing, neurology-informed regulation and trauma release guided in-session to dissolve stored charge in the nervous system without re-traumatization.
+          </div>
+          <div class="sibs-panel" data-sibs-panel="inner" role="tabpanel">
+            Inner child repair, attachment re-patterning and subconscious reframing that bring compassion, safety and new emotional wiring into the psyche.
+          </div>
+          <div class="sibs-panel" data-sibs-panel="breath" role="tabpanel">
+            Guided breathwork, meditative inquiry and shamanic-style journeys that access altered states for deep processing, forgiveness and integration.
+          </div>
+          <div class="sibs-panel" data-sibs-panel="support" role="tabpanel">
+            Ongoing mentorship, bespoke practices, accountability and community container that holds clients as they re-enter life with new patterns.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="team" class="anchor-spacer" aria-hidden="true"></div>
+    <section class="influences reveal-on-scroll" aria-labelledby="influences-title">
+      <h2 class="section-title" id="influences-title">Nuts and bolts of what influences my work</h2>
+      <p class="section-body">A cross-pollination of somatic therapy, subconscious programming, ancestral medicine and lived initiation informs every protocol. These are some of the core threads:</p>
+      <div class="influence-tags" role="list">
+        <span class="influence-tag" role="listitem">Somatic Experiencing (Peter A. Levine, PhD)</span>
+        <span class="influence-tag" role="listitem">Polyvagal Theory</span>
+        <span class="influence-tag" role="listitem">Compassionate Inquiry (Dr. Gabor Maté)</span>
+        <span class="influence-tag" role="listitem">Shadow Work (Carl Jung)</span>
+        <span class="influence-tag" role="listitem">Neuro-linguistic Programming</span>
+        <span class="influence-tag" role="listitem">Plant Medicines (Ayahuasca, Iboga, etc.)</span>
+        <span class="influence-tag" role="listitem">Inner Child Work</span>
+        <span class="influence-tag" role="listitem">Shamanic Breathwork</span>
+        <span class="influence-tag" role="listitem">Attachment Theory</span>
+        <span class="influence-tag" role="listitem">Personal spiritual exploration and study</span>
+        <span class="influence-tag" role="listitem">Personal experience with ego death</span>
+      </div>
+    </section>
+
+    <section class="issues reveal-on-scroll" aria-labelledby="issues-title">
+      <div>
+        <h2 class="section-title" id="issues-title">Issues resolved through SIBS</h2>
+        <p class="section-body">Clients graduate from this work with nervous systems that can hold more love, responsibility and expression. These are the real-world breakthroughs they report:</p>
+      </div>
+      <div class="issues-grid" role="list">
+        <span class="issue-item" role="listitem">Codependency</span>
+        <span class="issue-item" role="listitem">Insecure attachments (Anxious, Avoidant, Disorganized)</span>
+        <span class="issue-item" role="listitem">People pleasing & control issues</span>
+        <span class="issue-item" role="listitem">Abandonment & self-abandonment loops</span>
+        <span class="issue-item" role="listitem">ADHD & emotional overwhelm</span>
+        <span class="issue-item" role="listitem">Emotional reactivity, anger & depression</span>
+        <span class="issue-item" role="listitem">Mother/father wounds & marriage repair</span>
+        <span class="issue-item" role="listitem">Dependency on sleeping pills</span>
+        <span class="issue-item" role="listitem">Constipation & psychosomatic symptoms</span>
+        <span class="issue-item" role="listitem">Skin picking disorders</span>
+        <span class="issue-item" role="listitem">Anxiety, overthinking, ADHD symptoms</span>
+      </div>
+    </section>
+
+    <section class="testimonial-section reveal-on-scroll" id="testimonials" aria-label="Client testimonial video">
+      <h2 class="section-title">Testimonials</h2>
+      <p class="section-body">Press play to feel the lived experience of clients who moved from survival mode to embodied leadership in their relationships, businesses and families.</p>
+      <div class="video-frame">
+        <video class="testimonial-video" playsinline preload="metadata" muted autoplay loop title="Client testimonial from Brian Yang mentorship">
+          <source src="https://storage.googleapis.com/msgsndr/oLigOZDYCYfEjtb4qdAD/media/69163153b827251aba639322.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <button class="video-overlay" type="button" aria-label="Play testimonial video with sound">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span>Play with sound</span>
+        </button>
+      </div>
+      <a class="cta-secondary" href="testimonial.html" style="justify-self: start;">View more testimonials</a>
+    </section>
+
+    <div id="contact" class="anchor-spacer" aria-hidden="true"></div>
+    <div id="apply" class="anchor-spacer" aria-hidden="true"></div>
+    <section class="cta-section reveal-on-scroll">
+      <span class="hero-eyebrow" aria-hidden="true">Are You Ready?</span>
+      <h2 class="section-title">Are You Ready For A Life Transformation?</h2>
+      <p>My coaching and programs are only available to the right candidates that are serious, committed and willing to invest in this work. If you're ready to do the work and get life changing results, apply now.</p>
+      <a class="cta-primary" href="https://awakeningwithbrian.pro.typeform.com/to/LWQ0VSLY?typeform-source=awakeningwithbrian.com" target="_blank" rel="noopener">Apply to Work With Me</a>
+      <a class="cta-secondary" href="team.html">Explore The Journey</a>
+    </section>
+  </div>
+
+  <footer>
+    ©2025 Awakening With Brian. All rights reserved. <a href="#privacy">Privacy Policy</a>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll(".reveal-on-scroll");
+    if (revealElements.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.35,
+          rootMargin: "0px 0px -5% 0px",
+        }
+      );
+
+      revealElements.forEach((element, index) => {
+        element.style.transitionDelay = `${index * 0.08}s`;
+        observer.observe(element);
+      });
+    }
+
+    const testimonialVideo = document.querySelector(".testimonial-video");
+    const videoOverlay = document.querySelector(".video-overlay");
+    let videoActivated = false;
+
+    const playVideo = () => {
+      if (!testimonialVideo) return;
+      testimonialVideo
+        .play()
+        .catch(() => {
+          /* Autoplay restrictions may block playback */
+        });
+    };
+
+    const activateVideo = () => {
+      if (!testimonialVideo || videoActivated) {
+        if (testimonialVideo && testimonialVideo.paused) {
+          playVideo();
+        }
+        return;
+      }
+
+      videoActivated = true;
+      testimonialVideo.muted = false;
+      testimonialVideo.currentTime = 0;
+      testimonialVideo.loop = false;
+      videoOverlay?.classList.add("is-hidden");
+      playVideo();
+    };
+
+    const togglePlayback = () => {
+      if (!testimonialVideo) return;
+
+      if (!videoActivated) {
+        activateVideo();
+        return;
+      }
+
+      if (testimonialVideo.paused) {
+        playVideo();
+      } else {
+        testimonialVideo.pause();
+      }
+    };
+
+    if (testimonialVideo) {
+      testimonialVideo.controls = false;
+
+      videoOverlay?.addEventListener("click", (event) => {
+        event.preventDefault();
+        activateVideo();
+      });
+
+      testimonialVideo.addEventListener("click", (event) => {
+        event.preventDefault();
+        togglePlayback();
+      });
+
+      testimonialVideo.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          togglePlayback();
+        }
+      });
+
+      testimonialVideo.addEventListener("pause", () => {
+        if (videoActivated) {
+          testimonialVideo.classList.add("is-paused");
+        }
+      });
+
+      testimonialVideo.addEventListener("play", () => {
+        if (videoActivated) {
+          testimonialVideo.classList.remove("is-paused");
+        }
+      });
+
+      testimonialVideo.setAttribute("tabindex", "0");
+    }
+
+    const sibsButtons = document.querySelectorAll(".sibs-button");
+    const sibsPanels = document.querySelectorAll(".sibs-panel");
+
+    if (sibsButtons.length && sibsPanels.length) {
+      sibsButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.getAttribute("data-sibs-control");
+          if (!target) return;
+
+          sibsButtons.forEach((btn) => {
+            btn.classList.toggle("is-active", btn === button);
+            btn.setAttribute("aria-selected", btn === button ? "true" : "false");
+          });
+
+          sibsPanels.forEach((panel) => {
+            panel.classList.toggle("is-active", panel.getAttribute("data-sibs-panel") === target);
+          });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
